@@ -118,6 +118,8 @@ nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-f
 #herramientas{background:var(--sky)}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .tools.one{grid-template-columns:minmax(0,560px)}
+.tools.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+@media(max-width:860px){.tools.two{grid-template-columns:1fr}}
 .tool{background:#fff;border-radius:var(--r);padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
 .tool:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(24,104,184,.12)}
 .tool span{font-size:28px}
@@ -204,7 +206,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
     <div class="links">
       <a href="#programas">Programas</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#herramientas">Test gratis</a>
+      <a href="#herramientas">Recursos gratis</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a class="btn btn-primary" href="https://calendly.com/finanzasconolger/30min" target="_blank" rel="noopener">Agendar llamada</a>
     </div>
@@ -354,10 +356,11 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
 <section id="herramientas">
   <div class="wrap">
     <div class="eyebrow">Gratis</div>
-    <h2>Una herramienta para <em class="s">empezar hoy.</em></h2>
-    <p class="lead" style="margin-top:16px">Úsela sin costo. Es educativa y le ayuda a entender su perfil antes de la llamada.</p>
-    <div class="tools one">
+    <h2>Recursos gratis para <em class="s">empezar hoy.</em></h2>
+    <p class="lead" style="margin-top:16px">Úselos sin costo. Son educativos y le ayudan a entender su situación antes de la llamada.</p>
+    <div class="tools two">
       <a class="tool" href="perfil-riesgo.html"><span>🧭</span><h3>Perfil de riesgo</h3><p>Conozca su perfil, si su base está lista para invertir y su estilo según Graham y Buffett. 4 minutos.</p><b class="go">Hacer el cuestionario →</b></a>
+      <a class="tool" href="guia-etf-ucits.html"><span>📘</span><h3>Guía: ETFs de EE. UU. vs. UCITS</h3><p>Impuestos sobre dividendos, herencia y qué brokers ofrecen cada opción si invierte desde Costa Rica. 9 páginas en palabras sencillas.</p><b class="go">Recibir la guía gratis →</b></a>
     </div>
   </div>
 </section>

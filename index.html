@@ -526,11 +526,12 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
     const n=track.children.length;if(!n)return;
     const w=step(),vis=Math.max(1,Math.round(track.clientWidth/w)),first=Math.round(track.scrollLeft/w);
     const a=Math.min(first+1,n),z=Math.min(first+vis,n);count.textContent=(a===z?a:a+'–'+z)+' de '+n;
-    prev.disabled=track.scrollLeft<4;
-    next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+    prev.disabled=next.disabled=n<=vis;
   }
-  prev.onclick=()=>track.scrollBy({left:-step()});
-  next.onclick=()=>track.scrollBy({left:step()});
+  const atStart=()=>track.scrollLeft<4, atEnd=()=>track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+  function jump(x){track.style.transition='opacity .18s';track.style.opacity='0';setTimeout(()=>{track.scrollTo({left:x,behavior:'instant'});track.style.opacity='1';update()},180)}
+  prev.onclick=()=>atStart()?jump(track.scrollWidth-track.clientWidth):track.scrollBy({left:-step()});
+  next.onclick=()=>atEnd()?jump(0):track.scrollBy({left:step()});
   track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
   addEventListener('resize',update);
   track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});

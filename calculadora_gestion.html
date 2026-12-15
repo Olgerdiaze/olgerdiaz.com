@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora: Gestión Activa vs Pasiva | Olger Díaz - Método GEM</title>
@@ -344,7 +345,7 @@
             background: #FF6B35; /* Naranja */
         }
         
-        .indicator-dominion {
+        .indicator-pasiva {
             background: #2C2C2A; /* Negro */
         }
         
@@ -377,7 +378,7 @@
             color: #FF6B35; /* Naranja */
         }
         
-        .value-dominion {
+        .value-pasiva {
             color: #2C2C2A; /* Negro */
         }
         
@@ -576,7 +577,7 @@
 
         <!-- EU Explanation -->
         <div style="background: #E3F2FD; border-left: 3px solid #1E6FB3; padding: 16px; border-radius: 8px; margin-bottom: 30px; font-size: 13px; line-height: 1.6;">
-            <div style="font-weight: 600; color: #175A91; margin-bottom: 8px;">📘 Sobre las Unidades de Establecimiento (EU) en Dominion</div>
+            <div style="font-weight: 600; color: #175A91; margin-bottom: 8px;">📘 Sobre las Unidades de Establecimiento (EU) en la gestión pasiva</div>
             <div style="color: #5F5E5A;">
                 Durante los primeros 2 años, un porcentaje de tus aportes regulares se reserva como Unidades de Establecimiento (EU). Estas EU no se invierten, tienen precio fijo y se usan para pagar todos los fees del producto durante TODO el plazo. 
                 <strong>La calculadora muestra el "Valor de rescate"</strong> (lo que realmente puedes retirar), que excluye las EU.
@@ -600,7 +601,7 @@
                 <span class="toggle-label">Comparar también con BN ETF500</span>
             </div>
             <div class="bn-disclaimer" id="bn-disclaimer">
-                <strong>⚠️ Aviso Importante:</strong> Este fondo replica únicamente el índice S&P 500 (500 empresas USA). A diferencia de IBKR y Dominion, <strong>no permite construir un portafolio diversificado</strong> con bonos, acciones internacionales u otros activos. Es una inversión 100% en acciones estadounidenses.
+                <strong>⚠️ Aviso Importante:</strong> Este fondo replica únicamente el índice S&P 500 (500 empresas USA). A diferencia de IBKR y la gestión pasiva, <strong>no permite construir un portafolio diversificado</strong> con bonos, acciones internacionales u otros activos. Es una inversión 100% en acciones estadounidenses.
                 <br><br>
                 <span style="font-size: 12px;">Fee: 1.00% anual (máximo según prospecto: 5.00%). Sin costos de wire transfer.</span>
             </div>
@@ -656,20 +657,20 @@
                 </div>
             </div>
 
-            <!-- Dominion Card -->
+            <!-- Pasiva Card -->
             <div class="card">
                 <div class="card-header">
-                    <div class="card-indicator indicator-dominion"></div>
-                    <div class="card-title">Gestión Pasiva (Dominion)</div>
+                    <div class="card-indicator indicator-pasiva"></div>
+                    <div class="card-title">Gestión Pasiva (delegada)</div>
                 </div>
                 <div class="card-label">Valor de rescate (lo accesible)</div>
-                <div class="card-value value-dominion" id="dominion-final">$0</div>
+                <div class="card-value value-pasiva" id="pasiva-final">$0</div>
                 <div class="card-divider">
                     <div class="card-row">
                         <span style="color: #888780;">Total en fees</span>
-                        <span style="font-weight: 600;" id="dominion-fees">$0</span>
+                        <span style="font-weight: 600;" id="pasiva-fees">$0</span>
                     </div>
-                    <div class="card-breakdown" id="dominion-breakdown">
+                    <div class="card-breakdown" id="pasiva-breakdown">
                         Fee inicial: $25<br>
                         Fee anual: 0% (cubierto por EU)<br>
                         EU año 1: 0% | año 2: 0%
@@ -740,7 +741,7 @@
                         <tr>
                             <th>Año</th>
                             <th>IBKR Fees</th>
-                            <th>Dominion Fees</th>
+                            <th>Fees Pasiva</th>
                             <th>Diferencia</th>
                         </tr>
                     </thead>
@@ -775,14 +776,14 @@
         let contributions = [];
         let chartInstance = null;
 
-        const dominionFees = {
+        const pasivaFees = {
             5: 0.0265, 6: 0.0215, 7: 0.0185, 8: 0.0165, 9: 0.015,
             10: 0.0135, 11: 0.0123, 12: 0.0117, 13: 0.0116, 14: 0.0116,
             15: 0.0115, 16: 0.0115, 17: 0.0115, 18: 0.0115, 19: 0.0115, 20: 0.0115
         };
 
         // Establishment Units (EU) allocation for years 1-2 by plan term
-        // ALL DATA VERIFIED from official Dominion simulations
+        // ALL DATA VERIFIED from official plan simulations
         const euAllocationYear1 = {
             5: 0.2475,
             6: 0.2970,
@@ -825,8 +826,8 @@
         // CONSTANT across all plan terms
         const euAllocationUnique = 0.0780; // 7.80% for all plans
 
-        function getDominionFee(years) {
-            return dominionFees[years] || 0.0115;
+        function getPasivaFee(years) {
+            return pasivaFees[years] || 0.0115;
         }
 
         function getEUAllocationYear1(years) {
@@ -879,12 +880,12 @@
             let ibkrWireFees = 0;
             let ibkrCommissions = 0;
             
-            // Dominion calculation
+            // Pasiva calculation
             // Inversión inicial: 78% EU año 1, 6.2% EU año 2
             const initialEUYear1 = initial * 0.78;
-            let dominionInvestedBalance = initial * 0.22; // 22% invests
-            let dominionEUBalance = initialEUYear1;
-            let dominionTotalFees = 25; // Initial fee
+            let pasivaInvestedBalance = initial * 0.22; // 22% invests
+            let pasivaEUBalance = initialEUYear1;
+            let pasivaTotalFees = 25; // Initial fee
             
             // Track unique contributions for next year's 6.2% EU fee
             const uniqueContributionsTracker = [];
@@ -905,27 +906,27 @@
             let millenniumTotalFees = 0;
             
             const ibkrBalanceHistory = [initial];
-            const dominionBalanceHistory = [dominionInvestedBalance]; // Show redemption value (invested only)
+            const pasivaBalanceHistory = [pasivaInvestedBalance]; // Show redemption value (invested only)
             const bnBalanceHistory = [initial];
             const millenniumBalanceHistory = [initial];
             const labels = ['0'];
             
             // Yearly fee tracking
             const yearlyIbkrFees = [];
-            const yearlyDominionFees = [];
+            const yearlyPasivaFees = [];
             const yearlyBnFees = [];
             const yearlyMillenniumFees = [];
             
             for (let year = 1; year <= years; year++) {
                 let yearIbkrFees = 0;
-                let yearDominionFees = 0;
+                let yearPasivaFees = 0;
                 let yearBnFees = 0;
                 let yearMillenniumFees = 0;
                 
                 // Track contributions for the year
                 let ibkrYearlyContributions = 0;
-                let dominionInvestedYearlyContributions = 0;
-                let dominionEUYearlyContributions = 0;
+                let pasivaInvestedYearlyContributions = 0;
+                let pasivaEUYearlyContributions = 0;
                 let bnYearlyContributions = 0;
                 let millenniumYearlyContributions = 0;
                 
@@ -951,23 +952,23 @@
                     bnYearlyContributions += totalMonthlyContribution;
                     millenniumYearlyContributions += totalMonthlyContribution;
                     
-                    // Dominion contributions
+                    // Pasiva contributions
                     // Aportes regulares (mensuales)
                     if (year === 1) {
                         const euPercent = getEUAllocationYear1(years);
                         const monthlyInvested = monthly * (1 - euPercent);
                         const monthlyEU = monthly * euPercent;
-                        dominionInvestedYearlyContributions += monthlyInvested;
-                        dominionEUYearlyContributions += monthlyEU;
+                        pasivaInvestedYearlyContributions += monthlyInvested;
+                        pasivaEUYearlyContributions += monthlyEU;
                     } else if (year === 2) {
                         const euPercent = getEUAllocationYear2(years);
                         const monthlyInvested = monthly * (1 - euPercent);
                         const monthlyEU = monthly * euPercent;
-                        dominionInvestedYearlyContributions += monthlyInvested;
-                        dominionEUYearlyContributions += monthlyEU;
+                        pasivaInvestedYearlyContributions += monthlyInvested;
+                        pasivaEUYearlyContributions += monthlyEU;
                     } else {
                         // Año 3+: aportes mensuales van 100% a inversión
-                        dominionInvestedYearlyContributions += monthly;
+                        pasivaInvestedYearlyContributions += monthly;
                     }
                     
                     // Aportes únicos (78% EU año 1, 6.2% EU año 2)
@@ -975,8 +976,8 @@
                         const uniqueEUYear1 = extraContribution * 0.78;
                         const uniqueInvested = extraContribution * 0.22;
                         
-                        dominionInvestedYearlyContributions += uniqueInvested;
-                        dominionEUYearlyContributions += uniqueEUYear1;
+                        pasivaInvestedYearlyContributions += uniqueInvested;
+                        pasivaEUYearlyContributions += uniqueEUYear1;
                         
                         uniqueContributionsTracker.push({
                             amount: extraContribution,
@@ -991,21 +992,21 @@
                     .filter(t => t.yearApplied === year - 1)
                     .reduce((sum, t) => sum + t.pendingYear2Fee, 0);
                 
-                dominionEUYearlyContributions += pendingEU;
+                pasivaEUYearlyContributions += pendingEU;
                 
                 // Apply annual return at end of year
                 ibkrBalance = (ibkrBalance + ibkrYearlyContributions) * (1 + returnRate);
-                dominionInvestedBalance = (dominionInvestedBalance + dominionInvestedYearlyContributions) * (1 + returnRate);
-                dominionEUBalance += dominionEUYearlyContributions; // EU doesn't earn returns
+                pasivaInvestedBalance = (pasivaInvestedBalance + pasivaInvestedYearlyContributions) * (1 + returnRate);
+                pasivaEUBalance += pasivaEUYearlyContributions; // EU doesn't earn returns
                 bnBalance = (bnBalance + bnYearlyContributions) * (1 + returnRate);
                 millenniumBalance = (millenniumBalance + millenniumYearlyContributions) * (1 + returnRate);
                 
-                // NO annual fee deduction for Dominion - EU units cover all fees
+                // NO annual fee deduction for Pasiva - EU units cover all fees
                 // We only track the fee for display purposes
-                const totalDominionBalance = dominionInvestedBalance + dominionEUBalance;
-                const dominionAnnualFee = totalDominionBalance * getDominionFee(years);
-                dominionTotalFees += dominionAnnualFee;
-                yearDominionFees += dominionAnnualFee;
+                const totalPasivaBalance = pasivaInvestedBalance + pasivaEUBalance;
+                const pasivaAnnualFee = totalPasivaBalance * getPasivaFee(years);
+                pasivaTotalFees += pasivaAnnualFee;
+                yearPasivaFees += pasivaAnnualFee;
                 
                 // BN ETF500 - 1% annual fee (deducted from balance)
                 const bnAnnualFee = bnBalance * 0.01;
@@ -1020,12 +1021,12 @@
                 yearMillenniumFees += millenniumAnnualFee;
                 
                 yearlyIbkrFees.push(yearIbkrFees);
-                yearlyDominionFees.push(yearDominionFees);
+                yearlyPasivaFees.push(yearPasivaFees);
                 yearlyBnFees.push(yearBnFees);
                 yearlyMillenniumFees.push(yearMillenniumFees);
                 
                 ibkrBalanceHistory.push(ibkrBalance);
-                dominionBalanceHistory.push(dominionInvestedBalance); // Redemption value = invested only
+                pasivaBalanceHistory.push(pasivaInvestedBalance); // Redemption value = invested only
                 bnBalanceHistory.push(bnBalance);
                 millenniumBalanceHistory.push(millenniumBalance);
                 labels.push(year.toString());
@@ -1033,15 +1034,15 @@
             
             // Update UI
             document.getElementById('ibkr-final').textContent = '$' + Math.round(ibkrBalance).toLocaleString();
-            document.getElementById('dominion-final').textContent = '$' + Math.round(dominionInvestedBalance).toLocaleString();
+            document.getElementById('pasiva-final').textContent = '$' + Math.round(pasivaInvestedBalance).toLocaleString();
             document.getElementById('bn-final').textContent = '$' + Math.round(bnBalance).toLocaleString();
             document.getElementById('millennium-final').textContent = '$' + Math.round(millenniumBalance).toLocaleString();
             document.getElementById('ibkr-fees').textContent = '$' + Math.round(ibkrTotalFees).toLocaleString();
-            document.getElementById('dominion-fees').textContent = '$' + Math.round(dominionTotalFees).toLocaleString();
+            document.getElementById('pasiva-fees').textContent = '$' + Math.round(pasivaTotalFees).toLocaleString();
             document.getElementById('bn-fees').textContent = '$' + Math.round(bnTotalFees).toLocaleString();
             document.getElementById('millennium-fees').textContent = '$' + Math.round(millenniumTotalFees).toLocaleString();
             
-            // Generate comparisons: Dominion vs each active fund
+            // Generate comparisons: Pasiva vs each active fund
             const comparisonsContainer = document.getElementById('comparisons-container');
             comparisonsContainer.innerHTML = '';
             
@@ -1073,19 +1074,19 @@
             }
             
             comparisons.forEach(comp => {
-                const difference = comp.fees - dominionTotalFees;
+                const difference = comp.fees - pasivaTotalFees;
                 const absDifference = Math.abs(difference);
                 const isSaving = difference > 0;
                 
                 const compBox = document.createElement('div');
                 compBox.className = 'highlight-box';
-                // Verde cuando ahorras con Dominion, Rojo cuando cuesta más con Dominion
+                // Verde cuando ahorras con gestión pasiva, Rojo cuando cuesta más
                 compBox.style.background = isSaving 
                     ? 'linear-gradient(135deg, #22C55E 0%, #16A34A 100%)' // Verde
                     : 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'; // Rojo
                 
                 compBox.innerHTML = `
-                    <div class="highlight-label">${isSaving ? 'Ahorras' : 'Costo adicional'} con Dominion vs ${comp.name}</div>
+                    <div class="highlight-label">${isSaving ? 'Ahorras' : 'Costo adicional'} con gestión pasiva vs ${comp.name}</div>
                     <div class="highlight-value">$${Math.round(absDifference).toLocaleString()}</div>
                     <div class="highlight-text">${isSaving ? 'menos en fees' : 'más en fees'} durante el plazo</div>
                 `;
@@ -1102,15 +1103,15 @@
             const hasInitial = initial > 0;
             const hasUniqueContributions = contributions.length > 0;
             
-            let dominionBreakdownText = `Fee inicial: $25<br>` +
-                `Fee anual: ${(getDominionFee(years) * 100).toFixed(2)}% (cubierto por EU)<br>` +
+            let pasivaBreakdownText = `Fee inicial: $25<br>` +
+                `Fee anual: ${(getPasivaFee(years) * 100).toFixed(2)}% (cubierto por EU)<br>` +
                 `<strong>Aportes mensuales:</strong> EU año 1: ${euYear1Percent}% | año 2: ${euYear2Percent}%`;
             
             if (hasInitial || hasUniqueContributions) {
-                dominionBreakdownText += `<br><strong>Inv. inicial y aportes únicos:</strong> 78% EU año 1 | 6.2% EU año 2`;
+                pasivaBreakdownText += `<br><strong>Inv. inicial y aportes únicos:</strong> 78% EU año 1 | 6.2% EU año 2`;
             }
             
-            document.getElementById('dominion-breakdown').innerHTML = dominionBreakdownText;
+            document.getElementById('pasiva-breakdown').innerHTML = pasivaBreakdownText;
             
             document.getElementById('bn-breakdown').innerHTML = 
                 `Fee anual: 1.00%<br>` +
@@ -1130,7 +1131,7 @@
                 tableHeader.innerHTML = `
                     <th>Año</th>
                     <th>IBKR</th>
-                    <th>Dominion</th>
+                    <th>Pasiva</th>
                     <th>BN ETF500</th>
                     <th>Millennium</th>
                 `;
@@ -1138,21 +1139,21 @@
                 tableHeader.innerHTML = `
                     <th>Año</th>
                     <th>IBKR</th>
-                    <th>Dominion</th>
+                    <th>Pasiva</th>
                     <th>BN ETF500</th>
                 `;
             } else if (millenniumEnabled) {
                 tableHeader.innerHTML = `
                     <th>Año</th>
                     <th>IBKR</th>
-                    <th>Dominion</th>
+                    <th>Pasiva</th>
                     <th>Millennium</th>
                 `;
             } else {
                 tableHeader.innerHTML = `
                     <th>Año</th>
                     <th>IBKR Fees</th>
-                    <th>Dominion Fees</th>
+                    <th>Fees Pasiva</th>
                     <th>Diferencia</th>
                 `;
             }
@@ -1163,7 +1164,7 @@
                     row.innerHTML = `
                         <td>${i + 1}</td>
                         <td style="color: #FF6B35; font-weight: 500;">$${Math.round(yearlyIbkrFees[i]).toLocaleString()}</td>
-                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyDominionFees[i]).toLocaleString()}</td>
+                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyPasivaFees[i]).toLocaleString()}</td>
                         <td style="color: #2B7AB5; font-weight: 500;">$${Math.round(yearlyBnFees[i]).toLocaleString()}</td>
                         <td style="color: #DC3545; font-weight: 500;">$${Math.round(yearlyMillenniumFees[i]).toLocaleString()}</td>
                     `;
@@ -1171,22 +1172,22 @@
                     row.innerHTML = `
                         <td>${i + 1}</td>
                         <td style="color: #FF6B35; font-weight: 500;">$${Math.round(yearlyIbkrFees[i]).toLocaleString()}</td>
-                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyDominionFees[i]).toLocaleString()}</td>
+                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyPasivaFees[i]).toLocaleString()}</td>
                         <td style="color: #2B7AB5; font-weight: 500;">$${Math.round(yearlyBnFees[i]).toLocaleString()}</td>
                     `;
                 } else if (millenniumEnabled) {
                     row.innerHTML = `
                         <td>${i + 1}</td>
                         <td style="color: #FF6B35; font-weight: 500;">$${Math.round(yearlyIbkrFees[i]).toLocaleString()}</td>
-                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyDominionFees[i]).toLocaleString()}</td>
+                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyPasivaFees[i]).toLocaleString()}</td>
                         <td style="color: #DC3545; font-weight: 500;">$${Math.round(yearlyMillenniumFees[i]).toLocaleString()}</td>
                     `;
                 } else {
                     row.innerHTML = `
                         <td>${i + 1}</td>
                         <td style="color: #FF6B35; font-weight: 500;">$${Math.round(yearlyIbkrFees[i]).toLocaleString()}</td>
-                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyDominionFees[i]).toLocaleString()}</td>
-                        <td style="font-weight: 600;">$${Math.round(yearlyIbkrFees[i] - yearlyDominionFees[i]).toLocaleString()}</td>
+                        <td style="color: #2C2C2A; font-weight: 500;">$${Math.round(yearlyPasivaFees[i]).toLocaleString()}</td>
+                        <td style="font-weight: 600;">$${Math.round(yearlyIbkrFees[i] - yearlyPasivaFees[i]).toLocaleString()}</td>
                     `;
                 }
             }
@@ -1209,8 +1210,8 @@
                     pointHoverRadius: 6
                 },
                 {
-                    label: 'Dominion (Gestión Pasiva)',
-                    data: dominionBalanceHistory,
+                    label: 'Gestión Pasiva',
+                    data: pasivaBalanceHistory,
                     borderColor: '#2C2C2A',
                     backgroundColor: 'rgba(44, 44, 42, 0.1)',
                     borderWidth: 3,

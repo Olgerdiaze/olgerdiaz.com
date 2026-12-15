@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard de Inversiones · Sistema GEM</title>
@@ -203,7 +204,7 @@
     <!-- BOLSA / BROKERS -->
     <div class="card">
       <div class="card-title"><div class="dot" style="background:var(--accent)"></div> Bolsa · Portafolios y Brokers</div>
-      <div class="card-subtitle">Una línea por cada portafolio o cuenta de inversión que tengas abierta (IBKR, Schwab, Dominion, etc.)</div>
+      <div class="card-subtitle">Una línea por cada portafolio o cuenta de inversión que tengas abierta (IBKR, Schwab, plan de gestión delegada, etc.)</div>
       <div class="input-header row-bolsa">
         <div class="col-lbl">Descripción</div><div class="col-lbl">Plataforma</div><div class="col-lbl">Valor ₡</div><div class="col-lbl">Valor $</div><div class="col-lbl">Aporte/mes $</div><div></div>
       </div>
@@ -354,7 +355,7 @@ const SECS = {
   bancarias:   {ids:[],data:{},type:'banc'},
   otras:       {ids:[],data:{},type:'otras'},
 };
-const BROKERS=['IBKR','Schwab','Dominion','Otro','N/A · Sin cuenta aún'];
+const BROKERS=['IBKR','Schwab','Gestión delegada','Otro','N/A · Sin cuenta aún'];
 const PLATAFORMA_NA='N/A · Sin cuenta aún';
 const CATS_OTRAS=['Criptomonedas','Bienes raíces (renta)','Fondos de inversión','Arte / Colecionables','Otro'];
 let currency='CRC', resultData=null;

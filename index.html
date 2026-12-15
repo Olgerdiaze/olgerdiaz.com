@@ -152,6 +152,31 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
 .f-top a{margin-left:18px;font-weight:600;text-decoration:none}
 .disc{background:#F6F8F9;border-radius:16px;padding:22px 24px;line-height:1.6}
 .disc strong{color:var(--ink)}
+
+/* CHAT WHATSAPP */
+.wa{max-width:440px;margin:6px 0 30px;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(45,61,71,.16),0 2px 6px rgba(45,61,71,.06);border:1px solid #E3E8EC;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+.wa-top{display:flex;align-items:center;gap:12px;background:#F0F2F5;padding:12px 16px;border-bottom:1px solid #E3E8EC}
+.wa-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;border:1px solid #E3E8EC}
+.wa-av svg{width:24px;height:24px}
+.wa-name{font-weight:700;font-size:15.5px;line-height:1.2}
+.wa-st{font-size:12.5px;color:#667781;height:16px}
+.wa-st.typing{color:#1DAA61}
+.wa-body{background:#EFEAE2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;padding:16px 14px 18px;min-height:268px;display:flex;flex-direction:column;gap:5px;justify-content:flex-end}
+.wa-day{align-self:center;font-size:11.5px;color:#54656F;background:#fff;padding:4px 10px;border-radius:8px;margin-bottom:6px;box-shadow:0 1px .5px rgba(0,0,0,.1)}
+.msg{max-width:82%;padding:7px 10px 6px;border-radius:10px;font-size:15px;line-height:1.38;color:#111B21;box-shadow:0 1px .5px rgba(0,0,0,.13);position:relative;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .28s ease,transform .28s ease}
+.msg.show{opacity:1;transform:none}
+.msg.in{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.msg.out{align-self:flex-end;background:#D9FDD3;border-top-right-radius:3px}
+.msg .t{float:right;font-size:11px;color:#667781;margin:6px 0 -3px 10px;white-space:nowrap}
+.msg .ck{color:#8696A0;margin-left:3px;letter-spacing:-3px;transition:color .3s}
+.msg .ck.read{color:#53BDEB}
+.dots{align-self:flex-end;background:#D9FDD3;border-radius:10px;border-top-right-radius:3px;padding:11px 13px;display:none;gap:4px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.dots.left{align-self:flex-start;background:#fff;border-radius:10px;border-top-left-radius:3px}
+.dots.on{display:flex}
+.dots i{width:7px;height:7px;border-radius:50%;background:#8696A0;animation:bl 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.msg{transition:none}.dots i{animation:none}}
 </style>
 </head>
 <body>
@@ -176,6 +201,21 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
   <div class="wrap">
     <div class="eyebrow">Educación financiera para profesionales en Costa Rica</div>
     <h1>Aprenda a invertir en Bolsa desde Costa Rica, <em class="s">con un sistema.</em></h1>
+    <div class="wa" aria-label="Ejemplo de conversación por WhatsApp" role="img">
+      <div class="wa-top">
+        <div class="wa-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 3.5 L26 14.5 L21 19.5 L26 24.5 L15 35.5 L1.5 22 Q0 19.5 1.5 17 Z" fill="#35A8E8"/><rect x="23.5" y="14.8" width="9.5" height="9.5" rx="2" transform="rotate(45 28.25 19.55)" fill="#2D3D47"/></svg></div>
+        <div><div class="wa-name">Olger Díaz · Método GEM</div><div class="wa-st" id="waSt">en línea</div></div>
+      </div>
+      <div class="wa-body" id="waBody">
+        <div class="wa-day">Hoy</div>
+        <div class="msg out" data-who="out"><span class="txt">Hola Olger 👋</span><span class="t">8:01 p. m.<span class="ck">✓✓</span></span></div>
+        <div class="msg out" data-who="out"><span class="txt">Quiero empezar a invertir en la Bolsa, pero no sé por dónde empezar</span><span class="t">8:01 p. m.<span class="ck">✓✓</span></span></div>
+        <div class="msg in" data-who="in"><span class="txt">¡Hola! Con mucho gusto le ayudo 🙌</span><span class="t">8:02 p. m.</span></div>
+        <div class="msg in" data-who="in"><span class="txt">Agendemos una llamada de 30 minutos y vemos juntos por dónde empezar en su caso.</span><span class="t">8:02 p. m.</span></div>
+        <div class="msg out" data-who="out"><span class="txt">¡Excelente! 🙏</span><span class="t">8:03 p. m.<span class="ck">✓✓</span></span></div>
+        <div class="dots" id="waDots"><i></i><i></i><i></i></div>
+      </div>
+    </div>
     <p class="lead">Acompañamiento 1 a 1 para ordenar sus finanzas y empezar a invertir en la Bolsa a largo plazo. Con calma, con un plan escrito y a su ritmo. No es trading.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="https://calendly.com/finanzasconolger/30min" target="_blank" rel="noopener">Agendar llamada de diagnóstico →</a>
@@ -366,5 +406,34 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var body=document.getElementById('waBody'); if(!body) return;
+  var msgs=[].slice.call(body.querySelectorAll('.msg')), dots=document.getElementById('waDots'), st=document.getElementById('waSt');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function readAll(){ msgs.forEach(function(m){var c=m.querySelector('.ck'); if(c) c.classList.add('read');}); }
+  if(reduce){ msgs.forEach(function(m){m.classList.add('show')}); readAll(); return; }
+  var timers=[]; function at(ms,fn){timers.push(setTimeout(fn,ms));}
+  function run(){
+    timers.forEach(clearTimeout); timers=[];
+    msgs.forEach(function(m){m.classList.remove('show'); m.style.display='none'; var c=m.querySelector('.ck'); if(c) c.classList.remove('read');});
+    dots.classList.remove('on','left'); st.textContent='en línea'; st.classList.remove('typing');
+    var t=600;
+    msgs.forEach(function(m,i){
+      var mine=m.dataset.who==='out', len=m.querySelector('.txt').textContent.length;
+      var typing=Math.min(2200,600+len*28), prev=msgs[i-1];
+      if(!mine && (!prev || prev.dataset.who!=='in')) at(t-200,readAll);
+      at(t,function(){ dots.classList.toggle('left',!mine); dots.classList.add('on'); body.appendChild(dots); if(!mine){st.textContent='escribiendo…';st.classList.add('typing');} });
+      t+=typing;
+      at(t,function(){ dots.classList.remove('on'); st.textContent='en línea'; st.classList.remove('typing'); m.style.display=''; requestAnimationFrame(function(){m.classList.add('show')}); });
+      t+= mine ? 700 : 900;
+    });
+    at(t+400,readAll);
+    at(t+5200,run);
+  }
+  var started=false, io='IntersectionObserver' in window ? new IntersectionObserver(function(e){ if(e[0].isIntersecting && !started){started=true; run();} }) : null;
+  if(io) io.observe(body); else run();
+})();
+</script>
 </body>
 </html>

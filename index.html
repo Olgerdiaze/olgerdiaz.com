@@ -193,6 +193,39 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
 .btn-cal:hover{background:#1468A9}
 .btn-wa{background:#168F47;color:#fff;box-shadow:0 8px 24px rgba(22,143,71,.22)}
 .btn-wa:hover{background:#127A3C}
+
+/* CASOS DE EXITO */
+#casos{background:linear-gradient(180deg,#fff 0%,var(--sky) 100%);overflow:hidden}
+.casos-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.casos-head .lead{margin-top:16px}
+.casos-nav{display:flex;align-items:center;gap:10px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid #D5E2EC;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.arrow:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.arrow:disabled{opacity:.35;cursor:default}
+.arrow svg{width:20px;height:20px}
+.casos-count{font-size:14px;font-weight:600;color:var(--muted);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.casos-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*20px)/3);gap:20px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 18px}
+.casos-track::-webkit-scrollbar{display:none}
+.caso{scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid #E6EEF4;box-shadow:0 10px 30px rgba(24,104,184,.06)}
+.vid{position:relative;aspect-ratio:16/9;background:#0F1A22;border:0;padding:0;cursor:pointer;width:100%;display:block}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.94;transition:opacity .2s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play i{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}
+.vid:hover .play i{transform:scale(1.07)}
+.vid .play svg{width:20px;height:20px;margin-left:3px;fill:var(--ink)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.caso-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--sky);color:var(--deep)}
+.chip.fin{background:#E3F5EC;color:#1D6B4A}
+.caso blockquote{font-family:var(--serif);font-size:21px;line-height:1.34;color:var(--ink)}
+.caso .who{margin-top:auto;padding-top:6px;font-weight:700;font-size:15.5px}
+.caso .who small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.casos-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.yt-all{font-weight:700;color:var(--deep);text-decoration:none;font-size:15px}
+.yt-all:hover{text-decoration:underline}
+@media(max-width:960px){.casos-track{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:620px){.casos-track{grid-auto-columns:86%;gap:14px}.caso blockquote{font-size:20px}.arrow{width:42px;height:42px}}
 </style>
 </head>
 <body>
@@ -206,6 +239,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
     <div class="links">
       <a href="#programas">Programas</a>
       <a href="#como-funciona">Cómo funciona</a>
+      <a href="#casos">Casos</a>
       <a href="#herramientas">Recursos gratis</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a class="btn btn-primary" href="https://calendly.com/finanzasconolger/30min" target="_blank" rel="noopener">Agendar llamada</a>
@@ -342,6 +376,28 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
   </div>
 </section>
 
+<section id="casos">
+  <div class="wrap">
+    <div class="casos-head">
+      <div>
+        <div class="eyebrow">Casos de éxito</div>
+        <h2>Profesionales que ya <em class="s">dieron el paso.</em></h2>
+        <p class="lead">Historias reales de clientes, contadas por ellos mismos: de no saber por dónde empezar a tener sus finanzas en orden y entender cómo invertir en la Bolsa a largo plazo.</p>
+      </div>
+      <div class="casos-nav">
+        <button class="arrow" id="casos-prev" aria-label="Casos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="casos-count" id="casos-count" aria-live="polite"></span>
+        <button class="arrow" id="casos-next" aria-label="Más casos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="casos-track" id="casos-track" tabindex="0" aria-label="Casos de éxito"></div>
+    <div class="casos-foot">
+      <span>Frases tomadas de las entrevistas en video, con permiso de cada cliente. La experiencia de cada persona puede variar.</span>
+      <a class="yt-all" href="https://www.youtube.com/playlist?list=PLYnSANG0wR_6v2nYlfTd3ZZ0WO03jrO7t" target="_blank" rel="noopener">Ver todos en YouTube →</a>
+    </div>
+  </div>
+</section>
+
 <section id="comunidad" style="background:var(--cream)">
   <div class="wrap mm">
     <img src="assets/mastermind-2026.jpg" alt="Clientes del Método GEM en un Mastermind presencial en Poás, abril de 2026" loading="lazy">
@@ -451,6 +507,44 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font
   }
   var started=false, io='IntersectionObserver' in window ? new IntersectionObserver(function(e){ if(e[0].isIntersecting && !started){started=true; run();} }) : null;
   if(io) io.observe(body); else run();
+})();
+</script>
+<script>
+(function(){
+  const track=document.getElementById('casos-track'),prev=document.getElementById('casos-prev'),next=document.getElementById('casos-next'),count=document.getElementById('casos-count');
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  function card(c){
+    const nuevo=!c.frase;
+    const chip=c.tipo==='fin'?'<span class="chip fin">Ordenó sus finanzas para invertir</span>':nuevo?'<span class="chip">Nuevo caso de éxito</span>':'<span class="chip">Aprendió a invertir en Bolsa</span>';
+    const quote=nuevo?'<blockquote>Mire su historia completa en el video.</blockquote>':'<blockquote>“'+esc(c.frase)+'”</blockquote>';
+    const who=c.nombre?'<div class="who">'+esc(c.nombre)+(c.detalle?'<small>'+esc(c.detalle)+'</small>':'')+'</div>':'';
+    return '<article class="caso"><button class="vid" data-id="'+esc(c.id)+'" aria-label="Ver el video'+(c.nombre?' de '+esc(c.nombre):'')+'"><img src="https://i.ytimg.com/vi/'+esc(c.id)+'/hqdefault.jpg" alt="" loading="lazy"><span class="play"><i>'+play+'</i></span></button><div class="caso-body">'+chip+quote+who+'</div></article>';
+  }
+  function step(){const c=track.querySelector('.caso');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||20):track.clientWidth}
+  function update(){
+    const n=track.children.length;if(!n)return;
+    const w=step(),vis=Math.max(1,Math.round(track.clientWidth/w)),first=Math.round(track.scrollLeft/w);
+    const a=Math.min(first+1,n),z=Math.min(first+vis,n);count.textContent=(a===z?a:a+'–'+z)+' de '+n;
+    prev.disabled=track.scrollLeft<4;
+    next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+  }
+  prev.onclick=()=>track.scrollBy({left:-step()});
+  next.onclick=()=>track.scrollBy({left:step()});
+  track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
+  addEventListener('resize',update);
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
+  track.addEventListener('click',e=>{
+    const b=e.target.closest('.vid');if(!b||b.tagName!=='BUTTON')return;
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';
+    f.title=b.getAttribute('aria-label');
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    const w=document.createElement('div');w.className='vid';w.append(f);b.replaceWith(w);
+  });
+  fetch('casos.json',{cache:'no-cache'}).then(r=>r.json()).then(list=>{
+    track.innerHTML=list.map(card).join('');update();
+  }).catch(()=>{document.getElementById('casos').hidden=true});
 })();
 </script>
 </body>

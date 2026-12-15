@@ -1,0 +1,22 @@
+name: Actualizar casos de éxito
+on:
+  schedule:
+    - cron: "0 14 1 * *"   # día 1 de cada mes, 8:00 am hora CR
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sync_casos.py
+      - name: Guardar cambios
+        run: |
+          if ! git diff --quiet casos.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add casos.json
+            git commit -m "Casos de éxito: sincronizado con la playlist de YouTube"
+            git push
+          fi

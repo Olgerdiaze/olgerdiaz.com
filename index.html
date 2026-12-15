@@ -1,515 +1,371 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Olger Díaz — Método GEM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olger Díaz · Método GEM | Aprenda a invertir desde Costa Rica</title>
+<meta name="description" content="Acompañamiento 1 a 1 para profesionales en Costa Rica que quieren ordenar sus finanzas y aprender a invertir en la Bolsa a largo plazo, con un sistema claro. Contenido educativo.">
+<meta property="og:title" content="Olger Díaz · Método GEM">
+<meta property="og:description" content="Aprenda a invertir en la Bolsa desde Costa Rica, con un sistema. Acompañamiento 1 a 1 para profesionales.">
+<meta property="og:image" content="https://olgerdiaz.com/assets/logo-metodo-gem.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M15 3.5 L26 14.5 L21 19.5 L26 24.5 L15 35.5 L1.5 22 Q0 19.5 1.5 17 Z' fill='%2335A8E8'/%3E%3Crect x='23.5' y='14.8' width='9.5' height='9.5' rx='2' transform='rotate(45 28.25 19.55)' fill='%232D3D47'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gem:#35A8E8; --ink:#2D3D47; --deep:#1868B8; --sky:#EAF6FD; --cream:#FBF7EE;
+  --yellow:#F5C84B; --mint:#BFE8D6; --muted:#5E6C76; --line:#E3E8EC; --white:#fff;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  --serif:ui-serif,"New York","Instrument Serif",Georgia,serif;
+  --r:20px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{text-wrap:pretty}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(45,61,71,.18)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-light{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gem);outline-offset:3px}
+section{padding:96px 0}
 
-    :root {
-      --blue:      #4A8FC2;
-      --blue-dark: #2D6A96;
-      --slate:     #2C3A47;
-      --grey-bg:   #F2F3F5;
-      --grey-line: #E0E3E8;
-      --grey-text: #7A8694;
-      --white:     #FFFFFF;
-      --black:     #111418;
-      --radius:    14px;
-      --ease:      0.2s ease;
-    }
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-top:-2px}
+.links{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links .btn{padding:10px 18px;font-size:15px;color:#fff}
+@media(max-width:820px){.links a:not(.btn){display:none}}
 
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--white);
-      color: var(--black);
-      -webkit-font-smoothing: antialiased;
-    }
+/* HERO */
+.hero{padding:88px 0 72px;background:radial-gradient(900px 420px at 85% 0%,var(--sky),transparent 70%)}
+.hero h1{font-size:clamp(42px,6.6vw,80px);font-weight:800;margin:18px 0 22px;max-width:15ch}
+.hero h1 em.s{color:var(--gem)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:44px;font-size:15px;color:var(--muted)}
+.trust b{color:var(--ink)}
 
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.93);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--grey-line);
-      height: 62px;
-      display: flex; align-items: center;
-      padding: 0 6%;
-      justify-content: space-between;
-    }
-    .nav-brand {
-      display: flex; align-items: center; gap: 11px;
-      text-decoration: none;
-    }
-    .brand-text {
-      font-size: 15px; font-weight: 600;
-      color: var(--slate); letter-spacing: -0.2px;
-    }
-    .brand-text span { color: var(--blue); }
-    .nav-right { display: flex; gap: 24px; align-items: center; }
-    .nav-link {
-      font-size: 14px; color: var(--grey-text);
-      text-decoration: none; font-weight: 400;
-      transition: color var(--ease);
-    }
-    .nav-link:hover { color: var(--black); }
-    .nav-cta {
-      background: var(--blue); color: white;
-      padding: 9px 20px; border-radius: 8px;
-      font-size: 14px; font-weight: 500;
-      text-decoration: none;
-      transition: background var(--ease);
-    }
-    .nav-cta:hover { background: var(--blue-dark); }
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.stat{background:var(--cream);border-radius:var(--r);padding:28px}
+.stat b{display:block;font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-weight:500}
+@media(max-width:720px){.stats{grid-template-columns:1fr}}
 
-    /* HERO */
-    .hero {
-      text-align: center;
-      padding: 88px 6% 72px;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: #EAF3FB; color: var(--blue-dark);
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 1px; text-transform: uppercase;
-      padding: 5px 14px; border-radius: 100px;
-      margin-bottom: 24px;
-    }
-    .hero-eyebrow::before {
-      content: ''; width: 5px; height: 5px;
-      background: var(--blue); border-radius: 50%;
-    }
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1.05; letter-spacing: -1.5px;
-      color: var(--slate); margin-bottom: 10px;
-    }
-    .hero h1 .gem { color: var(--blue); }
-    .hero-sub {
-      font-size: 17px; color: var(--grey-text);
-      font-weight: 300; max-width: 480px;
-      margin: 0 auto 56px; line-height: 1.65;
-    }
+/* PARA QUIEN */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:32px;background:#fff}
+.card .tag{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.card p{color:var(--muted);margin-top:10px}
+.card ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.card li{padding-left:28px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px;background:var(--gem);transform:rotate(45deg) scale(.75)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
 
-    /* TILES */
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      max-width: 860px; margin: 0 auto;
-    }
-    .tile {
-      background: var(--grey-bg);
-      border: 1.5px solid var(--grey-line);
-      border-radius: var(--radius);
-      padding: 32px 28px 40px;
-      text-align: left;
-      text-decoration: none;
-      display: block;
-      transition: border-color var(--ease), transform var(--ease), background var(--ease);
-      position: relative; overflow: hidden;
-    }
-    .tile:hover {
-      border-color: var(--blue);
-      transform: translateY(-3px);
-      background: var(--white);
-    }
-    .tile-icon {
-      width: 42px; height: 42px;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px; font-size: 20px;
-    }
-    .icon-blue  { background: #D6EAF8; }
-    .icon-slate { background: #D8DDE3; }
-    .icon-teal  { background: #D5EEE9; }
-    .icon-free  { background: #FEF3CD; }
-    .tile h3 {
-      font-size: 16px; font-weight: 600;
-      color: var(--slate); margin-bottom: 8px; line-height: 1.3;
-    }
-    .tile p {
-      font-size: 13px; color: var(--grey-text);
-      line-height: 1.6; font-weight: 300;
-    }
-    .tile-arrow {
-      position: absolute; bottom: 18px; right: 22px;
-      font-size: 18px; color: var(--grey-line);
-      transition: color var(--ease), transform var(--ease);
-    }
-    .tile:hover .tile-arrow { color: var(--blue); transform: translate(3px,-3px); }
+/* PROGRAMAS */
+#programas{background:var(--ink);color:#fff}
+#programas .eyebrow{color:var(--mint)}
+#programas .lead{color:#C9D3DA}
+.progs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-top:48px}
+.prog{background:#36495A;border-radius:var(--r);padding:32px;display:flex;flex-direction:column}
+.prog.main{background:var(--gem);color:#fff}
+.prog .pill{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--yellow);color:var(--ink);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.prog h3{font-size:28px}
+.prog .meta{font-size:14px;font-weight:600;opacity:.8;margin-top:6px}
+.prog p{margin-top:14px;opacity:.92}
+.prog ul{list-style:none;margin:20px 0 28px;display:grid;gap:9px;font-size:15.5px}
+.prog li{padding-left:22px;position:relative}
+.prog li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.prog .btn{margin-top:auto;align-self:flex-start}
+.prog:not(.main) .btn{background:#fff;color:var(--ink)}
+.prog.main .btn{background:var(--ink);color:#fff}
+.note{margin-top:22px;font-size:14.5px;color:#C9D3DA}
+@media(max-width:960px){.progs{grid-template-columns:1fr}}
 
-    /* TABS SECTION */
-    .tabs-section {
-      background: var(--grey-bg);
-      border-top: 1px solid var(--grey-line);
-      padding: 72px 6%;
-    }
-    .tabs-inner { max-width: 860px; margin: 0 auto; }
+/* PASOS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;counter-reset:s}
+.step{background:var(--cream);border-radius:var(--r);padding:28px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;margin-bottom:18px}
+.step p{color:var(--muted);margin-top:8px;font-size:15.5px}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 
-    .tab-nav {
-      display: flex; gap: 4px;
-      background: white; border: 1px solid var(--grey-line);
-      border-radius: 10px; padding: 4px;
-      margin-bottom: 36px; width: fit-content;
-    }
-    .tab-btn {
-      padding: 10px 24px; border-radius: 7px;
-      font-size: 14px; font-weight: 500;
-      border: none; background: transparent;
-      color: var(--grey-text); cursor: pointer;
-      transition: all var(--ease);
-      font-family: 'DM Sans', sans-serif;
-    }
-    .tab-btn.active {
-      background: var(--blue); color: white;
-      box-shadow: 0 2px 10px rgba(74,143,194,0.3);
-    }
-    .tab-btn:not(.active):hover { color: var(--black); background: var(--grey-bg); }
-    .tab-panel { display: none; animation: fadeUp 0.22s ease; }
-    .tab-panel.active { display: block; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: none; }
-    }
+/* MASTERMIND */
+.mm{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.mm img{border-radius:var(--r);width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 60%}
+.mm p{color:var(--muted);margin-top:16px;font-size:18px}
+@media(max-width:860px){.mm{grid-template-columns:1fr}}
 
-    /* TAB: PROGRAMAS */
-    .programs-grid {
-      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
-    }
-    .prog-card {
-      background: white; border: 1.5px solid var(--grey-line);
-      border-radius: var(--radius); padding: 28px;
-      transition: border-color var(--ease), transform var(--ease);
-      position: relative;
-    }
-    .prog-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .prog-card.featured { background: var(--slate); border-color: var(--slate); }
-    .feat-badge {
-      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      background: var(--blue); color: white;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
-      text-transform: uppercase; padding: 3px 12px;
-      border-radius: 100px; white-space: nowrap;
-    }
-    .prog-months {
-      font-size: 11px; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.8px; color: var(--blue); margin-bottom: 8px;
-    }
-    .prog-card.featured .prog-months { color: #7EC8E3; }
-    .prog-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 19px; color: var(--black); margin-bottom: 6px; line-height: 1.2;
-    }
-    .prog-card.featured .prog-name { color: white; }
-    .prog-price { font-size: 24px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
-    .prog-card.featured .prog-price { color: white; }
-    .prog-pair { font-size: 12px; color: var(--grey-text); margin-bottom: 20px; }
-    .prog-card.featured .prog-pair { color: rgba(255,255,255,0.5); }
-    .prog-divider { height: 1px; background: var(--grey-line); margin: 16px 0; }
-    .prog-card.featured .prog-divider { background: rgba(255,255,255,0.15); }
-    .prog-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .prog-item {
-      font-size: 13px; color: var(--grey-text);
-      display: flex; gap: 9px; align-items: flex-start; line-height: 1.4;
-    }
-    .prog-card.featured .prog-item { color: rgba(255,255,255,0.65); }
-    .prog-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: var(--blue); margin-top: 6px; flex-shrink: 0;
-    }
-    .prog-card.featured .prog-dot { background: #7EC8E3; }
-    .prog-btn {
-      display: block; text-align: center; margin-top: 24px; padding: 11px;
-      border-radius: 8px; font-size: 14px; font-weight: 500;
-      text-decoration: none; transition: all var(--ease);
-      font-family: 'DM Sans', sans-serif; cursor: pointer; border: none;
-    }
-    .btn-outline {
-      background: var(--grey-bg); color: var(--black); border: 1px solid var(--grey-line);
-    }
-    .btn-outline:hover { background: var(--blue); color: white; border-color: var(--blue); }
-    .btn-fill { background: var(--blue); color: white; }
-    .btn-fill:hover { background: var(--blue-dark); }
+/* HERRAMIENTAS */
+#herramientas{background:var(--sky)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tool{background:#fff;border-radius:var(--r);padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.tool:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(24,104,184,.12)}
+.tool span{font-size:28px}
+.tool p{color:var(--muted);font-size:15.5px}
+.tool b.go{margin-top:auto;color:var(--deep);font-size:15px;padding-top:10px}
+@media(max-width:860px){.tools{grid-template-columns:1fr}}
 
-    /* TAB: RECURSOS */
-    .recursos-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px;
-    }
-    .recurso-card {
-      background: white; border: 1.5px solid var(--grey-line);
-      border-radius: var(--radius); padding: 24px;
-      transition: border-color var(--ease), transform var(--ease);
-    }
-    .recurso-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .rec-tag {
-      display: inline-block; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.6px; text-transform: uppercase;
-      padding: 3px 9px; border-radius: 4px; margin-bottom: 14px;
-    }
-    .tag-live { background: #D6EAF8; color: var(--blue-dark); }
-    .tag-soon { background: var(--grey-bg); color: var(--grey-text); }
-    .recurso-card h4 { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 7px; line-height: 1.35; }
-    .recurso-card p { font-size: 13px; color: var(--grey-text); line-height: 1.6; margin-bottom: 16px; }
-    .rec-link { font-size: 13px; font-weight: 500; color: var(--blue); text-decoration: none; }
-    .rec-link:hover { text-decoration: underline; }
-    .rec-soon { font-size: 13px; color: var(--grey-text); font-style: italic; }
+/* SOBRE MI */
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+.about .facts{display:grid;gap:12px;margin-top:8px}
+.about .facts div{background:var(--cream);border-radius:16px;padding:18px 20px;font-weight:600}
+.about .facts small{display:block;color:var(--muted);font-weight:500}
+.about p{color:var(--muted);font-size:18px;margin-top:16px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
 
-    /* FOOTER */
-    .footer-wrap { border-top: 1px solid var(--grey-line); }
-    footer {
-      max-width: 860px; margin: 0 auto; padding: 32px 6%;
-    }
-    .footer-content { display: flex; flex-direction: column; gap: 20px; }
-    .footer-top {
-      display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 16px;
-    }
-    .footer-copy { font-size: 13px; color: var(--grey-text); }
-    .footer-copy strong { color: var(--black); }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { font-size: 13px; color: var(--grey-text); text-decoration: none; transition: color var(--ease); }
-    .footer-links a:hover { color: var(--blue); }
-    .disclosure {
-      font-size: 12px; color: var(--grey-text);
-      line-height: 1.6; padding-top: 16px;
-      border-top: 1px solid var(--grey-line);
-    }
-    .disclosure strong { color: var(--slate); }
+/* FAQ */
+.faq{max-width:820px;margin-top:40px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--gem)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:17px}
 
-    /* MODAL */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(17,20,24,0.5);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-    }
-    .modal-overlay.active { display: block; }
-    .modal {
-      display: none; position: fixed;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -48%);
-      background: white; border-radius: 20px;
-      padding: 36px; width: 90%; max-width: 480px;
-      z-index: 201;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.15);
-      animation: modalIn 0.25s ease;
-    }
-    .modal.active { display: block; }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translate(-50%, -45%); }
-      to   { opacity: 1; transform: translate(-50%, -50%); }
-    }
-    .modal-close {
-      position: absolute; top: 16px; right: 16px;
-      background: var(--grey-bg); border: none;
-      width: 30px; height: 30px; border-radius: 50%;
-      font-size: 13px; cursor: pointer; color: var(--grey-text);
-      transition: background var(--ease);
-    }
-    .modal-close:hover { background: var(--grey-line); }
-    .modal-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 22px; color: var(--slate); margin-bottom: 4px;
-    }
-    .modal-divider { height: 1px; background: var(--grey-line); margin: 16px 0; }
-    .modal-list {
-      list-style: none; display: flex; flex-direction: column; gap: 12px;
-      margin-bottom: 24px;
-    }
-    .modal-list li {
-      display: flex; gap: 10px; align-items: flex-start;
-      font-size: 14px; color: var(--slate-mid, #3D5166); line-height: 1.5;
-    }
-    .modal-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--blue); margin-top: 6px; flex-shrink: 0;
-    }
-    .modal-cta {
-      display: block; text-align: center;
-      background: var(--blue); color: white;
-      padding: 13px; border-radius: 10px;
-      font-size: 15px; font-weight: 500;
-      text-decoration: none;
-      transition: background var(--ease);
-    }
-    .modal-cta:hover { background: var(--blue-dark); }
+/* CTA FINAL */
+.final{background:var(--gem);color:#fff;border-radius:28px;padding:64px 48px;text-align:center}
+.final h2 em.s{color:var(--ink)}
+.final p{opacity:.92;font-size:19px;margin:16px auto 30px;max-width:56ch}
 
-    @media (max-width: 700px) {
-      .tiles { grid-template-columns: 1fr; }
-      .nav-right .nav-link { display: none; }
-      .modal { padding: 28px 24px; }
-    }
-  </style>
+/* FOOTER */
+footer{padding:56px 0 64px;border-top:1px solid var(--line);margin-top:96px;font-size:14px;color:var(--muted)}
+.f-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-bottom:24px}
+.f-top a{margin-left:18px;font-weight:600;text-decoration:none}
+.disc{background:#F6F8F9;border-radius:16px;padding:22px 24px;line-height:1.6}
+.disc strong{color:var(--ink)}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <a class="nav-brand" href="#">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="8" fill="#F2F3F5"/>
-      <rect x="6" y="9" width="14" height="17" rx="3" fill="#4A8FC2" transform="rotate(-8 6 9)"/>
-      <rect x="18" y="15" width="8" height="8" rx="2" fill="#2C3A47"/>
-    </svg>
-    <span class="brand-text">Olger Díaz <span>· GEM</span></span>
-  </a>
-  <div class="nav-right">
-    <a class="nav-link" href="#" onclick="openModal('finanzas'); return false;">Programas</a>
-    <a class="nav-link" href="#tabs" onclick="openTab('recursos'); return false;">Recursos</a>
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="Método GEM, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 3.5 L26 14.5 L21 19.5 L26 24.5 L15 35.5 L1.5 22 Q0 19.5 1.5 17 Z" fill="#35A8E8"/><rect x="23.5" y="14.8" width="9.5" height="9.5" rx="2" transform="rotate(45 28.25 19.55)" fill="#2D3D47"/></svg>
+      <span>Método GEM<small>Olger Díaz</small></span>
+    </a>
+    <div class="links">
+      <a href="#programas">Programas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a class="btn btn-primary" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Agendar llamada</a>
+    </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">Educación Financiera</div>
-  <h1>Olger Díaz<br><span class="gem">Método GEM</span></h1>
-  <p class="hero-sub">Un Sistema para Profesionales que quieren tomar el control de su dinero y construir patrimonio a largo plazo.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Educación financiera para profesionales en Costa Rica</div>
+    <h1>Aprenda a invertir desde Costa Rica, <em class="s">con un sistema.</em></h1>
+    <p class="lead">Acompañamiento 1 a 1 para ordenar sus finanzas y empezar a invertir en la Bolsa a largo plazo. Con calma, con un plan escrito y a su ritmo. No es trading.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Agendar llamada de diagnóstico →</a>
+      <a class="btn btn-ghost" href="#herramientas">Ver herramientas gratis</a>
+    </div>
+    <div class="trust">
+      <span><b>+100</b> profesionales acompañados</span>
+      <span><b>1 a 1</b>, sin grupos masivos</span>
+      <span><b>Plan escrito</b> para cada cliente</span>
+    </div>
+  </div>
+</header>
 
-  <div class="tiles">
-    <a class="tile" href="#" onclick="openModal('finanzas'); return false;">
-      <div class="tile-icon icon-blue">💼</div>
-      <h3>Acompañamiento de Finanzas</h3>
-      <p>Implementá el sistema GEM completo: presupuesto, deudas, ahorro y construcción patrimonial en un solo plan.</p>
-      <span class="tile-arrow">↗</span>
-    </a>
-    <a class="tile" href="#" onclick="openModal('patrimonio'); return false;">
-      <div class="tile-icon icon-slate">📈</div>
-      <h3>Acompañamiento en Gestión Patrimonial</h3>
-      <p>Aprendé a estructurar tu patrimonio con gestión pasiva. Desde cero, sin complicaciones.</p>
-      <span class="tile-arrow">↗</span>
-    </a>
-    <a class="tile" href="#" onclick="openModal('pareja'); return false;">
-      <div class="tile-icon icon-teal">💑</div>
-      <h3>Finanzas en Pareja</h3>
-      <p>El mismo sistema GEM diseñado para parejas que quieren construir su patrimonio juntos.</p>
-      <span class="tile-arrow">↗</span>
-    </a>
-    <a class="tile" href="#tabs" onclick="openTab('recursos'); return false;">
-      <div class="tile-icon icon-free">🎁</div>
-      <h3>Recursos Gratuitos</h3>
-      <p>Calculadoras, perfil patrimonial y herramientas para que empecés a entender tu situación hoy.</p>
-      <span class="tile-arrow">↗</span>
-    </a>
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>+100</b><span>profesionales acompañados en los últimos 2 años</span></div>
+      <div class="stat"><b>42</b><span>profesionales acompañados solo en 2026</span></div>
+      <div class="stat"><b>+20</b><span>clientes en nuestro Mastermind presencial</span></div>
+    </div>
   </div>
 </section>
 
-<!-- MODALS -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
-
-<div class="modal" id="modal-finanzas">
-  <button class="modal-close" onclick="closeModal()">✕</button>
-  <div class="tile-icon icon-blue" style="margin-bottom:16px; font-size:22px;">💼</div>
-  <h2 class="modal-title">Acompañamiento de Finanzas</h2>
-  <div class="modal-divider"></div>
-  <ul class="modal-list">
-    <li><span class="modal-dot"></span>Implementación completa del Sistema GEM en tu estilo de vida</li>
-    <li><span class="modal-dot"></span>Presupuestos, control de gastos y planes para deudas</li>
-    <li><span class="modal-dot"></span>Estructura de ahorros, metas financieras y construcción patrimonial</li>
-    <li><span class="modal-dot"></span>Sesiones 1-1 personalizadas</li>
-    <li><span class="modal-dot"></span>Seguimiento de gastos de forma automática con nuestra propia IA para gastos</li>
-    <li><span class="modal-dot"></span>Acceso a herramientas y plantillas</li>
-  </ul>
-  <a href="https://www.instagram.com/olger.diaze" target="_blank" class="modal-cta">Aplicar al programa →</a>
-</div>
-
-<div class="modal" id="modal-patrimonio">
-  <button class="modal-close" onclick="closeModal()">✕</button>
-  <div class="tile-icon icon-slate" style="margin-bottom:16px; font-size:22px;">📈</div>
-  <h2 class="modal-title">Acompañamiento en Gestión Patrimonial</h2>
-  <div class="modal-divider"></div>
-  <ul class="modal-list">
-    <li><span class="modal-dot"></span>Implementación completa del Sistema GEM para construcción patrimonial</li>
-    <li><span class="modal-dot"></span>Análisis y diagnóstico de tu situación patrimonial actual</li>
-    <li><span class="modal-dot"></span>Educación sobre estrategias de gestión pasiva a largo plazo</li>
-    <li><span class="modal-dot"></span>Sesiones semestrales de revisión patrimonial</li>
-  </ul>
-  <a href="https://www.instagram.com/olger.diaze" target="_blank" class="modal-cta">Aplicar al programa →</a>
-</div>
-
-<div class="modal" id="modal-pareja">
-  <button class="modal-close" onclick="closeModal()">✕</button>
-  <div class="tile-icon icon-teal" style="margin-bottom:16px; font-size:22px;">💑</div>
-  <h2 class="modal-title">Finanzas en Pareja</h2>
-  <div class="modal-divider"></div>
-  <ul class="modal-list">
-    <li><span class="modal-dot"></span>Implementación completa del Sistema GEM para dos personas</li>
-    <li><span class="modal-dot"></span>Finanzas compartidas y metas de pareja</li>
-    <li><span class="modal-dot"></span>Acompañamiento en estructuración patrimonial conjunta o individual</li>
-    <li><span class="modal-dot"></span>Sesiones personalizadas para ambos</li>
-  </ul>
-  <a href="https://www.instagram.com/olger.diaze" target="_blank" class="modal-cta">Aplicar al programa →</a>
-</div>
-
-<!-- TABS -->
-<section class="tabs-section" id="tabs">
-  <div class="tabs-inner">
-
-    <!-- RECURSOS -->
-    <div id="tab-recursos">
-      <div class="recursos-grid">
-
-        <div class="recurso-card">
-          <span class="rec-tag tag-live">Disponible</span>
-          <h4>Perfil de Tolerancia al Riesgo</h4>
-          <p>Descubrí tu perfil financiero: conservador, moderado o agresivo antes de tomar decisiones patrimoniales. 5 minutos.</p>
-          <a href="perfil-riesgo.html" class="rec-link">Hacer el cuestionario →</a>
-        </div>
-
-        <div class="recurso-card">
-          <span class="rec-tag tag-live">Disponible</span>
-          <h4>Calculadora ExpoConstrucción 2026</h4>
-          <p>Compará las condiciones de crédito hipotecario de las entidades financieras que coticé personalmente en la Expo.</p>
-          <a href="calculadora-expoconstruccion.html" class="rec-link">Abrir calculadora →</a>
-        </div>
-
+<section id="para-quien" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow">¿Para quién es?</div>
+    <h2>Para profesionales que ganan bien, pero <em class="s">no tienen un sistema.</em></h2>
+    <p class="lead" style="margin-top:16px">Ingenieros, gente de tecnología, contadores, auditores, gerentes y profesionales de multinacionales en Costa Rica. Casi siempre llegan por una de estas dos razones:</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag" style="background:var(--sky);color:var(--deep)">Ruta 1</span>
+        <h3>"Quiero empezar a invertir"</h3>
+        <p>Ya tiene su base en orden y quiere aprender a invertir en la Bolsa desde Costa Rica sin adivinar.</p>
+        <ul><li>Definir su perfil de riesgo</li><li>Elegir la plataforma que le conviene</li><li>Armar su portafolio y hacer su primera inversión acompañado</li></ul>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:#FFF4D6;color:#7A5A00">Ruta 2</span>
+        <h3>"Primero necesito ordenarme"</h3>
+        <p>Siente que el salario se va sin saber a dónde y quiere una base sólida antes de invertir.</p>
+        <ul><li>Presupuesto y estructura de cuentas</li><li>Fondo de emergencia y plan para deudas</li><li>Y cuando esté listo, pasar a invertir</li></ul>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- FOOTER -->
-<div class="footer-wrap">
-  <footer>
-    <div class="footer-content">
-      <div class="footer-top">
-        <div class="footer-copy">
-          <strong>Olger Díaz</strong> · Método GEM · Costa Rica
-        </div>
-        <div class="footer-links">
-          <a href="https://www.instagram.com/olger.diaze" target="_blank">Instagram</a>
-          <a href="https://www.linkedin.com/in/olger-d%C3%ADaz-espinoza-2ab31b174/" target="_blank">LinkedIn</a>
-          <a href="https://www.youtube.com/@olgerdiaze" target="_blank">YouTube</a>
-        </div>
-      </div>
-      <div class="disclosure">
-        <strong>AVISO IMPORTANTE - SUGEVAL:</strong> Los servicios ofrecidos por Olger Díaz - Método GEM son de naturaleza educativa y de mentoría en gestión patrimonial. No constituyen asesoría de inversión regulada ni oferta pública de valores. No estoy autorizado por la Superintendencia General de Valores (SUGEVAL) para brindar asesoría de inversión ni intermediación financiera. Mi rol es educativo: te enseño principios de finanzas personales, construcción de patrimonio y te acompaño en la implementación de sistemas de gestión financiera. Las decisiones sobre inversiones, productos financieros y asignación de activos son responsabilidad exclusiva de cada cliente. Para la ejecución de inversiones, trabajarás directamente con proveedores e instituciones financieras autorizadas. La información compartida en programas, contenido y sesiones tiene propósitos educativos generales y no constituye recomendación específica de compra o venta de instrumentos financieros.
+<section id="programas">
+  <div class="wrap">
+    <div class="eyebrow">Programas 2027</div>
+    <h2>Elija por dónde <em class="s">empezar.</em></h2>
+    <p class="lead" style="margin-top:16px">Todos son 1 a 1. En la llamada de diagnóstico vemos cuál le conviene según su situación.</p>
+    <div class="progs">
+      <article class="prog main">
+        <span class="pill">Más elegido</span>
+        <h3>GEM Inversiones</h3>
+        <div class="meta">2 sesiones 1 a 1 · individual o en pareja</div>
+        <p>Para decidir e implementar. Sale con su portafolio armado y su primera inversión hecha.</p>
+        <ul>
+          <li>Formulario de perfil de riesgo</li>
+          <li>Entrenamientos de plataformas en Skool</li>
+          <li>Sesión 1: elegimos plataforma</li>
+          <li>Apertura y fondeo guiados, con soporte</li>
+          <li>Sesión 2: portafolio según su perfil y su IPS por escrito</li>
+          <li>Primera inversión con aportes automáticos (DCA) y plan de rebalanceo</li>
+        </ul>
+        <a class="btn" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Quiero empezar a invertir →</a>
+      </article>
+      <article class="prog">
+        <h3>GEM Finanzas</h3>
+        <div class="meta">5 sesiones 1 a 1 + revisiones · individual o en pareja</div>
+        <p>Ordenar la base y luego invertir con un sistema. Incluye todo GEM Inversiones.</p>
+        <ul>
+          <li>Diagnóstico financiero completo</li>
+          <li>Presupuesto y estructura de cuentas</li>
+          <li>Fondo de emergencia y plan para deudas</li>
+          <li>3 revisiones de presupuesto por video</li>
+          <li>Fase de inversión completa</li>
+        </ul>
+        <a class="btn" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Quiero ordenarme →</a>
+      </article>
+      <article class="prog">
+        <h3>Seguimiento de portafolio</h3>
+        <div class="meta">Para clientes que ya invierten</div>
+        <p>Revisiones periódicas para mantener el plan al día.</p>
+        <ul>
+          <li>Rebalanceo del portafolio</li>
+          <li>Revisión de su IPS</li>
+          <li>Ajuste de aportes automáticos</li>
+          <li>Plan anual o sesión suelta</li>
+        </ul>
+        <a class="btn" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Consultar →</a>
+      </article>
+    </div>
+    <p class="note">Todos incluyen acceso de por vida a Skool (videos y plantillas), grupo privado de actualizaciones, y acceso a eventos y sesiones con invitados. Opciones de pago en cuotas.</p>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="eyebrow">Cómo funciona</div>
+    <h2>Cuatro pasos, <em class="s">sin complicarse.</em></h2>
+    <div class="steps">
+      <div class="step"><h3>Llamada de diagnóstico</h3><p>30 minutos por Zoom para entender su situación y ver si el programa es para usted.</p></div>
+      <div class="step"><h3>Su perfil y su plan</h3><p>Definimos su perfil de riesgo, sus metas y el orden correcto para avanzar.</p></div>
+      <div class="step"><h3>Implementación acompañada</h3><p>Usted toma cada decisión con información; yo le acompaño paso a paso.</p></div>
+      <div class="step"><h3>Seguimiento</h3><p>Revisiones periódicas para que el plan se mantenga vivo con los años.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comunidad" style="background:var(--cream)">
+  <div class="wrap mm">
+    <img src="assets/mastermind-2026.jpg" alt="Grupo de más de 20 clientes del Método GEM en el Mastermind presencial en Poás, abril de 2026" loading="lazy">
+    <div>
+      <div class="eyebrow">Comunidad</div>
+      <h2>Más que sesiones: <em class="s">una comunidad.</em></h2>
+      <p>En abril de 2026 nos reunimos más de 20 clientes en Poás para nuestro Mastermind: una tarde de conversaciones reales sobre plata, metas y crecimiento. Además, cada cliente tiene acceso a la comunidad en Skool y a los próximos eventos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="herramientas">
+  <div class="wrap">
+    <div class="eyebrow">Gratis</div>
+    <h2>Herramientas para <em class="s">empezar hoy.</em></h2>
+    <p class="lead" style="margin-top:16px">Úselas sin costo. Son educativas y le ayudan a entender su situación antes de la llamada.</p>
+    <div class="tools">
+      <a class="tool" href="perfil-riesgo.html"><span>🧭</span><h3>Perfil de riesgo</h3><p>Descubra si su perfil es conservador, moderado o agresivo. 5 minutos.</p><b class="go">Hacer el cuestionario →</b></a>
+      <a class="tool" href="calculadora-gem-aguinaldo.html"><span>🎁</span><h3>Calculadora de aguinaldo</h3><p>Una forma educativa de repartir su aguinaldo entre proteger, crecer y disfrutar.</p><b class="go">Abrir calculadora →</b></a>
+      <a class="tool" href="plan-deudas-gem.html"><span>🧾</span><h3>Plan para salir de deudas</h3><p>Ordene sus deudas y vea un plan de pago paso a paso.</p><b class="go">Abrir herramienta →</b></a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Sobre mí</div>
+      <h2>Hola, soy <em class="s">Olger.</em></h2>
+      <div class="facts" style="margin-top:28px">
+        <div>+100 profesionales<small>acompañados en los últimos 2 años</small></div>
+        <div>Capacitación constante<small>en 2026: Portland (EE. UU.) y Uruguay</small></div>
+        <div>Español e inglés<small>y aprendiendo portugués</small></div>
       </div>
     </div>
-  </footer>
-</div>
+    <div>
+      <p>Creé el Método GEM porque vi a muchos profesionales que ganan bien, pero no tienen un sistema para su dinero ni saben por dónde empezar a invertir desde Costa Rica.</p>
+      <p>Mi trabajo es enseñarle a decidir con información: ordenar su base, entender su perfil, armar un portafolio a largo plazo y sostenerlo en el tiempo. Usted toma las decisiones; yo le acompaño para que no las tome a ciegas.</p>
+      <p>Trabajo 1 a 1, con un plan escrito para cada persona, porque cada situación es distinta.</p>
+    </div>
+  </div>
+</section>
 
-<script>
-  function openModal(id) {
-    document.getElementById('modal-overlay').classList.add('active');
-    document.getElementById('modal-' + id).classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
-    document.getElementById('modal-overlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-  function openTab(id) {
-    setTimeout(() => document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' }), 10);
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-</script>
+<section id="preguntas" style="padding-top:24px">
+  <div class="wrap">
+    <div class="eyebrow">Preguntas frecuentes</div>
+    <h2>Lo que más me <em class="s">preguntan.</em></h2>
+    <div class="faq">
+      <details><summary>¿Se puede invertir en la Bolsa de EE. UU. desde Costa Rica?</summary><p>Sí. Hay varias rutas y la que le conviene depende de su perfil. En el programa vemos las opciones y usted elige con información.</p></details>
+      <details><summary>¿Necesito mucho dinero para empezar?</summary><p>No necesariamente. Lo importante es empezar con orden: tener su base lista y definir cuánto puede aportar de forma constante.</p></details>
+      <details><summary>¿Esto es trading?</summary><p>No. Es inversión a largo plazo con un plan: un portafolio según su perfil, aportes periódicos y revisiones cada cierto tiempo, no todos los días.</p></details>
+      <details><summary>¿Usted maneja mi dinero?</summary><p>No. Usted invierte directamente con instituciones y plataformas autorizadas, a su nombre. Mi rol es educativo y de acompañamiento.</p></details>
+      <details><summary>¿Puedo hacerlo en pareja?</summary><p>Sí. Todos los programas tienen modalidad en pareja.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende del programa y de si es individual o en pareja. En la llamada de diagnóstico le explico las opciones, incluido el pago en cuotas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="final">
+      <h2>¿Este es su año para <em class="s">empezar?</em></h2>
+      <p>Agendemos una llamada de diagnóstico de 30 minutos. Sin costo y sin compromiso.</p>
+      <a class="btn btn-light" href="https://ig.me/m/olger.diaze" target="_blank" rel="noopener">Escribirme para agendar →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><strong style="color:var(--ink)">Olger Díaz</strong> · Método GEM · Costa Rica</div>
+      <div>
+        <a href="https://www.instagram.com/olger.diaze" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/olger-d%C3%ADaz-espinoza-2ab31b174/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@olgerdiaze" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="disc">
+      <strong>Aviso importante (SUGEVAL):</strong> Los servicios de Olger Díaz · Método GEM son de naturaleza educativa y de mentoría en finanzas personales. No constituyen asesoría de inversión regulada ni oferta pública de valores. No estoy autorizado por la Superintendencia General de Valores (SUGEVAL) para brindar asesoría de inversión ni intermediación financiera. Las decisiones sobre inversiones, productos financieros y asignación de activos son responsabilidad exclusiva de cada persona, que invierte directamente con instituciones autorizadas. La información de este sitio, de los programas y del contenido tiene fines educativos generales y no constituye una recomendación específica de compra o venta de instrumentos financieros. Invertir implica riesgos, incluida la posible pérdida de capital. Los resultados pasados no garantizan resultados futuros.
+    </div>
+  </div>
+</footer>
 </body>
 </html>

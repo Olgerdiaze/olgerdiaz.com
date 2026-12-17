@@ -1,206 +1,190 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard de Patrimonio · Sistema GEM</title>
+<title>Situación actual · Dashboard de patrimonio · Método GEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-  :root {
-    --bg:#f4f6f9; --surface:#ffffff; --surface2:#eef1f6;
-    --border:#dde2ec; --border2:#c4ccdb;
-    --text:#1e2535; --muted:#6b7591;
-    --accent:#2f6fdf; --accent2:#4e9af0; --accent-lt:#deeaf9;
-    --red:#d94f4f; --red-lt:#fce8e8;
-    --blue:#3a82e8; --teal:#3aacca;
-    --positive:#2a8a5c; --pos-lt:#e2f5ec;
-    --warn:#c97b00; --warn-lt:#fff3cd;
-    --font-display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-    --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-    --font-mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
-    --r:10px; --rs:6px;
+  :root{
+    --celeste:#35A8E8; --pizarra:#2D3D47; --azul:#1868B8; --crema:#FBF7EE; --suave:#EAF6FD;
+    --bg:#FBF7EE; --surface:#ffffff; --surface2:#F3F6F8;
+    --border:#E3E7EA; --border2:#C9D2D8;
+    --text:#2D3D47; --muted:#6B7780;
+    --accent:#1868B8; --accent2:#35A8E8; --accent-lt:#EAF6FD;
+    --red:#C94A4A; --red-lt:#FBEAEA;
+    --positive:#2A8A5C; --pos-lt:#E3F4EB;
+    --warn:#B87400; --warn-lt:#FFF3D6;
+    --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+    --serif:ui-serif,"New York","Instrument Serif",Georgia,serif;
+    --r:14px; --rs:8px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;min-height:100vh;
-       -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:'kern' 1;letter-spacing:-0.01em;}
-  .font-mono,input,.s-val,.b-val,.risk-pct,.fe-meses{font-variant-numeric:tabular-nums;}
-  .header{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
-  .header h1{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-0.5px;}
-  .header p{color:var(--muted);font-size:12px;margin-top:2px;}
-  .badge{background:var(--accent);color:#fff;border-radius:20px;padding:5px 14px;font-size:11px;font-family:var(--font-mono);white-space:nowrap;}
-  .main{max-width:1080px;margin:0 auto;padding:24px 40px 60px;}
-  .tabs{display:flex;gap:2px;margin-bottom:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:4px;width:fit-content;}
-  .tab{padding:7px 20px;border-radius:var(--rs);border:none;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:13px;cursor:pointer;transition:all .18s;}
-  .tab.active{background:var(--accent);color:#fff;font-weight:500;}
-  .tab:hover:not(.active){color:var(--text);background:var(--surface2);}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;}
+  input,select,.num,.s-val,.b-val{font-variant-numeric:tabular-nums;}
+  .serif{font-family:var(--serif);font-style:italic;font-weight:400;}
+
+  .header{background:var(--pizarra);color:#fff;padding:26px 40px;}
+  .header-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:16px;}
+  .brand-logo{width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+  .brand-logo img{width:30px;height:30px;}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--celeste);}
+  .header h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;}
+  .header h1 .serif{color:var(--celeste);font-size:32px;}
+  .header p{color:#C9D4DA;font-size:13px;margin-top:2px;}
+  .badge{background:var(--celeste);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;white-space:nowrap;}
+
+  .main{max-width:1120px;margin:0 auto;padding:24px 40px 60px;}
+  .tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px;width:fit-content;}
+  .tab{padding:8px 22px;border-radius:999px;border:none;background:transparent;color:var(--muted);font-family:var(--font);font-size:13.5px;font-weight:600;cursor:pointer;}
+  .tab.active{background:var(--pizarra);color:#fff;}
   .panel{display:none;}.panel.active{display:block;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;}
-  .card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-  .card-subtitle{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:12px;margin-top:-8px;}
-  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-  .tc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--muted);}
-  .tc-status{font-size:11px;font-family:var(--font-mono);padding:3px 8px;border-radius:4px;}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:14px;}
+  .card.accent{border-left:4px solid var(--celeste);}
+  .card.green{border-left:4px solid var(--positive);}
+  .card.red{border-left:4px solid var(--red);}
+  .card.dark{border-left:4px solid var(--pizarra);}
+  .card-title{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:center;gap:10px;}
+  .step{width:26px;height:26px;border-radius:8px;background:var(--pizarra);color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .card-sub{font-size:13px;color:var(--muted);margin-bottom:14px;max-width:820px;}
+  .card-sub b{color:var(--text);}
+
+  .row-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--muted);}
+  .tc-status{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;}
   .tc-live{background:var(--pos-lt);color:var(--positive);}
-  .tc-manual{background:#fff3cd;color:#856404;}
-  .date-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--muted);}
-  .ingreso-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);padding:20px;margin-bottom:14px;}
-  .total-strip{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;background:var(--accent-lt);border-radius:var(--rs);font-size:12px;color:var(--muted);}
-  .total-strip strong{font-family:var(--font-mono);font-size:15px;color:var(--accent);font-weight:600;}
-  .ingreso-label{font-size:12px;font-weight:500;color:var(--accent);font-family:var(--font-mono);letter-spacing:.5px;white-space:nowrap;}
-  .ingreso-inputs{display:flex;gap:10px;align-items:flex-end;flex:1;flex-wrap:wrap;}
-  .ingreso-group{display:flex;flex-direction:column;gap:4px;}
-  .ingreso-sublabel{font-size:10px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.6px;text-transform:uppercase;}
-  .input-header,.data-row{display:grid;gap:8px;align-items:center;margin-bottom:6px;}
-  .dual{grid-template-columns:1fr 110px 110px 30px;}
-  .triple{grid-template-columns:1fr 90px 90px 100px 75px 30px;}
-  .single{grid-template-columns:1fr 120px 30px;}
-  .inv-bolsa-row{grid-template-columns:1fr 95px 95px 105px 30px;}
-  .inv-fija-row{grid-template-columns:1fr 110px 110px 30px;}
-  .col-lbl{font-size:10px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.8px;text-transform:uppercase;}
-  input[type="text"],input[type="number"],input[type="month"]{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:var(--font-body);font-size:12.5px;padding:7px 10px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s;}
-  input[type="number"]{font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;}
-  input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,111,223,.1);}
-  input::placeholder{color:#aab4c8;}
-  .btn-remove{width:30px;height:30px;background:transparent;border:1px solid var(--border);border-radius:var(--rs);color:var(--muted);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;line-height:1;}
+  .tc-manual{background:var(--warn-lt);color:var(--warn);}
+
+  .who{display:grid;grid-template-columns:auto 1fr 1fr 180px;gap:14px;align-items:end;}
+  .who label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+  .p2-only{display:none;}
+  body.pareja .p2-only{display:block;}
+  .p2-inline{display:none;} body.pareja .p2-inline{display:inline;}
+
+  .table-scroll{overflow-x:auto;}
+  .rows{min-width:560px;}
+  .grid-row{display:grid;gap:8px;align-items:center;margin-bottom:6px;}
+  .col-lbl{font-size:11px;font-weight:600;color:var(--muted);line-height:1.25;}
+  input[type="text"],input[type="number"],select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:var(--font);font-size:13px;padding:8px 10px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s;}
+  input:focus,select:focus{border-color:var(--celeste);box-shadow:0 0 0 3px rgba(53,168,232,.15);background:#fff;}
+  input::placeholder{color:#A9B4BC;}
+  select{cursor:pointer;appearance:none;padding-right:24px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 4.5L6 8l3-3.5' fill='none' stroke='%236B7780' stroke-width='1.4' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center;background-size:12px;}
+  select[data-f="titular"]{background-color:var(--suave);font-weight:600;color:var(--azul);}
+
+  .btn-remove{width:30px;height:32px;background:transparent;border:1px solid var(--border);border-radius:var(--rs);color:var(--muted);cursor:pointer;font-size:17px;line-height:1;}
   .btn-remove:hover{border-color:var(--red);color:var(--red);background:var(--red-lt);}
-  .btn-add{background:transparent;border:1px dashed var(--border2);border-radius:var(--rs);color:var(--muted);font-size:12px;padding:6px 14px;cursor:pointer;margin-top:6px;transition:all .15s;font-family:var(--font-body);display:inline-flex;align-items:center;gap:5px;}
-  .btn-add:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-lt);}
-  .btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--r);padding:12px 28px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .15s;display:inline-flex;align-items:center;gap:8px;}
-  .btn-primary:hover{background:#1a5cc8;transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,111,223,.25);}
-  .btn-secondary{background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:var(--r);padding:10px 20px;font-size:13px;cursor:pointer;font-family:var(--font-body);transition:all .15s;display:inline-flex;align-items:center;gap:8px;}
-  .btn-secondary:hover{border-color:var(--border2);color:var(--text);}
-  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-bottom:20px;}
-  .s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;}
-  .s-lbl{font-size:11px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.5px;margin-bottom:6px;}
-  .s-val{font-size:18px;font-family:var(--font-mono);font-weight:500;color:var(--text);letter-spacing:-.5px;}
-  .s-val.pos{color:var(--positive);}.s-val.neg{color:var(--red);}.s-val.blue{color:var(--accent);}
-  .s-sub{font-size:11px;color:var(--muted);margin-top:4px;}
-  .curr-toggle{display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:3px;width:fit-content;margin-bottom:18px;}
-  .curr-btn{padding:4px 14px;border-radius:4px;border:none;background:transparent;color:var(--muted);font-size:12px;font-family:var(--font-mono);cursor:pointer;transition:all .15s;}
-  .curr-btn.active{background:var(--surface);color:var(--accent);border:1px solid var(--border);font-weight:500;}
-  .breakdown-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+  .btn-add{background:transparent;border:1px dashed var(--border2);border-radius:var(--rs);color:var(--muted);font-size:12.5px;font-weight:600;padding:7px 14px;cursor:pointer;margin-top:6px;font-family:var(--font);}
+  .btn-add:hover{border-color:var(--celeste);color:var(--azul);background:var(--suave);}
+  .btn-primary{background:var(--azul);color:#fff;border:none;border-radius:999px;padding:13px 30px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font);}
+  .btn-primary:hover{background:#12549A;}
+  .btn-secondary{background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);}
+  .btn-secondary:hover{border-color:var(--celeste);color:var(--azul);}
+
+  .seg{display:inline-flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;flex-wrap:wrap;}
+  .seg-btn{padding:7px 16px;border-radius:999px;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;}
+  .seg-btn.active{background:#fff;color:var(--azul);box-shadow:0 1px 3px rgba(45,61,71,.12);}
+  .seg-btn.active[data-val="no"]{color:var(--red);}
+  .seg-btn.active[data-val="parcial"]{color:var(--warn);}
+
+  .total-strip{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 14px;background:var(--suave);border-radius:var(--rs);font-size:13px;color:var(--muted);}
+  .total-strip strong{font-size:16px;color:var(--azul);}
+  .q{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border);}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q-label{font-size:13.5px;font-weight:700;margin-bottom:8px;}
+  .q-hint{font-size:12.5px;color:var(--muted);margin-top:6px;}
+  .two-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;}
+  .two-inputs label{font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;}
+  .fe-meter{margin-top:14px;padding:14px;background:var(--surface2);border-radius:var(--rs);display:none;}
+  .fe-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .fe-meses{font-size:24px;font-weight:800;}
+  .fe-meses.danger{color:var(--red);}.fe-meses.warn{color:var(--warn);}.fe-meses.ok{color:var(--positive);}
+  .fe-bar-wrap{height:10px;background:var(--border);border-radius:5px;overflow:hidden;}
+  .fe-bar{height:100%;border-radius:5px;transition:width .4s;}
+  .fe-note{font-size:12px;color:var(--muted);margin-top:8px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--suave);color:var(--azul);}
+  .chip.grey{background:var(--surface2);color:var(--muted);}
+  .sub-title{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin:18px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--border2);}
+  .sub-title:first-of-type{margin-top:4px;}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px;}
+  .send-box{background:var(--pizarra);color:#fff;border-radius:var(--r);padding:16px 20px;margin:4px 0 18px;font-size:13.5px;display:flex;gap:12px;align-items:flex-start;}
+  .send-box b{color:var(--celeste);}
+
+  /* resultado */
+  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+  .s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;}
+  .s-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;}
+  .s-val{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+  .s-val.pos{color:var(--positive);}.s-val.neg{color:var(--red);}.s-val.blue{color:var(--azul);}
+  .s-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+  .curr-toggle{display:inline-flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;}
+  .curr-btn{padding:6px 14px;border-radius:999px;border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;font-family:var(--font);cursor:pointer;}
+  .curr-btn.active{background:#fff;color:var(--azul);box-shadow:0 1px 3px rgba(45,61,71,.12);}
+  .action-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+  .breakdown-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
   .breakdown-item:last-child{border-bottom:none;}
-  .b-name{color:var(--muted);}.b-val{font-family:var(--font-mono);font-size:12px;}
+  .b-name{color:var(--muted);}.b-val{font-weight:600;}
   .b-val.pos{color:var(--positive);}.b-val.neg{color:var(--red);}
-  .b-total{font-size:14px!important;font-weight:500;}
-  .bar-wrap{height:7px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:5px;}
-  .bar-fill{height:100%;border-radius:4px;transition:width .5s ease;}
-  .risk-item{margin-bottom:14px;}
-  .risk-header{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;}
-  .risk-name{color:var(--muted);}.risk-pct{font-family:var(--font-mono);color:var(--text);}
-  .ai-panel{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r);padding:24px;margin-top:16px;}
-  .ai-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
-  .ai-header-left{display:flex;align-items:center;gap:10px;}
-  .ai-title{font-size:12px;font-family:var(--font-mono);letter-spacing:1px;color:var(--accent);text-transform:uppercase;}
-  .ai-content{font-size:13.5px;color:var(--text);line-height:1.75;}
-  .ai-section{margin-bottom:18px;}
-  .ai-section-title{font-size:11px;font-family:var(--font-mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border);}
-  .metric-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:var(--font-mono);padding:3px 9px;border-radius:12px;margin-bottom:8px;}
+  .b-total{font-size:15px!important;font-weight:800;color:var(--text)!important;}
+  .divider{height:1px;background:var(--border);margin:12px 0;}
+  .bar-wrap{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:5px;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .risk-item{margin-bottom:13px;}
+  .risk-header{display:flex;justify-content:space-between;font-size:13px;}
+  .risk-name{color:var(--muted);}.risk-pct{font-weight:700;}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  .tbl th{text-align:left;font-size:11px;font-weight:700;color:#fff;background:var(--pizarra);padding:7px 9px;}
+  .tbl th:first-child{border-top-left-radius:8px;} .tbl th:last-child{border-top-right-radius:8px;}
+  .tbl td{padding:7px 9px;border-bottom:1px solid var(--border);vertical-align:top;}
+  .tbl tr:nth-child(even) td{background:#F8FAFB;}
+  .tbl td.r,.tbl th.r{text-align:right;white-space:nowrap;}
+  .tbl tr.tot td{font-weight:800;background:var(--suave)!important;}
+  .det-sec{margin-bottom:18px;break-inside:avoid;page-break-inside:avoid;}
+  .det-title{font-size:13px;font-weight:800;margin-bottom:2px;}
+
+  .ai-panel{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--celeste);border-radius:var(--r);padding:24px;margin-top:14px;}
+  .ai-title{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--azul);text-transform:uppercase;margin-bottom:16px;}
+  .ai-content{font-size:14px;line-height:1.7;}
+  .ai-section{margin-bottom:18px;break-inside:avoid;page-break-inside:avoid;}
+  .ai-section-title{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+  .metric-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:6px;}
   .pill-red{background:var(--red-lt);color:var(--red);}
   .pill-warn{background:var(--warn-lt);color:var(--warn);}
   .pill-green{background:var(--pos-lt);color:var(--positive);}
-  .pill-blue{background:var(--accent-lt);color:var(--accent);}
+  .pill-blue{background:var(--suave);color:var(--azul);}
   .next-steps{list-style:none;margin-top:6px;}
-  .next-steps li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+  .next-steps li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
   .next-steps li:last-child{border-bottom:none;}
-  .step-num{font-family:var(--font-mono);font-size:10px;font-weight:500;color:#fff;background:var(--accent);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-  .context-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
-  .context-table td{padding:6px 10px;border-bottom:1px solid var(--border);}
-  .context-table td:first-child{color:var(--muted);}
-  .context-table td:last-child{font-family:var(--font-mono);text-align:right;}
-  .context-table tr:last-child td{border-bottom:none;}
-  .disclosure{margin-top:16px;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:var(--r);padding:12px 16px;font-size:12px;color:var(--muted);line-height:1.6;}
-  .disclosure strong{color:var(--text);}
-  .mentor-cta{margin-top:16px;background:var(--accent-lt);border:1px solid #b8d4f5;border-radius:var(--r);padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text);line-height:1.5;}
-  .mentor-icon{font-size:22px;flex-shrink:0;}
-  .mentor-cta strong{color:var(--accent);}
-  .mentor-cta span{color:var(--muted);font-size:12px;}
-  .divider{height:1px;background:var(--border);margin:14px 0;}
-  .fe-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:var(--r);padding:20px;margin-bottom:14px;}
-  .fe-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
-  .fe-input-group{display:flex;flex-direction:column;gap:5px;}
-  .fe-input-label{font-size:10px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.8px;text-transform:uppercase;}
-  .fe-meter{margin-top:14px;padding:14px;background:var(--surface2);border-radius:var(--rs);}
-  .fe-meter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-  .fe-meses{font-size:22px;font-family:var(--font-mono);font-weight:500;}
-  .fe-meses.danger{color:var(--red);} .fe-meses.warn{color:var(--warn);} .fe-meses.ok{color:var(--positive);}
-  .fe-label{font-size:12px;color:var(--muted);}
-  .fe-bar-wrap{height:10px;background:var(--border);border-radius:5px;overflow:hidden;}
-  .fe-bar{height:100%;border-radius:5px;transition:width .5s ease;}
-  .fe-note{font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--font-mono);}
-  .fe-question{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border);}
-  .fe-q-label{font-size:12px;font-weight:600;color:var(--text);margin-bottom:8px;}
-  .fe-q-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;}
-  .seg{display:inline-flex;gap:2px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);padding:3px;flex-wrap:wrap;}
-  .seg-btn{padding:6px 14px;border-radius:4px;border:none;background:transparent;color:var(--muted);font-size:12px;font-family:var(--font-body);cursor:pointer;transition:all .15s;}
-  .seg-btn.active{background:var(--surface);color:var(--accent);font-weight:600;box-shadow:0 1px 2px rgba(30,37,53,.08);}
-  .seg-btn.active[data-val="no"]{color:var(--red);}
-  .seg-btn.active[data-val="parcial"]{color:var(--warn);}
-  .esc-badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;font-family:var(--font-mono);padding:5px 11px;border-radius:12px;background:var(--accent-lt);color:var(--accent);}
-  .client-bar{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;}
-  .client-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;letter-spacing:.5px;flex-shrink:0;}
-  .client-name{font-size:16px;font-weight:600;letter-spacing:-0.3px;}
-  .client-meta{font-size:12px;color:var(--muted);}
-  .report-header{display:none;}
-  .action-bar{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
-  .inv-subsection{margin-bottom:20px;}
-  .inv-subsection-title{font-size:11px;font-family:var(--font-mono);color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--border2);}
-  /* TARJETAS EXPANDED */
-  .tarjeta-row{grid-template-columns:1fr 85px 85px 68px 68px 72px 30px;}
-  /* AHORROS */
-  .ahorros-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--positive);border-radius:var(--r);padding:20px;margin-bottom:14px;}
-  /* METAS */
-  .metas-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);padding:20px;margin-bottom:14px;}
-  .metas-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:12px;}
-  .meta-group{display:flex;flex-direction:column;gap:4px;}
-  .meta-group-title{font-size:10px;font-family:var(--font-mono);letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid;}
-  .meta-corto{color:var(--accent);border-color:var(--accent)!important;}
-  .meta-mediano{color:var(--warn);border-color:var(--warn)!important;}
-  .meta-largo{color:var(--positive);border-color:var(--positive)!important;}
-  .meta-input-wrap{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
-  .meta-input-wrap input{flex:1;}
-  .meta-row{grid-template-columns:1fr 150px 140px 30px;}
-  select{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:var(--font-body);font-size:12px;padding:7px 8px;width:100%;outline:none;cursor:pointer;appearance:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M3 4.5L6 8l3-3.5' fill='none' stroke='%236b7591' stroke-width='1.4' stroke-linecap='round'/></svg>");
-    background-repeat:no-repeat;background-position:right 8px center;background-size:12px;padding-right:24px;}
-  select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,111,223,.1);}
-  .meta-amount{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;}
-  .meta-hint{font-size:10px;color:var(--muted);font-family:var(--font-mono);margin-top:4px;line-height:1.4;}
-  /* METAS en resultado */
-  .metas-result{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-top:16px;}
-  .metas-result-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-  .metas-result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:4px;}
-  .meta-col-title{font-size:11px;font-family:var(--font-mono);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid;}
-  .meta-item{font-size:13px;color:var(--text);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+  .step-num{font-size:11px;font-weight:800;color:#fff;background:var(--celeste);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .disclosure{margin-top:16px;background:var(--surface2);border-radius:var(--r);padding:12px 16px;font-size:12px;color:var(--muted);}
+  .note-small{font-size:12px;color:var(--muted);margin-top:6px;}
+  .note-warn{font-size:12.5px;color:var(--warn);margin-top:8px;}
+
+  .metas-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .meta-col-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid;}
+  .meta-item{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;}
   .meta-item:last-child{border-bottom:none;}
-  .meta-bullet{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
-  .meta-priority-box{background:var(--red-lt);border:1px solid #f5c6c6;border-radius:var(--rs);padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--red);line-height:1.6;}
-  @media(max-width:700px){
-    .metas-grid,.metas-result-grid{grid-template-columns:1fr;}
-    .tarjeta-row{grid-template-columns:1fr 68px 68px 56px 56px 60px 30px;}
-    .meta-row{grid-template-columns:1fr 110px 30px;}
-    .meta-row input:nth-of-type(2),.input-header.meta-row .col-lbl:nth-child(3){display:none;}
-    .seg{width:100%;}.seg-btn{flex:1;padding:6px 8px;font-size:11px;}
-    .date-row{flex-wrap:wrap;}
-    .date-row input{width:100%!important;}
-  }
-  @media(max-width:700px){
-    .main{padding:20px 16px 40px;}
-    .header{padding:16px;flex-direction:column;align-items:flex-start;}
+  .meta-amount{margin-left:auto;color:var(--muted);white-space:nowrap;}
+  .priority-box{background:var(--red-lt);border-radius:var(--rs);padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--red);}
+
+  .report-header{display:none;margin-bottom:18px;padding-bottom:14px;border-bottom:3px solid var(--celeste);}
+  .rh-flex{display:flex;justify-content:space-between;align-items:flex-end;}
+  .rh-title{font-size:24px;font-weight:800;letter-spacing:-.02em;}
+  .rh-title .serif{color:var(--azul);}
+
+  @media(max-width:760px){
+    .header{padding:18px;} .main{padding:18px 14px 40px;}
+    .who{grid-template-columns:1fr;}
     .summary-grid{grid-template-columns:1fr 1fr;}
-    .grid2{grid-template-columns:1fr;}
-    .dual{grid-template-columns:1fr 80px 80px 30px;}
-    .triple{grid-template-columns:1fr 72px 72px 80px 60px 30px;}
-    .fe-inputs{grid-template-columns:1fr;}
-  }
-  @media print{
-    body{background:#fff;}
-    .tabs,.action-bar,.btn-secondary,.btn-primary,.curr-toggle{display:none!important;}
-    .panel{display:block!important;}
-    #panel-datos{display:none!important;}
-    .report-header{display:block!important;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--accent);}
+    .grid2,.metas-grid{grid-template-columns:1fr;}
   }
 </style>
 <link rel="icon" type="image/png" href="assets/rombo.png">
@@ -209,968 +193,617 @@
 <body>
 
 <div class="header">
-  <div>
-    <h1>Dashboard de Patrimonio</h1>
-    <p>Ingresá activos, pasivos e inversiones para obtener la situación financiera completa</p>
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-logo"><img src="assets/rombo.png" alt=""></div>
+      <div>
+        <div class="eyebrow">Método GEM · Olger Díaz</div>
+        <h1>Dashboard de <span class="serif">patrimonio</span></h1>
+        <p>Su situación actual: cuentas, fondo, ahorros, deudas, inversiones y metas</p>
+      </div>
+    </div>
+    <div class="badge">Situación actual</div>
   </div>
-  <div class="badge">Sistema GEM</div>
 </div>
 
 <div class="main">
   <div class="tabs">
-    <button class="tab active" id="tab-datos"     onclick="switchTab('datos')">① Datos</button>
-    <button class="tab"        id="tab-resultado" onclick="switchTab('resultado')">② Resultado</button>
+    <button class="tab active" id="tab-datos" onclick="switchTab('datos')">1 · Datos</button>
+    <button class="tab" id="tab-resultado" onclick="switchTab('resultado')">2 · Resultado</button>
   </div>
 
-  <!-- PANEL DATOS -->
+  <!-- ═══════════ PANEL DATOS ═══════════ -->
   <div class="panel active" id="panel-datos">
 
-    <div class="tc-row">
-      <span>Tipo de cambio (₡/$):</span>
-      <input type="number" id="tc" value="520" min="1" style="width:90px">
-      <span id="tc-status" class="tc-status tc-manual">Manual</span>
-      <button onclick="fetchTC()" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface2);font-size:12px;cursor:pointer;font-family:var(--font-body);color:var(--text)">↻ Actualizar BCCR</button>
-      <span id="tc-note" style="font-size:11px;font-family:var(--font-mono);color:var(--muted)"></span>
+    <div class="send-box">📩<div>Complete lo que pueda con los datos de hoy. Al final, toque <b>Calcular</b>, descargue el <b>PDF</b> y guarde el <b>archivo</b>. Súbalos a <b>su carpeta en el Drive compartido</b> antes de su sesión.</div></div>
+
+    <div class="card dark">
+      <div class="card-title"><span class="step">0</span> ¿Para quién es este diagnóstico?</div>
+      <div class="card-sub">Si lo llenan en pareja, cada línea tiene un campo <b>Titular</b> para indicar de quién es: de uno, del otro o de los dos.</div>
+      <div class="who">
+        <div>
+          <label>Tipo</label>
+          <div class="seg" id="seg-modo">
+            <button type="button" class="seg-btn active" data-val="individual" onclick="setModo('individual')">Individual</button>
+            <button type="button" class="seg-btn" data-val="pareja" onclick="setModo('pareja')">Pareja</button>
+          </div>
+        </div>
+        <div><label>Nombre</label><input type="text" id="client-name" placeholder="Nombre y apellido" oninput="updateNombres()"></div>
+        <div class="p2-only"><label>Nombre de su pareja</label><input type="text" id="client-name-2" placeholder="Nombre y apellido" oninput="updateNombres()"></div>
+        <div><label>Fecha del reporte</label><input type="text" id="report-date" placeholder="Ej: Enero 2027"></div>
+      </div>
     </div>
 
-    <div class="date-row" style="justify-content:space-between">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span>Diagnóstico guardado:</span>
-        <button class="btn-secondary" style="padding:7px 14px;font-size:12px" onclick="guardarDiagnostico()">💾 Guardar archivo</button>
-        <button class="btn-secondary" style="padding:7px 14px;font-size:12px" onclick="document.getElementById('load-file').click()">📂 Cargar archivo</button>
+    <div class="row-bar">
+      <span>Tipo de cambio (₡ por $):</span>
+      <input type="number" id="tc" value="510" min="1" style="width:90px">
+      <span id="tc-status" class="tc-status tc-manual">Manual</span>
+      <button class="btn-secondary" style="padding:5px 12px;font-size:12px" onclick="fetchTC()" id="btn-tc">↻ Actualizar</button>
+      <span id="tc-note" style="font-size:12px"></span>
+    </div>
+
+    <div class="row-bar" style="justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>Archivo del diagnóstico:</span>
+        <button class="btn-secondary" style="padding:6px 14px;font-size:12px" onclick="guardarDiagnostico()">💾 Guardar archivo</button>
+        <button class="btn-secondary" style="padding:6px 14px;font-size:12px" onclick="document.getElementById('load-file').click()">📂 Abrir archivo</button>
         <input type="file" id="load-file" accept=".json,application/json" style="display:none" onchange="cargarDiagnostico(event)">
       </div>
-      <span style="font-size:11px" id="save-status">Guardá el archivo para retomar el diagnóstico después o comparar avance</span>
+      <span style="font-size:12px" id="save-status">Guárdelo para seguir después o para comparar su avance</span>
     </div>
 
-    <div class="date-row">
-      <span>Cliente:</span>
-      <input type="text" id="client-name" placeholder="Nombre y apellidos" style="width:230px">
-      <span style="margin-left:8px">Fecha del reporte:</span>
-      <input type="text" id="report-date" placeholder="Ej: Marzo 2026" style="width:150px">
-      <span style="font-size:11px">Ambos datos aparecen en el PDF</span>
+    <!-- 1 INGRESOS -->
+    <div class="card accent">
+      <div class="card-title"><span class="step">1</span> Ingreso mensual neto</div>
+      <div class="card-sub">Una línea por cada ingreso: salario, bonos prorrateados, freelance, alquileres. Solo lo que <b>llega neto</b> a la cuenta cada mes.</div>
+      <div class="table-scroll"><div class="rows" id="list-ingresos"></div></div>
+      <button class="btn-add" onclick="addRow('ingresos')">+ Agregar ingreso</button>
+      <div class="total-strip"><span>Ingreso mensual neto total</span><strong id="ingreso-total">₡0</strong></div>
     </div>
 
-    <!-- INGRESO MENSUAL NETO -->
-    <div class="ingreso-card">
-      <div class="card-title" style="margin-bottom:4px"><div class="dot" style="background:var(--accent)"></div> Ingreso Mensual Neto</div>
-      <div class="card-subtitle">Agregá cada fuente de ingreso por separado: salario, bonos prorrateados, freelance, alquileres, etc. Solo lo que llega neto a la cuenta cada mes.</div>
-      <div class="input-header dual">
-        <div class="col-lbl">Fuente de ingreso</div><div class="col-lbl">Monto ₡</div><div class="col-lbl">Monto $</div><div></div>
-      </div>
-      <div id="list-ingresos"></div>
-      <button class="btn-add" onclick="addRow('ingresos')">+ Agregar fuente de ingreso</button>
-      <div class="total-strip">
-        <span>Ingreso mensual neto total</span>
-        <strong id="ingreso-total">₡0</strong>
-      </div>
-    </div>
-
-    <!-- CUENTAS -->
-    <div class="card">
-      <div class="card-title"><div class="dot" style="background:var(--blue)"></div> Cuentas Bancarias</div>
-      <div class="card-subtitle">Escribí el nombre de cada cuenta que tenés hoy, tal como la identificás (ej: "Cuenta de ahorro colones", "Cuenta planilla", "Cuenta dólares"). Una línea por cuenta, con el saldo del día de hoy.</div>
-      <div class="input-header dual">
-        <div class="col-lbl">Nombre de la cuenta</div><div class="col-lbl">Saldo ₡</div><div class="col-lbl">Saldo $</div><div></div>
-      </div>
-      <div id="list-cuentas"></div>
+    <!-- 2 CUENTAS -->
+    <div class="card accent">
+      <div class="card-title"><span class="step">2</span> Cuentas bancarias</div>
+      <div class="card-sub">Todas las cuentas que tiene hoy, con el saldo de hoy y <b>para qué la usa</b>. Así vemos su estructura de cuentas. <b>No ponga aquí</b> el fondo de emergencias ni los ahorros con meta: van en los pasos 3 y 4.</div>
+      <div class="table-scroll"><div class="rows" id="list-cuentas"></div></div>
       <button class="btn-add" onclick="addRow('cuentas')">+ Agregar cuenta</button>
     </div>
 
-    <!-- FONDO DE EMERGENCIAS -->
-    <div class="fe-card">
-      <div class="card-title"><div class="dot" style="background:var(--teal)"></div> Fondo de Emergencias</div>
-      <div class="card-subtitle">Este fondo no es "lo que sobra en la cuenta". Es dinero apartado, con nombre y propósito, que no se toca para gastos del mes a mes.</div>
-
-      <div class="fe-question">
-        <div class="fe-q-label">¿El fondo está separado de las cuentas de uso diario?</div>
+    <!-- 3 FONDO -->
+    <div class="card accent">
+      <div class="card-title"><span class="step">3</span> Fondo de emergencias</div>
+      <div class="card-sub">Dinero apartado, con nombre y propósito, que <b>no se toca</b> para los gastos del mes.</div>
+      <div class="q">
+        <div class="q-label">¿El fondo está separado de las cuentas de uso diario?</div>
         <div class="seg" id="seg-separado">
           <button type="button" class="seg-btn" data-val="si" onclick="setSeparado('si')">Sí, en cuenta aparte</button>
           <button type="button" class="seg-btn" data-val="parcial" onclick="setSeparado('parcial')">Parcialmente</button>
           <button type="button" class="seg-btn" data-val="no" onclick="setSeparado('no')">No, está mezclado</button>
+          <button type="button" class="seg-btn" data-val="sin" onclick="setSeparado('sin')">Todavía no tengo</button>
         </div>
-        <div class="fe-q-hint" id="fe-sep-hint">Si el fondo está en la misma cuenta donde entra el salario y salen los gastos, en la práctica no funciona como fondo: se gasta sin darse cuenta.</div>
+        <div class="q-hint" id="fe-sep-hint">Si el fondo está en la misma cuenta donde entra el salario, en la práctica se gasta sin darse cuenta.</div>
       </div>
-
-      <div class="fe-question">
-        <div class="fe-q-label">¿Dónde está el fondo hoy?</div>
-        <div class="fe-q-hint" style="margin-bottom:10px">Agregá una línea por cada lugar donde tenés parte del fondo. Si está repartido en más de una institución, se marca automáticamente como <strong>fondo escalonado</strong>.</div>
-        <div class="input-header dual">
-          <div class="col-lbl">Institución / tipo de cuenta</div><div class="col-lbl">Monto ₡</div><div class="col-lbl">Monto $</div><div></div>
-        </div>
-        <div id="list-fondo"></div>
-        <button class="btn-add" onclick="addRow('fondo')">+ Agregar ubicación del fondo</button>
+      <div class="q">
+        <div class="q-label">¿Dónde está el fondo hoy?</div>
+        <div class="q-hint" style="margin:0 0 10px">Una línea por cada lugar. Si está en más de un lugar, se marca como <b>fondo escalonado</b>.</div>
+        <div class="table-scroll"><div class="rows" id="list-fondo"></div></div>
+        <button class="btn-add" onclick="addRow('fondo')">+ Agregar lugar del fondo</button>
         <div id="fe-escalonado-badge"></div>
       </div>
-
-      <div class="fe-question" style="border-bottom:none;padding-bottom:0;margin-bottom:0">
-        <div class="fe-q-label">Gastos mensuales totales</div>
-        <div class="fe-q-hint">Todo lo que sale cada mes: vida diaria, servicios, alquiler o hipoteca, seguros <strong>y las cuotas de deudas y tarjetas</strong>. Es el monto que el fondo tiene que poder cubrir si mañana se cae el ingreso.</div>
-        <div class="fe-inputs" style="margin-top:8px">
-          <div class="fe-input-group">
-            <div class="fe-input-label">Gastos mensuales ₡</div>
-            <input type="number" id="fe-gastos-crc" placeholder="0" min="0" oninput="calcFE()">
-          </div>
-          <div class="fe-input-group">
-            <div class="fe-input-label">Gastos mensuales $</div>
-            <input type="number" id="fe-gastos-usd" placeholder="0" min="0" oninput="calcFE()">
-          </div>
+      <div class="q">
+        <div class="q-label">Gastos mensuales totales<span class="p2-inline"> del hogar</span></div>
+        <div class="q-hint" style="margin:0 0 8px">Todo lo que sale cada mes: vida diaria, servicios, alquiler o hipoteca, seguros <b>y las cuotas de deudas y tarjetas</b>.</div>
+        <div class="two-inputs">
+          <div><label>Gastos en ₡</label><input type="number" id="fe-gastos-crc" placeholder="0" min="0" oninput="calcFE()"></div>
+          <div><label>Gastos en $</label><input type="number" id="fe-gastos-usd" placeholder="0" min="0" oninput="calcFE()"></div>
         </div>
-      </div>
-      <div class="fe-meter" id="fe-meter" style="display:none">
-        <div class="fe-meter-header">
-          <div><span class="fe-meses" id="fe-meses">0</span><span class="fe-label"> meses de cobertura</span></div>
-          <span class="fe-label" id="fe-estado"></span>
+        <div class="fe-meter" id="fe-meter">
+          <div class="fe-head"><div><span class="fe-meses" id="fe-meses">0</span> <span style="font-size:13px;color:var(--muted)">meses de cobertura</span></div><span style="font-size:13px;font-weight:600" id="fe-estado"></span></div>
+          <div class="fe-bar-wrap"><div class="fe-bar" id="fe-bar"></div></div>
+          <div class="fe-note" id="fe-note"></div>
         </div>
-        <div class="fe-bar-wrap"><div class="fe-bar" id="fe-bar"></div></div>
-        <div class="fe-note" id="fe-note"></div>
       </div>
     </div>
 
-
-    <!-- AHORROS -->
-    <div class="ahorros-card">
-      <div class="card-title"><div class="dot" style="background:var(--positive)"></div> Ahorros Actuales</div>
-      <div class="card-subtitle">Ahorros que ya tenés con una meta específica (viajes, carro, prima de casa, etc.)</div>
-      <div class="input-header dual">
-        <div class="col-lbl">Descripción del ahorro</div><div class="col-lbl">Monto ₡</div><div class="col-lbl">Monto $</div><div></div>
-      </div>
-      <div id="list-ahorros"></div>
+    <!-- 4 AHORROS -->
+    <div class="card green">
+      <div class="card-title"><span class="step">4</span> Ahorros con meta</div>
+      <div class="card-sub">Dinero que ya está guardado para algo específico: viaje, carro, prima de casa, boda. Indique también <b>dónde</b> está.</div>
+      <div class="table-scroll"><div class="rows" id="list-ahorros"></div></div>
       <button class="btn-add" onclick="addRow('ahorros')">+ Agregar ahorro</button>
     </div>
 
-    <!-- TARJETAS -->
-    <div class="card">
-      <div class="card-title"><div class="dot" style="background:var(--red)"></div> Tarjetas de Crédito por Pagar</div>
-      <div class="card-subtitle">Incluí el saldo y las fechas para alinearlas si están desordenadas</div>
-      <div class="input-header tarjeta-row">
-        <div class="col-lbl">Tarjeta</div><div class="col-lbl">Saldo ₡</div><div class="col-lbl">Saldo $</div><div class="col-lbl">Día corte</div><div class="col-lbl">Día pago</div><div class="col-lbl">Tasa % anual</div><div></div>
-      </div>
-      <div id="list-tarjetas"></div>
+    <!-- 5 TARJETAS -->
+    <div class="card red">
+      <div class="card-title"><span class="step">5</span> Tarjetas de crédito</div>
+      <div class="card-sub">Todas sus tarjetas, aunque estén en cero. Lo importante: <b>cuánto debe hoy</b>, el <b>día de corte</b>, el <b>día de pago</b> y si <b>paga el total</b> cada mes. Encuentra todo en el estado de cuenta o en la app del banco. La tasa es opcional.</div>
+      <div class="table-scroll"><div class="rows" id="list-tarjetas"></div></div>
       <button class="btn-add" onclick="addRow('tarjetas')">+ Agregar tarjeta</button>
     </div>
 
-    <!-- DEUDAS -->
-    <div class="card">
-      <div class="card-title"><div class="dot" style="background:var(--red)"></div> Deudas / Préstamos</div>
-      <div class="card-subtitle">Incluí el saldo, la cuota mensual y la tasa de interés anual de cada deuda. La tasa es la que define cuánto está costando realmente cada una.</div>
-      <div class="input-header triple">
-        <div class="col-lbl">Descripción</div><div class="col-lbl">Saldo ₡</div><div class="col-lbl">Saldo $</div><div class="col-lbl">Cuota/mes ₡</div><div class="col-lbl">Tasa % anual</div><div></div>
-      </div>
-      <div id="list-deudas"></div>
+    <!-- 6 DEUDAS -->
+    <div class="card red">
+      <div class="card-title"><span class="step">6</span> Préstamos y otras deudas</div>
+      <div class="card-sub">Préstamos personales, carro, hipoteca, estudios, deudas con familiares. El <b>saldo</b>, la <b>cuota</b> y la <b>tasa</b> se ven en el estado del préstamo.</div>
+      <div class="table-scroll"><div class="rows" id="list-deudas"></div></div>
       <button class="btn-add" onclick="addRow('deudas')">+ Agregar deuda</button>
     </div>
 
-    <!-- FONDOS DE PENSIÓN -->
-    <div class="card">
-      <div class="card-title"><div class="dot" style="background:var(--teal)"></div> Fondos de Pensión</div>
-      <div class="input-header single">
-        <div class="col-lbl">Fondo</div><div class="col-lbl">Saldo ₡</div><div></div>
-      </div>
-      <div id="list-pension"></div>
+    <!-- 7 BIENES -->
+    <div class="card green">
+      <div class="card-title"><span class="step">7</span> Casa, carro y otros bienes 100% pagados</div>
+      <div class="card-sub">Solo bienes <b>totalmente pagados</b>, con su valor aproximado de hoy. Si todavía tiene deuda (hipoteca, préstamo de carro), <b>no lo ponga aquí</b>: va únicamente en el paso 6 como obligación.</div>
+      <div class="table-scroll"><div class="rows" id="list-bienes"></div></div>
+      <button class="btn-add" onclick="addRow('bienes')">+ Agregar bien</button>
+    </div>
+
+    <!-- 8 PENSIÓN E INVERSIONES -->
+    <div class="card dark">
+      <div class="card-title"><span class="step">8</span> Pensión e inversiones</div>
+      <div class="card-sub">Lo que ya tiene invertido. Si no tiene algo, deje la línea vacía.</div>
+      <div class="sub-title">Fondos de pensión (ROP, FCL, voluntaria)</div>
+      <div class="table-scroll"><div class="rows" id="list-pension"></div></div>
       <button class="btn-add" onclick="addRow('pension')">+ Agregar fondo</button>
+      <div class="sub-title">Bolsa (brokers y portafolios)</div>
+      <div class="table-scroll"><div class="rows" id="list-bolsa"></div></div>
+      <button class="btn-add" onclick="addRow('bolsa')">+ Agregar portafolio</button>
+      <div class="sub-title">Acciones de la empresa (ESPP / RSU)</div>
+      <div class="table-scroll"><div class="rows" id="list-espp"></div></div>
+      <button class="btn-add" onclick="addRow('espp')">+ Agregar plan</button>
+      <div class="sub-title">Asociación solidarista</div>
+      <div class="table-scroll"><div class="rows" id="list-solidarista"></div></div>
+      <button class="btn-add" onclick="addRow('solidarista')">+ Agregar solidarista</button>
+      <div class="sub-title">Otras (CDP, fondos del banco, cripto)</div>
+      <div class="table-scroll"><div class="rows" id="list-otras"></div></div>
+      <button class="btn-add" onclick="addRow('otras')">+ Agregar inversión</button>
     </div>
 
-    <!-- INVERSIONES -->
-    <div class="card">
-      <div class="card-title"><div class="dot" style="background:var(--accent)"></div> Inversiones</div>
-
-      <div class="inv-subsection">
-        <div class="inv-subsection-title">📈 Bolsa (Portafolios / Brokers)</div>
-        <div class="input-header inv-bolsa-row">
-          <div class="col-lbl">Descripción</div><div class="col-lbl">Valor ₡</div><div class="col-lbl">Valor $</div><div class="col-lbl">Aporte/mes $</div><div></div>
-        </div>
-        <div id="list-bolsa"></div>
-        <button class="btn-add" onclick="addRow('bolsa')">+ Agregar portafolio</button>
-      </div>
-
-      <div class="inv-subsection">
-        <div class="inv-subsection-title">🏢 ESPP (Plan de acciones de empresa)</div>
-        <div class="input-header inv-fija-row">
-          <div class="col-lbl">Empresa / Plan</div><div class="col-lbl">% Salario Bruto</div><div class="col-lbl">Valor actual $</div><div></div>
-        </div>
-        <div id="list-espp"></div>
-        <button class="btn-add" onclick="addRow('espp')">+ Agregar ESPP</button>
-      </div>
-
-      <div class="inv-subsection">
-        <div class="inv-subsection-title">🤝 Asociación Solidarista</div>
-        <div class="input-header inv-fija-row">
-          <div class="col-lbl">Asociación</div><div class="col-lbl">Saldo ₡</div><div class="col-lbl">Aporte/mes ₡</div><div></div>
-        </div>
-        <div id="list-solidarista"></div>
-        <button class="btn-add" onclick="addRow('solidarista')">+ Agregar solidarista</button>
-      </div>
-
-      <div class="inv-subsection">
-        <div class="inv-subsection-title">🏦 Otras inversiones (CDPs, Vista, Fondos, etc.)</div>
-        <div class="input-header dual">
-          <div class="col-lbl">Descripción</div><div class="col-lbl">Valor ₡</div><div class="col-lbl">Valor $</div><div></div>
-        </div>
-        <div id="list-otras"></div>
-        <button class="btn-add" onclick="addRow('otras')">+ Agregar inversión</button>
-      </div>
-    </div>
-
-
-    <!-- METAS FINANCIERAS -->
-    <div class="metas-card">
-      <div class="card-title"><div class="dot" style="background:var(--accent)"></div> Metas Financieras</div>
-      <div class="card-subtitle">Las dos primeras prioridades siempre son: fondo de emergencias y salir de deudas — las metas personales van después</div>
-      <div class="input-header meta-row">
-        <div class="col-lbl">Meta</div><div class="col-lbl">Plazo</div><div class="col-lbl">Monto estimado</div><div></div>
-      </div>
-      <div id="list-metas"></div>
+    <!-- 9 METAS -->
+    <div class="card accent">
+      <div class="card-title"><span class="step">9</span> Metas financieras</div>
+      <div class="card-sub">Hacia dónde quiere llegar. En el Método GEM las primeras metas son <b>el fondo de emergencias</b>, <b>salir de deudas</b> y <b>tener liquidez</b>; después van las personales.</div>
+      <div class="table-scroll"><div class="rows" id="list-metas"></div></div>
       <button class="btn-add" onclick="addRow('metas')">+ Agregar meta</button>
-      <div class="meta-hint" style="margin-top:10px">
-        <strong>Corto plazo</strong> (hasta 12 meses): fondo de emergencias, salir de tarjeta X, viaje.
-        <strong>Mediano plazo</strong> (1–5 años): prima de casa, carro, portafolio de $10,000.
-        <strong>Largo plazo</strong> (+5 años): independencia financiera, casa propia, retiro anticipado.
-      </div>
-      <div id="metas-counter" class="meta-hint" style="margin-top:6px"></div>
+      <div class="hint"><b>Corto plazo</b> (hasta 12 meses) · <b>Mediano</b> (1 a 5 años) · <b>Largo</b> (más de 5 años)</div>
     </div>
 
-    <button class="btn-primary" onclick="calcular()">Calcular patrimonio →</button>
+    <button class="btn-primary" onclick="calcular()">Calcular mi situación actual →</button>
   </div>
 
-  <!-- PANEL RESULTADO -->
+  <!-- ═══════════ PANEL RESULTADO ═══════════ -->
   <div class="panel" id="panel-resultado">
-
-    <div class="report-header" id="report-header">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end">
-        <div>
-          <div style="font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-0.5px">Reporte de Patrimonio</div>
-          <div style="font-size:15px;font-weight:600;margin-top:4px" id="rh-name"></div>
-          <div style="font-size:13px;color:var(--muted);margin-top:1px" id="rh-date"></div>
-        </div>
-        <div style="font-size:12px;text-align:right;color:var(--muted)">
-          <div style="font-weight:500;color:var(--accent)">Sistema GEM</div>
-          <div>Mentoría Financiera · Olger Díaz</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="client-bar" id="client-bar" style="display:none">
-      <div class="client-avatar" id="cb-initials"></div>
-      <div>
-        <div class="client-name" id="cb-name"></div>
-        <div class="client-meta">Reporte de patrimonio · <span id="cb-date"></span></div>
-      </div>
-    </div>
-
-    <div class="action-bar">
-      <div class="curr-toggle" style="margin-bottom:0">
-        <button class="curr-btn active" id="btn-crc" onclick="setCurrency('CRC')">₡ Colones</button>
-        <button class="curr-btn"        id="btn-usd" onclick="setCurrency('USD')">$ Dólares</button>
-      </div>
-      <button class="btn-secondary" onclick="exportPDF()">⬇ Descargar PDF</button>
-      <button class="btn-secondary" onclick="switchTab('datos')">← Editar datos</button>
-    </div>
-
-    <div class="summary-grid">
-      <div class="s-card"><div class="s-lbl">Activos totales</div><div class="s-val blue" id="s-activos">—</div><div class="s-sub">Cuentas + Ahorros + Pensión + Inversiones</div></div>
-      <div class="s-card"><div class="s-lbl">Pasivos totales</div><div class="s-val neg"  id="s-pasivos">—</div><div class="s-sub">Tarjetas + Deudas</div></div>
-      <div class="s-card"><div class="s-lbl">Patrimonio neto</div><div class="s-val"       id="s-neto">—</div><div class="s-sub">Activos − Pasivos</div></div>
-      <div class="s-card"><div class="s-lbl">Liquidez inmediata</div><div class="s-val pos" id="s-liquidez">—</div><div class="s-sub">Cuentas disponibles</div></div>
-      <div class="s-card"><div class="s-lbl">Fondo emergencias</div><div class="s-val" id="s-fe-meses">—</div><div class="s-sub" id="s-fe-sub">meses de cobertura</div></div>
-      <div class="s-card"><div class="s-lbl">Capacidad de ahorro</div><div class="s-val" id="s-capacidad">—</div><div class="s-sub" id="s-capacidad-sub">Ingreso − gastos totales</div></div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <div class="card-title"><div class="dot" style="background:var(--blue)"></div> Desglose activos y pasivos</div>
-        <div id="desglose"></div>
-      </div>
-      <div class="card">
-        <div class="card-title"><div class="dot" style="background:var(--teal)"></div> Concentración de activos</div>
-        <div id="concentracion"></div>
-      </div>
-    </div>
-
-
-    <!-- METAS EN RESULTADO -->
-    <div class="metas-result" id="metas-result" style="display:none">
-      <div class="metas-result-title"><div class="dot" style="background:var(--accent)"></div> <span id="metas-result-title-text">Metas Financieras del Cliente</span></div>
-      <div id="metas-priority-msg"></div>
-      <div class="metas-result-grid">
-        <div>
-          <div class="meta-col-title" style="color:var(--accent);border-color:var(--accent)">⚡ Corto plazo</div>
-          <div id="metas-corto-list"></div>
-        </div>
-        <div>
-          <div class="meta-col-title" style="color:var(--warn);border-color:var(--warn)">🎯 Mediano plazo</div>
-          <div id="metas-mediano-list"></div>
-        </div>
-        <div>
-          <div class="meta-col-title" style="color:var(--positive);border-color:var(--positive)">🌱 Largo plazo</div>
-          <div id="metas-largo-list"></div>
+    <div id="report">
+      <div class="report-header" id="report-header">
+        <div class="rh-flex">
+          <div>
+            <div class="rh-title">Situación <span class="serif">actual</span></div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px" id="rh-name"></div>
+            <div style="font-size:13px;color:var(--muted)" id="rh-date"></div>
+          </div>
+          <div style="text-align:right;font-size:12px;color:var(--muted)">
+            <img src="assets/rombo.png" alt="" style="height:26px"><br>
+            <b style="color:var(--azul)">Método GEM</b><br>Olger Díaz
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="ai-panel">
-      <div class="ai-header">
-        <div class="ai-header-left">
-          <div class="dot" style="background:var(--accent)"></div>
-          <div class="ai-title">Análisis educativo · Sistema GEM</div>
+      <div class="action-bar" id="action-bar">
+        <div class="curr-toggle">
+          <button class="curr-btn active" id="btn-crc" onclick="setCurrency('CRC')">₡ Colones</button>
+          <button class="curr-btn" id="btn-usd" onclick="setCurrency('USD')">$ Dólares</button>
+        </div>
+        <button class="btn-secondary" onclick="exportPDF()">⬇ Descargar PDF</button>
+        <button class="btn-secondary" onclick="guardarDiagnostico()">💾 Guardar archivo</button>
+        <button class="btn-secondary" onclick="switchTab('datos')">← Editar datos</button>
+        <span style="font-size:12.5px;color:var(--muted)">Suba el PDF y el archivo a su carpeta del Drive compartido.</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="s-card"><div class="s-lbl">Activos totales</div><div class="s-val blue" id="s-activos">—</div><div class="s-sub">Todo lo que tiene</div></div>
+        <div class="s-card"><div class="s-lbl">Pasivos totales</div><div class="s-val neg" id="s-pasivos">—</div><div class="s-sub">Tarjetas + préstamos</div></div>
+        <div class="s-card"><div class="s-lbl">Patrimonio neto</div><div class="s-val" id="s-neto">—</div><div class="s-sub">Activos − pasivos</div></div>
+        <div class="s-card"><div class="s-lbl">Dinero disponible</div><div class="s-val pos" id="s-liquidez">—</div><div class="s-sub">Cuentas + fondo + ahorros</div></div>
+        <div class="s-card"><div class="s-lbl">Fondo de emergencias</div><div class="s-val" id="s-fe-meses">—</div><div class="s-sub" id="s-fe-sub">meses de cobertura</div></div>
+        <div class="s-card"><div class="s-lbl">Capacidad de ahorro</div><div class="s-val" id="s-capacidad">—</div><div class="s-sub" id="s-capacidad-sub">Ingreso − gastos</div></div>
+      </div>
+
+      <div class="card" id="pareja-card" style="display:none">
+        <div class="card-title">Por persona</div>
+        <div id="pareja-table"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><div class="card-title">Activos y pasivos</div><div id="desglose"></div></div>
+        <div class="card"><div class="card-title">Dónde está su patrimonio</div><div id="concentracion"></div></div>
+      </div>
+
+      <div class="card" id="metas-result" style="display:none">
+        <div class="card-title" id="metas-title">Metas financieras</div>
+        <div id="metas-priority"></div>
+        <div class="metas-grid">
+          <div><div class="meta-col-title" style="color:var(--azul);border-color:var(--azul)">Corto plazo</div><div id="metas-corto"></div></div>
+          <div><div class="meta-col-title" style="color:var(--warn);border-color:var(--warn)">Mediano plazo</div><div id="metas-mediano"></div></div>
+          <div><div class="meta-col-title" style="color:var(--positive);border-color:var(--positive)">Largo plazo</div><div id="metas-largo"></div></div>
         </div>
       </div>
-      <div id="ai-content" class="ai-content"></div>
-    </div>
 
+      <div class="ai-panel">
+        <div class="ai-title">Lectura de su situación · Método GEM</div>
+        <div id="ai-content" class="ai-content"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">Detalle completo de lo que ingresó</div>
+        <div class="card-sub">Cada cuenta, tarjeta, deuda e inversión, tal como la registró. Es la base para analizar su estructura en la sesión.</div>
+        <div id="detalle"></div>
+      </div>
+
+      <div class="disclosure"><b>Aviso:</b> este reporte es educativo y orientativo, basado en el Método GEM. No constituye asesoría financiera, legal ni de inversión. Invertir implica riesgos, incluida la posible pérdida de capital.</div>
+    </div>
   </div>
 </div>
 
 <script>
-const SECS = {
-  ingresos:    {ids:[],data:{},type:'dual'},
-  fondo:       {ids:[],data:{},type:'dual'},
-  metas:       {ids:[],data:{},type:'meta'},
-  cuentas:     {ids:[],data:{},type:'dual'},
-  ahorros:     {ids:[],data:{},type:'dual'},
-  tarjetas:    {ids:[],data:{},type:'tarjeta'},
-  deudas:      {ids:[],data:{},type:'triple'},
-  pension:     {ids:[],data:{},type:'single'},
-  bolsa:       {ids:[],data:{},type:'inv-bolsa'},
-  espp:        {ids:[],data:{},type:'inv-espp'},
-  solidarista: {ids:[],data:{},type:'inv-sol'},
-  otras:       {ids:[],data:{},type:'dual'},
+// ══════════════ ESQUEMA DE CADA SECCIÓN ══════════════
+const USOS=[['','Elegir'],['salario','Recibe el salario'],['gastos','Gastos del mes'],['ahorro','Ahorro'],['dolares','Dólares / reserva'],['otra','Otra / sin uso claro']];
+const TOTAL_TARJ=[['','Elegir'],['si','Sí, todo'],['no','No, queda saldo']];
+const TIPOS_BIEN=[['casa','Casa / apartamento'],['lote','Lote / terreno'],['vehiculo','Vehículo'],['otro','Otro']];
+const TIPOS_DEUDA=[['personal','Préstamo personal'],['vehiculo','Vehículo'],['hipoteca','Hipoteca / vivienda'],['estudios','Estudios'],['familiar','Familiar / amigo'],['otro','Otro']];
+const PLAZOS=[['corto','Corto plazo'],['mediano','Mediano plazo'],['largo','Largo plazo']];
+const T='text', N='num', D='day', P='pct', S='sel';
+const SCHEMA={
+  ingresos:{tit:true,f:[{f:'name',t:T,l:'Fuente de ingreso',ph:'Ej: Salario, bono, freelance'},{f:'crc',t:N,l:'Monto ₡'},{f:'usd',t:N,l:'Monto $'}]},
+  cuentas:{tit:true,f:[{f:'name',t:T,l:'Banco y cuenta',ph:'Ej: BAC planilla colones'},{f:'uso',t:S,l:'Para qué la usa',o:USOS,w:'170px'},{f:'crc',t:N,l:'Saldo ₡'},{f:'usd',t:N,l:'Saldo $'}]},
+  fondo:{tit:true,f:[{f:'name',t:T,l:'Entidad y tipo de cuenta',ph:'Ej: BN cuenta de ahorro'},{f:'crc',t:N,l:'Monto ₡'},{f:'usd',t:N,l:'Monto $'}]},
+  ahorros:{tit:true,f:[{f:'name',t:T,l:'Para qué es',ph:'Ej: Viaje, carro, prima'},{f:'donde',t:T,l:'Dónde está',ph:'Ej: BCR ahorro',w:'170px'},{f:'crc',t:N,l:'Monto ₡'},{f:'usd',t:N,l:'Monto $'}]},
+  tarjetas:{tit:true,f:[{f:'name',t:T,l:'Tarjeta y banco',ph:'Ej: BAC Visa'},{f:'crc',t:N,l:'Debe hoy ₡'},{f:'usd',t:N,l:'Debe hoy $'},{f:'corte',t:D,l:'Día de corte'},{f:'pago',t:D,l:'Día de pago'},{f:'total',t:S,l:'¿Paga el total?',o:TOTAL_TARJ,w:'140px'},{f:'tasa',t:P,l:'Tasa % (opc.)'}]},
+  deudas:{tit:true,f:[{f:'tipo',t:S,l:'Tipo',o:TIPOS_DEUDA,w:'160px'},{f:'name',t:T,l:'Entidad / detalle',ph:'Ej: BCR préstamo'},{f:'crc',t:N,l:'Saldo ₡'},{f:'usd',t:N,l:'Saldo $'},{f:'cuota',t:N,l:'Cuota/mes ₡'},{f:'tasa',t:P,l:'Tasa % anual'}]},
+  bienes:{tit:true,f:[{f:'tipo',t:S,l:'Tipo',o:TIPOS_BIEN,w:'170px'},{f:'name',t:T,l:'Descripción',ph:'Ej: Casa en Heredia, Toyota 2020'},{f:'crc',t:N,l:'Valor hoy ₡'},{f:'usd',t:N,l:'Valor hoy $'}]},
+  pension:{tit:true,f:[{f:'name',t:T,l:'Fondo',ph:'Ej: ROP BN Vital'},{f:'crc',t:N,l:'Saldo ₡'}]},
+  bolsa:{tit:true,f:[{f:'name',t:T,l:'Plataforma / portafolio',ph:'Ej: IBKR, Schwab, plan de gestión'},{f:'crc',t:N,l:'Valor ₡'},{f:'usd',t:N,l:'Valor $'},{f:'aporte',t:N,l:'Aporte/mes $'}]},
+  espp:{tit:true,f:[{f:'name',t:T,l:'Empresa / plan',ph:'Ej: ESPP, RSU'},{f:'pct',t:P,l:'% del salario'},{f:'usd',t:N,l:'Valor actual $'}]},
+  solidarista:{tit:true,f:[{f:'name',t:T,l:'Asociación',ph:'Ej: ASO empresa'},{f:'crc',t:N,l:'Saldo ₡'},{f:'aporte',t:N,l:'Aporte/mes ₡'}]},
+  otras:{tit:true,f:[{f:'name',t:T,l:'Descripción',ph:'Ej: CDP BN, fondo, cripto'},{f:'crc',t:N,l:'Valor ₡'},{f:'usd',t:N,l:'Valor $'}]},
+  metas:{tit:false,f:[{f:'name',t:T,l:'Meta',ph:'Ej: Comprar carro de contado'},{f:'plazo',t:S,l:'Plazo',o:PLAZOS,w:'150px'},{f:'monto',t:T,l:'Monto estimado',ph:'Opcional: $5,000',w:'150px'}]},
 };
-let currency='CRC', resultData=null;
+const W={[T]:'minmax(150px,1fr)',[N]:'110px',[D]:'80px',[P]:'90px',[S]:'150px'};
+const SECS={}; Object.keys(SCHEMA).forEach(s=>SECS[s]={ids:[],data:{}});
+let modo='individual', currency='CRC', resultData=null, feSeparado='';
 
-async function fetchTC() {
-  const btn=document.querySelector('[onclick="fetchTC()"]');
-  btn.textContent='↻ Cargando…'; btn.disabled=true;
-  const note=document.getElementById('tc-note'), status=document.getElementById('tc-status');
-  try {
-    const res=await fetch('https://apis.gometa.org/tdc/tdc.json');
-    const d=await res.json();
-    if(d&&d.venta){
-      document.getElementById('tc').value=Math.round(d.venta);
-      status.textContent='✓ BCCR en vivo'; status.className='tc-status tc-live';
-      note.textContent=`TC venta hoy: ₡${d.venta}`;
-    } else throw new Error();
-  } catch(e){
-    status.textContent='Manual'; status.className='tc-status tc-manual';
-    note.textContent='No se pudo obtener el TC. Ingresalo manualmente.';
-  } finally { btn.textContent='↻ Actualizar BCCR'; btn.disabled=false; calcFE(); updateIngresoTotal(); }
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function nombreP(k){ if(k==='p1') return val('client-name').split(/\s+/)[0]||'Persona 1'; if(k==='p2') return val('client-name-2').split(/\s+/)[0]||'Persona 2'; return 'Ambos'; }
+function titOpts(){ return [['p1',nombreP('p1')],['p2',nombreP('p2')],['ambos','Ambos']]; }
+function esc(v){ return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function blank(){ return {titular:'p1'}; }
+function cols(sec){ const sc=SCHEMA[sec]; const c=[]; if(sc.tit&&modo==='pareja') c.push('120px'); sc.f.forEach(f=>c.push(f.w||W[f.t])); c.push('30px'); return c.join(' '); }
+function optHTML(list,cur){ return list.map(([v,l])=>`<option value="${esc(v)}"${String(cur??'')===v?' selected':''}>${esc(l)}</option>`).join(''); }
+function fieldHTML(f,d){
+  const v=d[f.f]??'';
+  if(f.t===S) return `<select data-f="${f.f}">${optHTML(f.o,v||f.o[0][0])}</select>`;
+  if(f.t===T) return `<input type="text" data-f="${f.f}" placeholder="${esc(f.ph||'')}" value="${esc(v)}">`;
+  if(f.t===D) return `<input type="number" data-f="${f.f}" placeholder="día" min="1" max="31" value="${esc(v)}">`;
+  if(f.t===P) return `<input type="number" data-f="${f.f}" placeholder="%" min="0" step="0.01" value="${esc(v)}">`;
+  return `<input type="number" data-f="${f.f}" placeholder="0" min="0" value="${esc(v)}">`;
 }
-window.addEventListener('load',()=>{ fetchTC(); });
-
+function render(sec){
+  const sc=SCHEMA[sec], s=SECS[sec], list=document.getElementById('list-'+sec), gt=cols(sec);
+  const tit=sc.tit&&modo==='pareja';
+  let h=`<div class="grid-row" style="grid-template-columns:${gt}">${tit?'<div class="col-lbl">Titular</div>':''}${sc.f.map(f=>`<div class="col-lbl">${f.l}</div>`).join('')}<div></div></div>`;
+  s.ids.forEach(id=>{
+    const d=s.data[id];
+    h+=`<div class="grid-row data-row" data-id="${id}" style="grid-template-columns:${gt}">${tit?`<select data-f="titular">${optHTML(titOpts(),d.titular||'p1')}</select>`:''}${sc.f.map(f=>fieldHTML(f,d)).join('')}<button class="btn-remove" title="Quitar" onclick="removeRow('${sec}','${id}')">×</button></div>`;
+  });
+  list.innerHTML=h;
+}
 function flush(sec){
   document.querySelectorAll('#list-'+sec+' .data-row').forEach(row=>{
-    const id=row.dataset.id, ins=row.querySelectorAll('input');
-    if(!SECS[sec].data[id]) return;
-    const t=SECS[sec].type;
-    SECS[sec].data[id].name=ins[0]?.value??'';
-    if(t==='dual'||t==='triple'||t==='inv-bolsa'||t==='tarjeta'){ SECS[sec].data[id].crc=ins[1]?.value??''; SECS[sec].data[id].usd=ins[2]?.value??''; }
-    if(t==='triple'){ SECS[sec].data[id].cuota=ins[3]?.value??''; SECS[sec].data[id].tasa=ins[4]?.value??''; }
-    if(t==='tarjeta'){ SECS[sec].data[id].corte=ins[3]?.value??''; SECS[sec].data[id].pago=ins[4]?.value??''; SECS[sec].data[id].tasa=ins[5]?.value??''; }
-    if(t==='inv-bolsa') SECS[sec].data[id].aporte=ins[3]?.value??'';
-    if(t==='inv-espp'){ SECS[sec].data[id].pct=ins[1]?.value??''; SECS[sec].data[id].usd=ins[2]?.value??''; }
-    if(t==='inv-sol'){ SECS[sec].data[id].crc=ins[1]?.value??''; SECS[sec].data[id].aporte=ins[2]?.value??''; }
-    if(t==='single') SECS[sec].data[id].crc=ins[1]?.value??'';
-    if(t==='meta'){ SECS[sec].data[id].monto=ins[1]?.value??''; SECS[sec].data[id].plazo=row.querySelector('select')?.value??'corto'; }
+    const d=SECS[sec].data[row.dataset.id]; if(!d) return;
+    row.querySelectorAll('[data-f]').forEach(el=>{ d[el.dataset.f]=el.value; });
   });
 }
 function flushAll(){ Object.keys(SECS).forEach(flush); }
-
-function render(sec){
-  const s=SECS[sec], list=document.getElementById('list-'+sec);
-  const sy=window.scrollY; list.innerHTML='';
-  s.ids.forEach(id=>{
-    const d=s.data[id], div=document.createElement('div'), t=s.type;
-    let cls='data-row ';
-    if(t==='dual') cls+='dual';
-    else if(t==='tarjeta') cls+='tarjeta-row';
-    else if(t==='triple') cls+='triple';
-    else if(t==='inv-bolsa') cls+='inv-bolsa-row';
-    else if(t==='inv-espp'||t==='inv-sol') cls+='inv-fija-row';
-    else if(t==='single') cls+='single';
-    else if(t==='meta') cls+='meta-row';
-    div.className=cls; div.dataset.id=id;
-    let html='';
-    if(t==='dual') html=`<input type="text" placeholder="Nombre" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><input type="number" placeholder="0" value="${x(d.usd)}" min="0"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='tarjeta') html=`<input type="text" placeholder="Nombre tarjeta" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><input type="number" placeholder="0" value="${x(d.usd)}" min="0"><input type="number" placeholder="día" value="${x(d.corte)}" min="1" max="31"><input type="number" placeholder="día" value="${x(d.pago)}" min="1" max="31"><input type="number" placeholder="%" value="${x(d.tasa)}" min="0" step="0.01"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='triple') html=`<input type="text" placeholder="Descripción" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><input type="number" placeholder="0" value="${x(d.usd)}" min="0"><input type="number" placeholder="0" value="${x(d.cuota)}" min="0"><input type="number" placeholder="%" value="${x(d.tasa)}" min="0" step="0.01"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='inv-bolsa') html=`<input type="text" placeholder="Nombre del portafolio" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><input type="number" placeholder="0" value="${x(d.usd)}" min="0"><input type="number" placeholder="0" value="${x(d.aporte)}" min="0"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='inv-espp') html=`<input type="text" placeholder="Empresa / Plan" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.pct)}" min="0" max="100"><input type="number" placeholder="0" value="${x(d.usd)}" min="0"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='inv-sol') html=`<input type="text" placeholder="Nombre asociación" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><input type="number" placeholder="0" value="${x(d.aporte)}" min="0"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='single') html=`<input type="text" placeholder="Nombre del fondo" value="${x(d.name)}"><input type="number" placeholder="0" value="${x(d.crc)}" min="0"><button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    else if(t==='meta'){
-      const p=d.plazo||'corto';
-      html=`<input type="text" placeholder="Ej: Comprar carro de contado" value="${x(d.name)}">
-        <select>
-          <option value="corto"${p==='corto'?' selected':''}>Corto plazo</option>
-          <option value="mediano"${p==='mediano'?' selected':''}>Mediano plazo</option>
-          <option value="largo"${p==='largo'?' selected':''}>Largo plazo</option>
-        </select>
-        <input type="text" placeholder="Opcional: $5,000" value="${x(d.monto)}">
-        <button class="btn-remove" onclick="removeRow('${sec}','${id}')">×</button>`;
-    }
-    div.innerHTML=html; list.appendChild(div);
-  });
-  window.scrollTo(0,sy);
-}
-function x(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
-function addRow(sec){
-  flush(sec);
-  const id='r'+Date.now()+Math.random().toString(36).slice(2,6);
-  SECS[sec].ids.push(id); SECS[sec].data[id]={name:'',crc:'',usd:'',cuota:'',aporte:'',pct:'',tasa:'',plazo:'corto',monto:''};
-  render(sec);
-  if(sec==='fondo') calcFE();
-  if(sec==='ingresos') updateIngresoTotal();
-}
-function removeRow(sec,id){
-  flush(sec); SECS[sec].ids=SECS[sec].ids.filter(i=>i!==id); delete SECS[sec].data[id]; render(sec);
-  if(sec==='fondo') calcFE();
-  if(sec==='ingresos') updateIngresoTotal();
-  if(sec==='metas') updateMetasCounter();
-}
-Object.keys(SECS).forEach(sec=>{
-  const id='init-'+sec; SECS[sec].ids.push(id); SECS[sec].data[id]={name:'',crc:'',usd:'',cuota:'',aporte:'',pct:'',tasa:'',plazo:'corto',monto:''}; render(sec);
-});
-
-// ── Estado del fondo de emergencias ──
-let feSeparado='';
-function setSeparado(val){
-  feSeparado=val;
-  document.querySelectorAll('#seg-separado .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===val));
-  const hint=document.getElementById('fe-sep-hint');
-  if(val==='si')      hint.innerHTML='Correcto. El fondo separado de la cuenta operativa es lo que hace que sobreviva a los meses difíciles.';
-  else if(val==='parcial') hint.innerHTML='Una parte está expuesta al gasto diario. Conviene mover el resto a una cuenta que no esté ligada a la tarjeta de débito de uso frecuente.';
-  else                hint.innerHTML='⚠️ Si el fondo está en la misma cuenta donde entra el salario y salen los gastos, en la práctica no funciona como fondo: se gasta sin darse cuenta. Separarlo es el primer paso.';
-}
-
-// ── Actualizaciones en vivo ──
-document.getElementById('list-fondo').addEventListener('input',()=>{ flush('fondo'); calcFE(); });
-document.getElementById('list-ingresos').addEventListener('input',()=>{ flush('ingresos'); updateIngresoTotal(); });
-document.getElementById('list-metas').addEventListener('input',()=>{ flush('metas'); updateMetasCounter(); });
-document.getElementById('list-metas').addEventListener('change',()=>{ flush('metas'); updateMetasCounter(); });
+function renderAll(){ Object.keys(SECS).forEach(render); }
+function addRow(sec){ flush(sec); const id='r'+Date.now()+Math.random().toString(36).slice(2,6); SECS[sec].ids.push(id); SECS[sec].data[id]=blank(); render(sec); afterChange(sec); }
+function removeRow(sec,id){ flush(sec); SECS[sec].ids=SECS[sec].ids.filter(i=>i!==id); delete SECS[sec].data[id]; render(sec); afterChange(sec); }
+function afterChange(sec){ if(sec==='fondo') calcFE(); if(sec==='ingresos') updateIngresoTotal(); }
+Object.keys(SECS).forEach(sec=>{ SECS[sec].ids=['init-'+sec]; SECS[sec].data={['init-'+sec]:blank()}; render(sec); });
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{
+  const list=e.target.closest('.rows'); if(!list) return;
+  const sec=list.id.replace('list-',''); flush(sec); afterChange(sec);
+}));
 document.getElementById('tc').addEventListener('input',()=>{ calcFE(); updateIngresoTotal(); });
 
-function updateIngresoTotal(){
-  flush('ingresos');
-  document.getElementById('ingreso-total').textContent='₡'+Math.round(secTotalCRC('ingresos')).toLocaleString('es-CR');
+function setModo(m){
+  flushAll(); modo=m;
+  document.body.classList.toggle('pareja',m==='pareja');
+  document.querySelectorAll('#seg-modo .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===m));
+  renderAll();
 }
-function updateMetasCounter(){
-  flush('metas');
-  const m=SECS.metas.ids.map(i=>SECS.metas.data[i]).filter(r=>(r.name||'').trim());
-  const c={corto:0,mediano:0,largo:0};
-  m.forEach(r=>{ c[r.plazo||'corto']++; });
-  document.getElementById('metas-counter').innerHTML = m.length
-    ? `<strong>${m.length} meta${m.length>1?'s':''} registrada${m.length>1?'s':''}:</strong> ${c.corto} corto · ${c.mediano} mediano · ${c.largo} largo plazo`
-    : '';
-}
-
-function switchTab(tab){
-  ['datos','resultado'].forEach(t=>{
-    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
-    document.getElementById('panel-'+t).classList.toggle('active',t===tab);
+function updateNombres(){
+  document.querySelectorAll('select[data-f="titular"]').forEach(sel=>{
+    sel.querySelector('option[value="p1"]').textContent=nombreP('p1');
+    sel.querySelector('option[value="p2"]').textContent=nombreP('p2');
   });
 }
-function setCurrency(cur){
-  currency=cur;
-  document.getElementById('btn-crc').classList.toggle('active',cur==='CRC');
-  document.getElementById('btn-usd').classList.toggle('active',cur==='USD');
-  if(resultData){ renderResult(resultData); renderMetas(resultData); }
+
+// ══════════════ TIPO DE CAMBIO ══════════════
+async function fetchTC(){
+  const btn=document.getElementById('btn-tc'), note=document.getElementById('tc-note'), status=document.getElementById('tc-status');
+  btn.textContent='↻ Cargando…'; btn.disabled=true;
+  try{
+    const r=await fetch('https://apis.gometa.org/tdc/tdc.json'); const d=await r.json();
+    if(d&&d.venta){ document.getElementById('tc').value=Math.round(d.venta); status.textContent='✓ BCCR hoy'; status.className='tc-status tc-live'; note.textContent=`Venta: ₡${d.venta}`; } else throw 0;
+  }catch(e){ status.textContent='Manual'; status.className='tc-status tc-manual'; note.textContent='No se pudo traer el tipo de cambio. Escríbalo a mano.'; }
+  finally{ btn.textContent='↻ Actualizar'; btn.disabled=false; calcFE(); updateIngresoTotal(); }
 }
-function tc(){ return parseFloat(document.getElementById('tc').value)||520; }
+window.addEventListener('load',fetchTC);
+
+function tc(){ return parseFloat(document.getElementById('tc').value)||510; }
 function n(v){ return parseFloat(v)||0; }
-function fmt(crc,cur){
-  if(cur==='USD') return '$'+(crc/tc()).toLocaleString('es-CR',{minimumFractionDigits:0,maximumFractionDigits:0});
-  return '₡'+Math.round(crc).toLocaleString('es-CR');
-}
+function fmt(crc,cur){ cur=cur||currency; if(cur==='USD') return '$'+Math.round(crc/tc()).toLocaleString('es-CR'); return '₡'+Math.round(crc).toLocaleString('es-CR'); }
+function rowCRC(d){ return n(d.crc)+n(d.usd)*tc(); }
+function rows(sec,who){ return SECS[sec].ids.map(id=>SECS[sec].data[id]).filter(d=>!who||(d.titular||'p1')===who); }
+function filled(sec){ return SECS[sec].ids.map(id=>({...SECS[sec].data[id]})).filter(d=>SCHEMA[sec].f.some(f=>f.t!==S&&String(d[f.f]??'').trim()!=='')); }
+function secTotal(sec,who){ return rows(sec,who).reduce((s,d)=>s+rowCRC(d),0); }
 
-function feInstituciones(){
-  flush('fondo');
-  return SECS.fondo.ids.map(id=>SECS.fondo.data[id]).filter(r=>(r.name||'').trim()||n(r.crc)||n(r.usd));
+function updateIngresoTotal(){ flush('ingresos'); document.getElementById('ingreso-total').textContent=fmt(secTotal('ingresos'),'CRC'); }
+
+// ══════════════ FONDO DE EMERGENCIAS ══════════════
+function setSeparado(v){
+  feSeparado=v;
+  document.querySelectorAll('#seg-separado .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===v));
+  const h=document.getElementById('fe-sep-hint');
+  h.innerHTML={si:'Bien. Un fondo separado de la cuenta del día a día es el que aguanta los meses difíciles.',
+    parcial:'Una parte sigue expuesta al gasto diario. Conviene mover el resto a una cuenta sin tarjeta de débito de uso frecuente.',
+    no:'⚠️ Si está mezclado con el dinero del mes, en la práctica no funciona como fondo. Separarlo es el primer paso.',
+    sin:'Está bien: construirlo es justamente uno de los primeros pasos del Método GEM.'}[v]||'';
 }
+function gastosMes(){ return n(document.getElementById('fe-gastos-crc').value)+n(document.getElementById('fe-gastos-usd').value)*tc(); }
 function calcFE(){
-  const tcv=tc();
   flush('fondo');
-  const saldo=secTotalCRC('fondo');
-  const gastos=n(document.getElementById('fe-gastos-crc').value)+n(document.getElementById('fe-gastos-usd').value)*tcv;
-
-  // Badge de fondo escalonado
-  const inst=feInstituciones();
-  const badge=document.getElementById('fe-escalonado-badge');
-  if(inst.length>=2) badge.innerHTML=`<span class="esc-badge">🪜 Fondo escalonado en ${inst.length} instituciones · ₡${Math.round(saldo).toLocaleString('es-CR')} en total</span>`;
-  else if(inst.length===1) badge.innerHTML=`<span class="esc-badge" style="background:var(--surface2);color:var(--muted)">Fondo concentrado en 1 institución · ₡${Math.round(saldo).toLocaleString('es-CR')}</span>`;
-  else badge.innerHTML='';
-
-  const meter=document.getElementById('fe-meter');
-  if(saldo===0&&gastos===0){meter.style.display='none';return;}
-  meter.style.display='block';
-  const meses=gastos>0?saldo/gastos:0;
-  const mesEl=document.getElementById('fe-meses'), barEl=document.getElementById('fe-bar');
-  const noteEl=document.getElementById('fe-note'), estadoEl=document.getElementById('fe-estado');
-  mesEl.textContent=meses>0?meses.toFixed(1):'0';
-  const pct=Math.min(100,(meses/6)*100);
-  let color,estado,note;
-  if(meses<3){
-    color='var(--red)'; estado='⚠️ Prioridad absoluta'; mesEl.className='fe-meses danger';
-    note=meses<1?'Menos de 1 mes — construir el fondo es el primer paso antes de invertir.':'Por debajo de 3 meses — meta mínima del Sistema GEM. No iniciar inversiones todavía.';
-  } else if(meses<6){
-    color='var(--warn)'; estado='✅ Meta mínima cumplida'; mesEl.className='fe-meses warn';
-    note='Rango adecuado (3–6 meses). Meta ideal: 6 meses. Desde aquí sí tiene sentido invertir en Bolsa.';
-  } else {
-    color='var(--positive)'; estado='🏆 Base sólida'; mesEl.className='fe-meses ok';
-    note='Fondo sólido. Enfoque total en inversiones y eliminación de deudas.';
-  }
-  barEl.style.width=pct+'%'; barEl.style.background=color;
-  estadoEl.textContent=estado; noteEl.textContent=note;
+  const saldo=secTotal('fondo'), gastos=gastosMes();
+  const inst=filled('fondo'), badge=document.getElementById('fe-escalonado-badge');
+  badge.innerHTML=inst.length>=2?`<span class="chip">🪜 Fondo escalonado en ${inst.length} lugares · ${fmt(saldo,'CRC')}</span>`:inst.length===1?`<span class="chip grey">Fondo en un solo lugar · ${fmt(saldo,'CRC')}</span>`:'';
+  const m=document.getElementById('fe-meter');
+  if(!saldo&&!gastos){ m.style.display='none'; return; }
+  m.style.display='block';
+  const meses=gastos>0?saldo/gastos:0, el=document.getElementById('fe-meses');
+  el.textContent=meses.toFixed(1);
+  let c,e,t;
+  if(meses<3){ c='var(--red)'; e='Prioridad'; el.className='fe-meses danger'; t='Menos de 3 meses: construir el fondo va antes de invertir.'; }
+  else if(meses<6){ c='var(--warn)'; e='Meta mínima cumplida'; el.className='fe-meses warn'; t='Entre 3 y 6 meses: ya se puede empezar a invertir. La meta ideal es 6 meses.'; }
+  else { c='var(--positive)'; e='Base sólida'; el.className='fe-meses ok'; t='6 meses o más: base sólida.'; }
+  const b=document.getElementById('fe-bar'); b.style.width=Math.min(100,meses/6*100)+'%'; b.style.background=c;
+  document.getElementById('fe-estado').textContent=e; document.getElementById('fe-note').textContent=t;
 }
 
-function secTotalCRC(sec){
-  return SECS[sec].ids.reduce((s,id)=>{ const d=SECS[sec].data[id]; return s+n(d.crc)+n(d.usd)*tc(); },0);
-}
+// ══════════════ CÁLCULO ══════════════
+const ACTIVOS=['cuentas','fondo','ahorros','bienes','pension','bolsa','espp','solidarista','otras'], PASIVOS=['tarjetas','deudas'];
+function switchTab(t){ ['datos','resultado'].forEach(x=>{ document.getElementById('tab-'+x).classList.toggle('active',x===t); document.getElementById('panel-'+x).classList.toggle('active',x===t); }); window.scrollTo(0,0); }
+function setCurrency(c){ currency=c; document.getElementById('btn-crc').classList.toggle('active',c==='CRC'); document.getElementById('btn-usd').classList.toggle('active',c==='USD'); if(resultData) renderTodo(); }
 
 function calcular(){
   flushAll();
-  const tcv=tc();
-  const totalCuentas=secTotalCRC('cuentas'), totalTarjetas=secTotalCRC('tarjetas'), totalPension=secTotalCRC('pension');
-  const totalAhorros=secTotalCRC('ahorros');
-  const totalDeudas=SECS.deudas.ids.reduce((s,id)=>{ const d=SECS.deudas.data[id]; return s+n(d.crc)+n(d.usd)*tcv; },0);
-  const totalCuotas=SECS.deudas.ids.reduce((s,id)=>s+n(SECS.deudas.data[id].cuota),0);
-  const totalBolsaValor=SECS.bolsa.ids.reduce((s,id)=>{ const d=SECS.bolsa.data[id]; return s+n(d.crc)+n(d.usd)*tcv; },0);
-  const totalAporteBolsaUSD=SECS.bolsa.ids.reduce((s,id)=>s+n(SECS.bolsa.data[id].aporte),0);
-  const totalAporteBolsaCRC=totalAporteBolsaUSD*tcv;
-  const totalESPPValor=SECS.espp.ids.reduce((s,id)=>s+n(SECS.espp.data[id].usd)*tcv,0);
-  const totalSolValor=secTotalCRC('solidarista');
-  const totalOtras=secTotalCRC('otras');
-  const totalInversiones=totalBolsaValor+totalESPPValor+totalSolValor+totalOtras;
-  const totalActivos=totalCuentas+totalAhorros+totalPension+totalInversiones;
-  const totalPasivos=totalTarjetas+totalDeudas;
-  const patrimonioNeto=totalActivos-totalPasivos;
-  const ingresoNeto=secTotalCRC('ingresos');
-  const feSaldo=secTotalCRC('fondo');
-  const feGastos=n(document.getElementById('fe-gastos-crc').value)+n(document.getElementById('fe-gastos-usd').value)*tcv;
-  const feMeses=feGastos>0?feSaldo/feGastos:0;
-  const capacidadAhorro=(ingresoNeto>0&&feGastos>0)?ingresoNeto-feGastos:null;
-  const capacidadPct=(capacidadAhorro!==null&&ingresoNeto>0)?capacidadAhorro/ingresoNeto:null;
-  function named(sec){ return SECS[sec].ids.map(id=>({...SECS[sec].data[id]})).filter(r=>(r.name||'').trim()); }
-  // Metas financieras
-  const metasAll = named('metas').map(r=>({texto:r.name.trim(),plazo:r.plazo||'corto',monto:(r.monto||'').trim()}));
-  const metasCorto   = metasAll.filter(m=>m.plazo==='corto');
-  const metasMediano = metasAll.filter(m=>m.plazo==='mediano');
-  const metasLargo   = metasAll.filter(m=>m.plazo==='largo');
-  const ingresosData = named('ingresos');
-  const fondoData    = named('fondo');
+  const t={}; Object.keys(SECS).forEach(s=>t[s]=secTotal(s));
+  const totalInv=t.bolsa+t.espp+t.solidarista+t.otras;
+  const activos=ACTIVOS.reduce((s,k)=>s+t[k],0), pasivos=t.tarjetas+t.deudas;
+  const ingreso=t.ingresos, gastos=gastosMes();
+  const feMeses=gastos>0?t.fondo/gastos:0;
+  const cap=(ingreso>0&&gastos>0)?ingreso-gastos:null;
+  const tarjetas=filled('tarjetas'), deudas=filled('deudas');
+  const tarjDeuda=tarjetas.filter(r=>r.total!=='si'&&rowCRC(r)>0);
+  const cuotas=deudas.reduce((s,r)=>s+n(r.cuota),0);
+  resultData={t,totalInv,activos,pasivos,neto:activos-pasivos,ingreso,gastos,feMeses,cap,capPct:cap!==null&&ingreso>0?cap/ingreso:null,
+    disponible:t.cuentas+t.fondo+t.ahorros,cuotas,tarjetas,tarjDeuda,deudas,
+    aporteBolsaCRC:filled('bolsa').reduce((s,r)=>s+n(r.aporte),0)*tc(),
+    cuentas:filled('cuentas'),fondo:filled('fondo'),ahorros:filled('ahorros'),
+    metas:filled('metas'),espp:filled('espp'),sol:filled('solidarista'),bolsa:filled('bolsa')};
+  renderTodo(); switchTab('resultado');
+}
+function renderTodo(){ const d=resultData; renderHeader(); renderSummary(d); renderPareja(d); renderMetas(d); renderAnalysis(d); renderDetalle(); }
+function nombres(){ const a=val('client-name'), b=val('client-name-2'); return modo==='pareja'&&b?`${a||'Persona 1'} y ${b}`:a; }
+function fechaRep(){ return val('report-date')||new Date().toLocaleDateString('es-CR',{month:'long',year:'numeric'}); }
+function renderHeader(){ document.getElementById('rh-name').textContent=nombres()+(modo==='pareja'?' · en pareja':''); document.getElementById('rh-date').textContent='Fecha: '+fechaRep(); }
 
-  resultData={
-    totalActivos,totalPasivos,totalCuentas,totalAhorros,totalPension,totalInversiones,
-    totalTarjetas,totalDeudas,totalCuotas,patrimonioNeto,tcRate:tcv,
-    totalBolsaValor,totalAporteBolsaCRC,totalAporteBolsaUSD,
-    totalESPPValor,totalSolValor,totalOtras,
-    ingresoNeto,feSaldo,feGastos,feMeses,totalAhorros,
-    metasCorto,metasMediano,metasLargo,
-    ingresosData,fondoData,feSeparado,feEscalonado:fondoData.length>=2,
-    capacidadAhorro,capacidadPct,tarjetasData:named('tarjetas'),
-    clientName:document.getElementById('client-name').value.trim(),
-    reportDate:document.getElementById('report-date').value.trim(),
-    esppData:named('espp'),solidaristaData:named('solidarista'),
-    bolsaData:named('bolsa'),deudasData:named('deudas'),
-  };
-  const rd=resultData.reportDate||new Date().toLocaleDateString('es-CR',{month:'long',year:'numeric'});
-  document.getElementById('rh-date').textContent='Período: '+rd;
-  document.getElementById('rh-name').textContent=resultData.clientName||'';
-  const cb=document.getElementById('client-bar');
-  if(resultData.clientName){
-    cb.style.display='flex';
-    document.getElementById('cb-name').textContent=resultData.clientName;
-    document.getElementById('cb-initials').textContent=resultData.clientName.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-    document.getElementById('cb-date').textContent=rd;
-  } else cb.style.display='none';
-  renderResult(resultData);
-  renderMetas(resultData);
-  switchTab('resultado');
-  renderAnalysis(resultData);
+function renderSummary(d){
+  const set=(id,v,cls)=>{ const e=document.getElementById(id); e.textContent=v; if(cls!==undefined) e.className='s-val '+cls; };
+  set('s-activos',fmt(d.activos)); set('s-pasivos',fmt(d.pasivos)); set('s-liquidez',fmt(d.disponible));
+  set('s-neto',fmt(d.neto),d.neto>=0?'pos':'neg');
+  if(d.feMeses>0){ set('s-fe-meses',d.feMeses.toFixed(1)+' meses',d.feMeses<3?'neg':'pos'); document.getElementById('s-fe-sub').textContent=d.feMeses<3?'Prioridad: llegar a 3 meses':d.feMeses<6?'Meta mínima cumplida':'Base sólida'; }
+  else { set('s-fe-meses','—',''); document.getElementById('s-fe-sub').textContent=d.gastos?'Sin fondo registrado':'Faltan los gastos del mes'; }
+  if(d.cap===null){ set('s-capacidad','—',''); document.getElementById('s-capacidad-sub').textContent='Faltan ingresos o gastos'; }
+  else { set('s-capacidad',fmt(d.cap),d.cap>0?'pos':'neg'); document.getElementById('s-capacidad-sub').textContent=d.cap>0?Math.round(d.capPct*100)+'% del ingreso neto':'Gasta más de lo que entra'; }
+
+  const items=[['Cuentas bancarias',d.t.cuentas,1],['Fondo de emergencias',d.t.fondo,1],['Ahorros con meta',d.t.ahorros,1],['Bienes 100% pagados',d.t.bienes,1],['Fondos de pensión',d.t.pension,1],['Inversiones',d.totalInv,1],['Tarjetas de crédito',d.t.tarjetas,0],['Préstamos y deudas',d.t.deudas,0]];
+  document.getElementById('desglose').innerHTML=items.map(([l,v,p])=>`<div class="breakdown-item"><span class="b-name">${l}</span><span class="b-val ${p?'pos':'neg'}">${fmt(v)}</span></div>`).join('')+
+    `<div class="divider"></div><div class="breakdown-item"><span class="b-name b-total">Patrimonio neto</span><span class="b-val b-total">${fmt(d.neto)}</span></div>`;
+  const tot=d.activos||1;
+  const conc=[['Cuentas',d.t.cuentas,'#35A8E8'],['Fondo de emergencias',d.t.fondo,'#1868B8'],['Ahorros con meta',d.t.ahorros,'#7FC6EE'],['Casa, carro y bienes',d.t.bienes,'#C9B37E'],['Pensión',d.t.pension,'#2D3D47'],['Bolsa',d.t.bolsa,'#2A8A5C'],['ESPP / RSU',d.t.espp,'#5B6B75'],['Solidarista',d.t.solidarista,'#8FA3AF'],['Otras inversiones',d.t.otras,'#B87400']].filter(c=>c[1]>0);
+  document.getElementById('concentracion').innerHTML=conc.map(([l,v,c])=>{ const p=Math.round(v/tot*100); return `<div class="risk-item"><div class="risk-header"><span class="risk-name">${l}</span><span class="risk-pct">${p}%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:${p}%;background:${c}"></div></div></div>`; }).join('')||'<div class="note-small">Sin activos registrados.</div>';
 }
 
-function renderResult(d){
-  const cur=currency;
-  document.getElementById('s-activos').textContent=fmt(d.totalActivos,cur);
-  document.getElementById('s-pasivos').textContent=fmt(d.totalPasivos,cur);
-  document.getElementById('s-liquidez').textContent=fmt(d.totalCuentas,cur);
-  const ne=document.getElementById('s-neto');
-  ne.textContent=fmt(d.patrimonioNeto,cur); ne.className='s-val '+(d.patrimonioNeto>=0?'pos':'neg');
-  const feEl=document.getElementById('s-fe-meses'), feSubEl=document.getElementById('s-fe-sub');
-  if(d.feMeses>0){
-    feEl.textContent=d.feMeses.toFixed(1)+' meses';
-    feEl.className='s-val '+(d.feMeses<3?'neg':'pos');
-    feSubEl.textContent=d.feMeses<3?'⚠️ Prioridad absoluta':d.feMeses<6?'✅ Meta mínima':'🏆 Base sólida';
-  } else { feEl.textContent='—'; feEl.className='s-val'; feSubEl.textContent='Sin datos'; }
-
-  const capEl=document.getElementById('s-capacidad'), capSubEl=document.getElementById('s-capacidad-sub');
-  if(d.capacidadAhorro===null){
-    capEl.textContent='—'; capEl.className='s-val'; capSubEl.textContent='Faltan ingresos o gastos';
-  } else {
-    capEl.textContent=fmt(d.capacidadAhorro,cur);
-    capEl.className='s-val '+(d.capacidadAhorro>0?'pos':'neg');
-    const p=Math.round(d.capacidadPct*100);
-    capSubEl.textContent=d.capacidadAhorro>0?p+'% del ingreso neto':'⚠️ Gasta más de lo que entra';
-  }
-
-  document.getElementById('desglose').innerHTML=[
-    {l:'Cuentas bancarias',  v:d.totalCuentas,     pos:true},
-    {l:'Ahorros con meta',   v:d.totalAhorros||0,  pos:true},
-    {l:'Fondos de pensión',  v:d.totalPension,     pos:true},
-    {l:'Inversiones (total)',v:d.totalInversiones, pos:true},
-    {l:'Tarjetas por pagar', v:d.totalTarjetas,    pos:false},
-    {l:'Deudas / Préstamos', v:d.totalDeudas,      pos:false},
-  ].map(r=>`<div class="breakdown-item"><span class="b-name">${r.l}</span><span class="b-val ${r.pos?'pos':'neg'}">${fmt(r.v,cur)}</span></div>`).join('')+
-  `<div class="divider"></div><div class="breakdown-item"><span class="b-name b-total">Patrimonio Neto</span><span class="b-val b-total" style="color:${d.patrimonioNeto>=0?'var(--positive)':'var(--red)'}">${fmt(d.patrimonioNeto,cur)}</span></div>`;
-
-  const tot=d.totalActivos||1;
-  document.getElementById('concentracion').innerHTML=[
-    {l:'Liquidez (cuentas)',v:d.totalCuentas,   c:'#3a82e8'},
-    {l:'Fondos de pensión', v:d.totalPension,   c:'#3aacca'},
-    {l:'Bolsa',             v:d.totalBolsaValor,c:'#2f6fdf'},
-    {l:'ESPP',              v:d.totalESPPValor, c:'#7c6fdf'},
-    {l:'Solidarista',       v:d.totalSolValor,  c:'#2a8a5c'},
-    {l:'Otras inversiones', v:d.totalOtras,     c:'#5aacca'},
-  ].filter(c=>c.v>0).map(c=>{
-    const pct=Math.max(0,Math.round(c.v/tot*100));
-    return `<div class="risk-item"><div class="risk-header"><span class="risk-name">${c.l}</span><span class="risk-pct">${pct}%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${c.c}"></div></div></div>`;
-  }).join('');
+function renderPareja(d){
+  const card=document.getElementById('pareja-card');
+  if(modo!=='pareja'){ card.style.display='none'; return; }
+  card.style.display='block';
+  const ks=['p1','p2','ambos'];
+  const calc=k=>{ const a=ACTIVOS.reduce((s,x)=>s+secTotal(x,k),0), p=PASIVOS.reduce((s,x)=>s+secTotal(x,k),0); return {ing:secTotal('ingresos',k),a,p,neto:a-p}; };
+  const v=ks.map(calc);
+  const row=(l,f)=>`<tr><td>${l}</td>${v.map(x=>`<td class="r">${fmt(f(x))}</td>`).join('')}<td class="r"><b>${fmt(v.reduce((s,x)=>s+f(x),0))}</b></td></tr>`;
+  const pctIng=v[0].ing+v[1].ing>0?` · ${nombreP('p1')} aporta ${Math.round(v[0].ing/(v[0].ing+v[1].ing)*100)}% del ingreso`:'';
+  document.getElementById('pareja-table').innerHTML=`<table class="tbl"><tr><th></th>${ks.map(k=>`<th class="r">${esc(nombreP(k))}</th>`).join('')}<th class="r">Total</th></tr>${row('Ingreso neto mensual',x=>x.ing)}${row('Activos',x=>x.a)}${row('Pasivos',x=>x.p)}${row('Patrimonio neto',x=>x.neto)}</table><div class="note-small">"Ambos" son cuentas, deudas o inversiones a nombre de los dos${pctIng}.</div>`;
 }
 
-
-// ══════════════════════════════════════════════
-// METAS FINANCIERAS
-// ══════════════════════════════════════════════
 function renderMetas(d){
-  const allMetas = [...d.metasCorto,...d.metasMediano,...d.metasLargo];
-  if(!allMetas.length){ document.getElementById('metas-result').style.display='none'; return; }
-  document.getElementById('metas-result').style.display='block';
-
-  // Priority message
-  const needsFE    = d.feMeses < 3;
-  const needsDeuda = d.totalTarjetas > 0 || d.totalDeudas > 0;
-  let priorityHTML = '';
-  if(needsFE || needsDeuda){
-    let msgs = [];
-    if(needsFE)    msgs.push('construir el fondo de emergencias hasta mínimo 3 meses');
-    if(needsDeuda) msgs.push('salir de deudas con el Método Bola de Nieve Ajustado');
-    priorityHTML = `<div class="meta-priority-box">
-      ⚠️ <strong>Prioridades Sistema GEM antes de las metas personales:</strong> ${msgs.join(' y ')}.
-    </div>`;
-  }
-  document.getElementById('metas-priority-msg').innerHTML = priorityHTML;
-  const mt=document.getElementById('metas-result-title-text');
-  if(mt) mt.textContent = d.clientName ? `Metas Financieras · ${d.clientName}` : 'Metas Financieras del Cliente';
-
-  function listHTML(metas, color){
-    if(!metas.length) return '<div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">—</div>';
-    return metas.map(m=>`<div class="meta-item"><div class="meta-bullet" style="background:${color}"></div><span>${m.texto}</span>${m.monto?`<span class="meta-amount">${m.monto}</span>`:''}</div>`).join('');
-  }
-  document.getElementById('metas-corto-list').innerHTML   = listHTML(d.metasCorto,   'var(--accent)');
-  document.getElementById('metas-mediano-list').innerHTML = listHTML(d.metasMediano, 'var(--warn)');
-  document.getElementById('metas-largo-list').innerHTML   = listHTML(d.metasLargo,   'var(--positive)');
+  const box=document.getElementById('metas-result');
+  if(!d.metas.length){ box.style.display='none'; return; }
+  box.style.display='block';
+  const msgs=[]; if(d.feMeses<3) msgs.push('llegar a 3 meses de fondo de emergencias'); if(d.tarjDeuda.length||d.deudas.some(r=>r.tipo!=='hipoteca'&&rowCRC(r)>0)) msgs.push('salir de deudas con el método bola de nieve');
+  document.getElementById('metas-priority').innerHTML=msgs.length?`<div class="priority-box"><b>Antes de las metas personales:</b> ${msgs.join(' y ')}.</div>`:'';
+  const li=(p,c)=>{ const m=d.metas.filter(x=>(x.plazo||'corto')===p); return m.length?m.map(x=>`<div class="meta-item"><span style="color:${c}">●</span><span>${esc(x.name)}</span>${x.monto?`<span class="meta-amount">${esc(x.monto)}</span>`:''}</div>`).join(''):'<div class="note-small">—</div>'; };
+  document.getElementById('metas-corto').innerHTML=li('corto','var(--azul)');
+  document.getElementById('metas-mediano').innerHTML=li('mediano','var(--warn)');
+  document.getElementById('metas-largo').innerHTML=li('largo','var(--positive)');
 }
 
-// ══════════════════════════════════════════════
-// SISTEMA GEM — MOTOR DE REGLAS FINANCIERAS
-// ══════════════════════════════════════════════
-function pill(label,type){ return `<span class="metric-pill pill-${type}">${label}</span>`; }
-
+// ══════════════ LECTURA (MOTOR DE REGLAS) ══════════════
+function pill(l,t){ return `<span class="metric-pill pill-${t}">${l}</span>`; }
 function renderAnalysis(d){
-  const tot=d.totalActivos||1;
-  const lPct=Math.round(d.totalCuentas/tot*100);
-  const iPct=Math.round(d.totalInversiones/tot*100);
-  const pPct=Math.round(d.totalPension/tot*100);
-  const hasIngreso=d.ingresoNeto>0;
-  const hasTarjetas=d.totalTarjetas>0;
-  const hasDeudas=d.totalDeudas>0;
-  const hasAnyDebt=hasTarjetas||hasDeudas;
-  const hasBolsa=d.totalBolsaValor>0;
-  const hasESPP=d.totalESPPValor>0;
-  const hasSol=d.totalSolValor>0;
-  const debtRatio=(hasIngreso&&d.totalCuotas>0)?d.totalCuotas/d.ingresoNeto:null;
-  const bolsaRatio=(hasIngreso&&d.totalAporteBolsaCRC>0)?d.totalAporteBolsaCRC/d.ingresoNeto:null;
-  const sections=[];
+  const S=[], tot=d.activos||1, lPct=Math.round(d.t.cuentas/tot*100);
+  const debtRatio=(d.ingreso>0&&d.cuotas>0)?d.cuotas/d.ingreso:null;
+  const deudasConsumo=d.deudas.filter(r=>r.tipo!=='hipoteca'&&rowCRC(r)>0);
+  const hasDebt=d.tarjDeuda.length>0||deudasConsumo.length>0;
+  const hasBolsa=d.t.bolsa>0;
 
-  // 1. FONDO DE EMERGENCIAS
-  let feText='',feColor='var(--red)',fePill='';
-  if(d.feMeses===0){
-    fePill=pill('Sin datos','warn');
-    feText='No hay datos del fondo de emergencias. Este es el primer paso del Sistema GEM antes de invertir: tener mínimo 3 meses de gastos guardados en una cuenta de fácil acceso.';
-  } else if(d.feMeses<3){
-    fePill=pill('⚠️ '+d.feMeses.toFixed(1)+' meses — Prioridad absoluta','red');
-    feText=`Con ${d.feMeses.toFixed(1)} meses de cobertura, construir el fondo es la prioridad número uno. La meta mínima del Sistema GEM es 3 meses, la ideal es 6. Mientras no se llegue a 3 meses, no se recomienda iniciar inversiones en Bolsa.`;
-  } else if(d.feMeses<6){
-    feColor='var(--warn)'; fePill=pill('✅ '+d.feMeses.toFixed(1)+' meses — Meta mínima cumplida','warn');
-    feText=`El fondo cubre ${d.feMeses.toFixed(1)} meses — meta mínima alcanzada. Desde aquí ya tiene sentido hablar de inversiones en Bolsa. La meta ideal del Sistema GEM es 6 meses; seguir aportando hasta llegar ahí.`;
-  } else {
-    feColor='var(--positive)'; fePill=pill('🏆 '+d.feMeses.toFixed(1)+' meses — Base sólida','green');
-    feText='Fondo de emergencias sólido. Con esta base cubierta, el enfoque puede estar en inversiones y reducción de deudas. Revisar el monto si cambian los gastos mensuales.';
-  }
-  // Estructura del fondo: separación y escalonamiento
-  let feExtra='';
-  if(d.feSeparado==='no'){
-    feExtra+=' <strong>El fondo no está separado de las cuentas de uso diario.</strong> Un fondo mezclado con el dinero del mes a mes deja de ser fondo: se consume sin que la persona lo note. Abrir una cuenta exclusiva para el fondo es el primer ajuste.';
-    if(feColor==='var(--positive)') feColor='var(--warn)';
-  } else if(d.feSeparado==='parcial'){
-    feExtra+=' Parte del fondo sigue expuesta al gasto diario. Conviene trasladar el resto a una cuenta que no esté ligada a la tarjeta de uso frecuente.';
-  } else if(d.feSeparado==='si'){
-    feExtra+=' El fondo está en una cuenta separada de la operativa — así es como debe estar.';
-  }
-  if(d.feEscalonado){
-    feExtra+=` El fondo está escalonado en ${d.fondoData.length} instituciones (${d.fondoData.map(r=>r.name).filter(Boolean).join(', ')}), lo que reduce el riesgo de quedarse sin acceso al dinero si una entidad tiene un problema operativo o de disponibilidad.`;
-  } else if(d.fondoData.length===1&&d.feMeses>=3){
-    feExtra+=' Todo el fondo está en una sola institución. Vale la pena evaluar escalonarlo en dos entidades para no depender de un único punto de acceso.';
-  }
-  feText+=feExtra;
-  sections.push({icon:'🛡️',label:'Fondo de emergencias',color:feColor,pill:fePill,text:feText});
+  // 1 Fondo
+  let c='var(--red)',p,txt;
+  if(d.feMeses===0){ p=pill('Sin fondo registrado','warn'); txt='No hay fondo de emergencias registrado. En el Método GEM es lo primero: al menos 3 meses de gastos, líquido y disponible 24/7.'; }
+  else if(d.feMeses<3){ p=pill(d.feMeses.toFixed(1)+' meses · prioridad','red'); txt=`Cubre ${d.feMeses.toFixed(1)} meses. La meta mínima es 3 meses y la ideal 6. Hasta llegar a 3 meses no se recomienda invertir en Bolsa.`; }
+  else if(d.feMeses<6){ c='var(--warn)'; p=pill(d.feMeses.toFixed(1)+' meses · meta mínima cumplida','warn'); txt=`Cubre ${d.feMeses.toFixed(1)} meses: meta mínima cumplida. Ya se puede hablar de invertir; seguir aportando hasta 6 meses.`; }
+  else { c='var(--positive)'; p=pill(d.feMeses.toFixed(1)+' meses · base sólida','green'); txt='Fondo sólido. Revisar el monto si cambian los gastos del mes.'; }
+  if(feSeparado==='no') txt+=' <b>No está separado</b> de las cuentas de uso diario: separarlo es el primer ajuste.';
+  else if(feSeparado==='parcial') txt+=' Una parte sigue mezclada con el dinero del mes.';
+  if(d.fondo.length>=2) txt+=` Está escalonado en ${d.fondo.length} lugares (${d.fondo.map(r=>esc(r.name)).filter(Boolean).join(', ')}).`;
+  else if(d.fondo.length===1&&d.feMeses>=3) txt+=' Está en un solo lugar: evaluar escalonarlo en 2 o 3 cuentas (banco o multimoney) para que rinda más. Nunca en certificados: tiene que poder sacarse sin penalidad.';
+  S.push({i:'🛡️',l:'Fondo de emergencias',c,p,txt});
 
-  // 2. CAPACIDAD DE AHORRO
-  let capText='',capColor='var(--positive)',capPill='';
-  if(d.capacidadAhorro===null){
-    capColor='var(--muted)'; capPill=pill('Sin datos suficientes','warn');
-    capText='Para calcular la capacidad de ahorro mensual hacen falta el ingreso neto y los gastos mensuales totales. Este número es el que define cuánto se puede destinar realmente al fondo de emergencias, a las deudas y a las inversiones.';
-  } else {
-    const cp=Math.round(d.capacidadPct*100);
-    if(d.capacidadAhorro<=0){
-      capColor='var(--red)'; capPill=pill('⚠️ Flujo mensual negativo','red');
-      capText='Los gastos mensuales igualan o superan el ingreso neto. Mientras el flujo sea negativo, cualquier plan de inversión se sostiene sobre arena: el primer trabajo es cerrar esa brecha, sea bajando gastos o aumentando ingresos. Es la conversación central del 1-1.';
-    } else if(cp<10){
-      capColor='var(--warn)'; capPill=pill('🔶 '+cp+'% del ingreso neto disponible','warn');
-      capText=`Queda un ${cp}% del ingreso libre cada mes (${fmt(d.capacidadAhorro,currency)}). Es un margen estrecho: la meta del Sistema GEM de invertir el 10% del ingreso no cabe hoy sin ajustar el presupuesto. Revisar en el 1-1 dónde está la fuga.`;
-    } else if(cp<20){
-      capColor='var(--positive)'; capPill=pill('✅ '+cp+'% del ingreso neto disponible','green');
-      capText=`Quedan ${fmt(d.capacidadAhorro,currency)} libres cada mes (${cp}% del ingreso). Hay espacio para cubrir la meta del 10% en inversiones y todavía dejar margen para el fondo de emergencias o el plan de deudas.`;
-    } else {
-      capColor='var(--positive)'; capPill=pill('🏆 '+cp+'% del ingreso neto disponible','green');
-      capText=`Quedan ${fmt(d.capacidadAhorro,currency)} libres cada mes (${cp}% del ingreso) — una capacidad de ahorro muy por encima del promedio. El riesgo aquí no es la falta de flujo, sino que ese dinero se quede dormido en la cuenta. Lo importante es asignarlo con un destino definido.`;
-    }
-    if(hasBolsa&&d.totalAporteBolsaCRC>0&&d.capacidadAhorro>0){
-      const usoPct=Math.round(d.totalAporteBolsaCRC/d.capacidadAhorro*100);
-      capText+=` Hoy se está destinando el ${usoPct}% de esa capacidad al aporte mensual a Bolsa.`;
-    }
-  }
-  sections.push({icon:'💵',label:'Capacidad de ahorro mensual',color:capColor,pill:capPill,text:capText});
+  // 2 Capacidad
+  if(d.cap===null){ S.push({i:'💵',l:'Capacidad de ahorro',c:'var(--muted)',p:pill('Faltan datos','warn'),txt:'Faltan el ingreso neto o los gastos del mes. Ese número define cuánto se puede asignar al fondo, a las deudas y a invertir.'}); }
+  else { const cp=Math.round(d.capPct*100);
+    if(d.cap<=0) S.push({i:'💵',l:'Capacidad de ahorro',c:'var(--red)',p:pill('Flujo negativo','red'),txt:'Los gastos igualan o superan el ingreso. El primer trabajo es cerrar esa brecha con el presupuesto.'});
+    else S.push({i:'💵',l:'Capacidad de ahorro',c:cp<10?'var(--warn)':'var(--positive)',p:pill(cp+'% del ingreso libre ('+fmt(d.cap)+')',cp<10?'warn':'green'),txt:cp<10?'Margen estrecho. En el presupuesto buscamos dónde está la fuga.':'Hay margen. Lo importante es darle un destino a cada colón con el presupuesto y la estructura de cuentas.'}); }
 
-  // 3. DEUDAS
-  let debtText='',debtColor='var(--positive)',debtPill='';
-  if(!hasAnyDebt){
-    debtPill=pill('✅ Sin deudas','green');
-    debtText='Sin deudas registradas — posición ideal. Todo el flujo disponible puede destinarse a inversiones y crecimiento del patrimonio.';
-  } else {
+  // 3 Estructura de cuentas
+  const usos={}; d.cuentas.forEach(r=>{ const u=r.uso||''; usos[u]=(usos[u]||0)+1; });
+  const lbl=Object.fromEntries(USOS);
+  let et=`Registró ${d.cuentas.length} cuenta${d.cuentas.length===1?'':'s'} de uso diario`;
+  const partes=Object.entries(usos).filter(([u])=>u).map(([u,k])=>`${k} para "${lbl[u].toLowerCase()}"`);
+  et+=partes.length?`: ${partes.join(', ')}.`:'.';
+  const sinUso=usos['']||0; if(sinUso) et+=` ${sinUso} sin indicar para qué se usa.`;
+  let ep=pill(d.cuentas.length+' cuentas','blue'), ec='var(--azul)';
+  const lugares=new Set(d.ahorros.map(r=>(r.donde||'').trim().toLowerCase()).filter(Boolean));
+  if(d.ahorros.length>=2&&lugares.size<d.ahorros.length){ et+=` Tiene ${d.ahorros.length} ahorros con meta y algunos comparten el mismo lugar: en el Método GEM cada ahorro va en su propia cuenta o sobre.`; ep=pill('Revisar: una cuenta o sobre por ahorro','warn'); ec='var(--warn)'; }
+  else if(d.ahorros.length) et+=` Tiene ${d.ahorros.length} ahorro${d.ahorros.length>1?'s':''} con meta${lugares.size?' ('+[...lugares].length+' lugar'+(lugares.size>1?'es':'')+')':''}.`;
+  if(!d.cuentas.some(r=>r.uso==='salario')&&d.cuentas.length) et+=' No marcó cuál cuenta recibe el salario.';
+  const tabla=d.cuentas.length?`<table class="tbl"><tr><th>Cuenta</th><th>Uso</th><th class="r">Saldo</th></tr>${d.cuentas.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(lbl[r.uso||'']||'—')}</td><td class="r">${fmt(rowCRC(r))}</td></tr>`).join('')}</table>`:'';
+  if(d.cuentas.length||d.ahorros.length) S.push({i:'🏦',l:'Estructura de cuentas',c:ec,p:ep,txt:et,x:tabla});
+
+  // 4 Tarjetas
+  if(d.tarjetas.length){
+    const cortes=d.tarjetas.map(r=>n(r.corte)).filter(Boolean);
+    const spread=cortes.length>1?Math.max(...cortes)-Math.min(...cortes):0;
+    let tt=`${d.tarjetas.length} tarjeta${d.tarjetas.length>1?'s':''}. `;
+    const pagaTodo=d.tarjetas.filter(r=>r.total==='si').length, sinDato=d.tarjetas.filter(r=>!r.total).length;
+    tt+=pagaTodo?`${pagaTodo} se paga${pagaTodo>1?'n':''} completa${pagaTodo>1?'s':''} cada mes. `:'';
+    tt+=d.tarjDeuda.length?`<b>${d.tarjDeuda.length} queda${d.tarjDeuda.length>1?'n':''} con saldo</b>: eso es deuda y entra al plan de deudas. `:'';
+    if(sinDato) tt+=`En ${sinDato} no indicó si paga el total. `;
+    if(spread>7) tt+=`Las fechas de corte están separadas por ${spread} días: conviene <b>alinearlas</b> con el día de pago del salario para ordenar el presupuesto.`;
+    const tb=`<table class="tbl"><tr><th>Tarjeta</th><th class="r">Debe hoy</th><th class="r">Corte</th><th class="r">Pago</th><th>¿Paga el total?</th></tr>${d.tarjetas.map(r=>`<tr><td>${esc(r.name)}</td><td class="r">${fmt(rowCRC(r))}</td><td class="r">${esc(r.corte||'—')}</td><td class="r">${esc(r.pago||'—')}</td><td>${r.total==='si'?'Sí':r.total==='no'?'No':'—'}</td></tr>`).join('')}</table>`;
+    S.push({i:'💳',l:'Tarjetas de crédito',c:d.tarjDeuda.length?'var(--red)':'var(--positive)',p:d.tarjDeuda.length?pill('Con saldo pendiente','red'):pill('Al día','green'),txt:tt,x:tb});
+  }
+
+  // 5 Deudas
+  let dc='var(--positive)',dp=pill('Sin deudas de consumo','green'),dt='No hay deudas de consumo registradas.';
+  if(hasDebt){
     if(debtRatio!==null){
-      if(debtRatio<0.15){
-        debtColor='var(--positive)'; debtPill=pill('✅ Deuda controlada — '+(debtRatio*100).toFixed(0)+'% del ingreso neto','green');
-        debtText='Las cuotas mensuales están por debajo del 15% del ingreso neto — deuda controlada. Se puede invertir en Bolsa en paralelo mientras se mantiene el plan de pagos.';
-      } else if(debtRatio<=0.25){
-        debtColor='var(--warn)'; debtPill=pill('🔶 Zona de atención — '+(debtRatio*100).toFixed(0)+'% del ingreso neto','warn');
-        debtText='Las cuotas representan entre el 15–25% del ingreso neto — zona de atención. Evaluar en el 1-1 si conviene invertir en paralelo o priorizar la reducción de deuda antes.';
-      } else {
-        debtColor='var(--red)'; debtPill=pill('⚠️ Deuda alta — '+(debtRatio*100).toFixed(0)+'% del ingreso neto','red');
-        debtText='Las cuotas superan el 25% del ingreso neto. El enfoque recomendado del Sistema GEM es un plan de pagos acelerado para salir de las deudas antes de invertir en Bolsa.';
-      }
-    } else {
-      debtColor='var(--warn)'; debtPill=pill('Sin ingreso registrado para calcular ratio','warn');
-      debtText='Hay deudas registradas. Para evaluar si se puede invertir en paralelo, ingresá el ingreso mensual neto para ver el cálculo del ratio.';
-    }
-    if(hasTarjetas) debtText+=' Las tarjetas con saldo son las deudas de mayor costo (tasas del 30–50% anual en Costa Rica). Aplicar el Método Bola de Nieve Ajustado: empezar por la tarjeta de menor saldo para generar momentum, luego avanzar a las siguientes.';
-    else if(hasDeudas) debtText+=' Aplicar el Método Bola de Nieve Ajustado: pagar primero el préstamo de menor saldo, liberar esa cuota y volcarlo al siguiente.';
+      const r=Math.round(debtRatio*100);
+      if(debtRatio<0.15){ dp=pill('Cuotas: '+r+'% del ingreso · controlada','green'); dt='Las cuotas están por debajo del 15% del ingreso. Deuda controlada.'; }
+      else if(debtRatio<=0.25){ dc='var(--warn)'; dp=pill('Cuotas: '+r+'% del ingreso · atención','warn'); dt='Las cuotas están entre 15% y 25% del ingreso: zona de atención.'; }
+      else { dc='var(--red)'; dp=pill('Cuotas: '+r+'% del ingreso · alta','red'); dt='Las cuotas superan el 25% del ingreso. Primero el plan para salir de deudas, después invertir.'; }
+    } else { dc='var(--warn)'; dp=pill('Faltan cuotas o ingreso','warn'); dt='Hay deudas registradas, pero faltan las cuotas o el ingreso para medir su peso.'; }
+    const lista=[...d.tarjDeuda.map(r=>({n:r.name,s:rowCRC(r),t:n(r.tasa),k:'Tarjeta'})),...deudasConsumo.map(r=>({n:r.name,s:rowCRC(r),t:n(r.tasa),k:(Object.fromEntries(TIPOS_DEUDA)[r.tipo]||'Préstamo')}))].sort((a,b)=>a.s-b.s);
+    dt+=' Orden sugerido con <b>bola de nieve</b> (de la deuda más pequeña a la más grande):';
+    var dx=`<table class="tbl"><tr><th>#</th><th>Deuda</th><th>Tipo</th><th class="r">Saldo</th><th class="r">Tasa</th></tr>${lista.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n||'—')}</td><td>${r.k}</td><td class="r">${fmt(r.s)}</td><td class="r">${r.t?r.t+'%':'—'}</td></tr>`).join('')}</table>`;
+    if(d.deudas.some(r=>r.tipo==='hipoteca')) dx+='<div class="note-small">La hipoteca no entra en la bola de nieve.</div>';
   }
-  let debtExtra='';
-  if(hasAnyDebt){
-    const tcv=d.tcRate;
-    const todas=[
-      ...(d.tarjetasData||[]).map(r=>({n:r.name,s:n(r.crc)+n(r.usd)*tcv,t:n(r.tasa),tipo:'Tarjeta'})),
-      ...(d.deudasData||[]).map(r=>({n:r.name,s:n(r.crc)+n(r.usd)*tcv,t:n(r.tasa),tipo:'Préstamo'})),
-    ].filter(r=>r.s>0).sort((a,b)=>a.s-b.s);
-    if(todas.length){
-      const conTasa=todas.filter(r=>r.t>0);
-      const filas=todas.map((r,i)=>`<tr><td>${i+1}. ${r.n||r.tipo} <span style="opacity:.6">· ${r.tipo}</span></td><td>${fmt(r.s,currency)}${r.t>0?` · ${r.t}%`:' · tasa n/d'}</td></tr>`).join('');
-      debtExtra=`<div style="font-size:11px;color:var(--muted);margin-top:10px;margin-bottom:4px">Orden sugerido de ataque — Bola de Nieve Ajustado (de menor a mayor saldo):</div><table class="context-table">${filas}</table>`;
-      if(conTasa.length){
-        const mayor=conTasa.reduce((a,b)=>b.t>a.t?b:a);
-        const posMayor=todas.findIndex(r=>r===mayor);
-        if(mayor.t>=30&&posMayor>0) debtExtra+=`<div style="font-size:11px;color:var(--warn);margin-top:8px">🔶 La deuda más cara no es la primera de la fila: <strong>${mayor.n||mayor.tipo}</strong> cobra ${mayor.t}% anual y va en la posición ${posMayor+1}. Este es exactamente el punto donde el orden por saldo se ajusta en el 1-1.</div>`;
-      }
-      if(conTasa.length<todas.length) debtExtra+=`<div style="font-size:11px;color:var(--muted);margin-top:6px">Faltan tasas en ${todas.length-conTasa.length} de ${todas.length} deudas. Sin la tasa no se puede medir cuál está costando más.</div>`;
-    }
-  }
-  sections.push({icon:'📋',label:'Deudas y pasivos',color:debtColor,pill:debtPill,text:debtText,extra:debtExtra});
+  S.push({i:'📋',l:'Deudas',c:dc,p:dp,txt:dt,x:dx||''});
 
-  // 3. INVERSIONES EN BOLSA
-  let invText='',invColor='var(--accent)',invPill='';
+  // 6 Bolsa
+  let ic='var(--azul)',ip,it;
   if(!hasBolsa){
-    invColor='var(--warn)'; invPill=pill('Sin inversiones en Bolsa','warn');
-    if(d.feMeses>=3&&(debtRatio===null||debtRatio<0.15)) invText='El fondo de emergencias está en orden y la deuda es controlada — es el momento ideal para empezar a invertir en Bolsa. La meta del Sistema GEM es destinar al menos el 10% del ingreso neto mensual.';
-    else if(d.feMeses>=3&&debtRatio===null) invText='El fondo de emergencias está en orden. Para saber si ya es momento de invertir en Bolsa, revisar el ratio de deudas en el 1-1.';
-    else invText='Antes de iniciar inversiones en Bolsa, asegurarse de tener al menos 3 meses en el fondo de emergencias y deudas bajo control.';
+    ip=pill('Sin inversiones en Bolsa','warn'); ic='var(--warn)';
+    it=d.feMeses>=3&&!hasDebt?'Con el fondo en orden y sin deudas de consumo, ya puede empezar a invertir en Bolsa con un aporte mensual fijo.':'Antes de invertir en Bolsa: al menos 3 meses de fondo y deudas controladas.';
   } else {
-    if(bolsaRatio!==null){
-      if(bolsaRatio>=0.10){
-        invColor='var(--positive)'; invPill=pill('✅ '+(bolsaRatio*100).toFixed(0)+'% del ingreso neto — Meta cumplida','green');
-        invText=`El aporte mensual a Bolsa representa el ${(bolsaRatio*100).toFixed(0)}% del ingreso neto — meta del Sistema GEM alcanzada (≥10%). La consistencia a largo plazo es el factor más importante; el interés compuesto hace el trabajo pesado.`;
-      } else {
-        invColor='var(--warn)'; invPill=pill('🔶 '+(bolsaRatio*100).toFixed(0)+'% del ingreso neto — Por debajo de la meta','warn');
-        invText=`El aporte mensual a Bolsa representa el ${(bolsaRatio*100).toFixed(0)}% del ingreso neto. La meta del Sistema GEM es el 10%. Revisar si hay flujo disponible para aumentar el aporte gradualmente.`;
-      }
-    } else {
-      invPill=pill('Sin ingreso registrado para calcular ratio','warn');
-      invText='Hay inversiones en Bolsa registradas. Para comparar el aporte contra la meta del 10%, ingresá el ingreso mensual neto y el aporte mensual en los campos correspondientes.';
-    }
+    const br=d.ingreso>0?d.aporteBolsaCRC/d.ingreso:null;
+    if(br===null){ ip=pill('Tiene inversiones en Bolsa','blue'); it='Falta el ingreso para medir el aporte mensual.'; }
+    else if(br>=0.10){ ic='var(--positive)'; ip=pill('Aporte: '+Math.round(br*100)+'% del ingreso','green'); it='Aporta 10% o más del ingreso a Bolsa. La constancia es lo que más pesa a largo plazo.'; }
+    else { ic='var(--warn)'; ip=pill('Aporte: '+Math.round(br*100)+'% del ingreso','warn'); it='Aporta menos del 10% del ingreso a Bolsa. Revisar si hay espacio para subirlo poco a poco.'; }
   }
-  sections.push({icon:'📈',label:'Inversiones en Bolsa',color:invColor,pill:invPill,text:invText});
+  S.push({i:'📈',l:'Inversiones en Bolsa',c:ic,p:ip,txt:it});
 
-  // 4. ESPP Y SOLIDARISTA (contexto)
-  if(hasESPP||hasSol){
-    let ctxRows='';
-    d.esppData.filter(r=>r.name).forEach(r=>{ ctxRows+=`<tr><td>ESPP · ${r.name}</td><td>${r.pct?r.pct+'% salario bruto':'—'}${r.usd?' · $'+parseFloat(r.usd).toLocaleString():''}</td></tr>`; });
-    d.solidaristaData.filter(r=>r.name).forEach(r=>{ ctxRows+=`<tr><td>Solidarista · ${r.name}</td><td>${r.aporte?'₡'+parseFloat(r.aporte).toLocaleString()+'/mes':'—'}${r.crc?' · Saldo ₡'+parseFloat(r.crc).toLocaleString():''}</td></tr>`; });
-    sections.push({icon:'🏢',label:'ESPP y Solidarista — contexto',color:'var(--muted)',pill:'',text:'Estas deducciones de salario son parte del panorama de inversión. Su análisis y conveniencia (aumentar, mantener o reducir el %) se revisa en el 1-1 según las metas del cliente.',extra:`<table class="context-table">${ctxRows}</table>`});
-  }
+  // 7 Liquidez
+  if(d.activos>0) S.push({i:'💧',l:'Dinero en cuentas',c:lPct>25?'var(--warn)':'var(--positive)',p:pill(lPct+'% del patrimonio en cuentas de uso diario',lPct>25?'warn':'green'),txt:lPct>25?'Hay bastante dinero en cuentas de uso diario, aparte del fondo y los ahorros. En la sesión definimos su destino: fondo escalonado, ahorros con meta o inversión.':'El dinero en cuentas de uso diario está en un nivel sano.'});
 
-  // 5. LIQUIDEZ
-  let liqText='',liqColor='var(--positive)',liqPill='';
-  if(lPct>25){
-    liqColor='var(--warn)'; liqPill=pill('🔶 '+lPct+'% del patrimonio en efectivo — Capital ocioso','warn');
-    liqText=`El ${lPct}% del patrimonio está en cuentas bancarias — por encima del 25%. Hay capital disponible para diversificar. El destino (inversiones, ahorros, reducción de deudas) se define según la situación particular en el 1-1.`;
-  } else if(lPct>=20){
-    liqColor='var(--warn)'; liqPill=pill('🔶 '+lPct+'% del patrimonio en efectivo — Zona de atención','warn');
-    liqText=`El ${lPct}% del patrimonio está en liquidez — zona de atención (20–25%). Vale la pena revisar si parte de ese efectivo podría estar diversificado según las metas del cliente.`;
-  } else {
-    liqPill=pill('✅ '+lPct+'% del patrimonio en efectivo','green');
-    liqText=`El ${lPct}% del patrimonio está en liquidez — dentro del rango saludable. Suficiente para cubrir imprevistos sin tener demasiado capital ocioso.`;
-  }
-  sections.push({icon:'💧',label:'Liquidez',color:liqColor,pill:liqPill,text:liqText});
-
-  // 6. CONCENTRACIÓN
-  let concText='',concColor='var(--accent)',concPill='';
-  const maxConc=Math.max(lPct,iPct,pPct);
-  if(maxConc>80){
-    concColor='var(--warn)'; concPill=pill('🔶 Alta concentración en un tipo de activo','warn');
-    concText=`Más del ${maxConc}% del patrimonio está en un solo tipo de activo. Diversificar entre liquidez, pensión e inversiones reduce la exposición a cualquier evento puntual.`;
-  } else {
-    concPill=pill('✅ Distribución balanceada','green');
-    concText='El patrimonio tiene distribución entre diferentes tipos de activos. Revisar esta composición al menos una vez al año y ajustar si cambian las metas o la tolerancia al riesgo.';
-  }
-  sections.push({icon:'⚖️',label:'Concentración de activos',color:concColor,pill:concPill,text:concText});
-
-  // PRÓXIMOS PASOS
-  const pasos=[];
-  if(d.capacidadAhorro!==null&&d.capacidadAhorro<=0) pasos.push('Cerrar la brecha entre ingresos y gastos antes que cualquier otra cosa — hoy no queda flujo mensual disponible.');
-  if(d.feSeparado==='no'&&d.feSaldo>0) pasos.push('Abrir una cuenta exclusiva para el fondo de emergencias y trasladarlo ahí — separado del dinero de uso diario.');
-  if(d.feMeses<3) pasos.push('Construir el fondo de emergencias hasta mínimo 3 meses de gastos — es la base antes que todo.');
-  if(hasTarjetas&&(debtRatio===null||debtRatio>0.15)) pasos.push('Atacar las tarjetas de crédito con el Método Bola de Nieve Ajustado: empezar por la de menor saldo.');
-  if(hasDeudas&&!hasTarjetas&&debtRatio!==null&&debtRatio>0.25) pasos.push('Hacer un plan de pagos acelerado para bajar las cuotas por debajo del 25% del ingreso neto.');
-  if(!hasBolsa&&d.feMeses>=3&&(debtRatio===null||debtRatio<0.15)) pasos.push('Iniciar inversiones en Bolsa con un aporte mensual fijo. La meta del Sistema GEM es el 10% del ingreso neto.');
-  if(hasBolsa&&bolsaRatio!==null&&bolsaRatio<0.10) pasos.push(`Aumentar el aporte mensual a Bolsa para acercarse al 10% del ingreso neto (actualmente en ${(bolsaRatio*100).toFixed(0)}%).`);
-  if(lPct>25&&d.feMeses>=6) pasos.push('Evaluar cuánto del efectivo en cuentas podría estar diversificado — revisarlo en el próximo 1-1.');
-  if(pasos.length===0) pasos.push('Mantener la consistencia en aportes mensuales — el tiempo y el interés compuesto son los aliados más poderosos.');
-  if(pasos.length<2) pasos.push('Revisar la composición del portafolio al menos una vez al año y ajustar según cambios de vida.');
-  if(pasos.length<3) pasos.push('Documentar el patrimonio semestralmente para medir el progreso y mantener el enfoque en las metas.');
-
-  const secHTML=sections.map(s=>`
-    <div class="ai-section">
-      <div class="ai-section-title" style="color:${s.color};border-color:${s.color}22;">${s.icon} ${s.label}</div>
-      ${s.pill?`<div style="margin-bottom:8px">${s.pill}</div>`:''}
-      <p>${s.text}</p>
-      ${s.extra||''}
-    </div>`).join('');
-  const pasosHTML=pasos.slice(0,3).map((p,i)=>`<li><div class="step-num">${i+1}</div><span>${p}</span></li>`).join('');
-
-  document.getElementById('ai-content').innerHTML=secHTML+
-    `<div class="ai-section">
-      <div class="ai-section-title" style="color:var(--accent)">🚀 Próximos pasos a revisar con Olger</div>
-      <ul class="next-steps">${pasosHTML}</ul>
-    </div>
-    <div class="disclosure">
-      <strong>⚠️ Aviso importante:</strong> Este análisis es educativo y orientativo, basado en el Sistema GEM. No constituye asesoría financiera, legal ni de inversión. Para decisiones específicas, consultá siempre con un profesional calificado.
-    </div>
-    <div class="mentor-cta">
-      <div class="mentor-icon">🎯</div>
-      <div>
-        <strong>Próximos pasos a revisar con Olger Díaz · Sistema GEM</strong><br>
-        <span>Mentoría financiera personalizada · Este reporte es un punto de partida para la conversación</span>
-      </div>
-    </div>`;
+  // Próximos pasos
+  const P=[];
+  if(d.cap!==null&&d.cap<=0) P.push('Cerrar la brecha entre ingresos y gastos con el presupuesto.');
+  if(feSeparado==='no'&&d.t.fondo>0) P.push('Separar el fondo de emergencias en una cuenta propia.');
+  if(d.feMeses<3) P.push('Llevar el fondo de emergencias a al menos 3 meses de gastos.');
+  if(d.cuentas.length||d.ahorros.length) P.push('Revisar la estructura de cuentas: una cuenta o sobre por cada ahorro.');
+  if(hasDebt) P.push('Armar el plan para salir de deudas con bola de nieve.');
+  if(!hasBolsa&&d.feMeses>=3&&!hasDebt) P.push('Empezar a invertir en Bolsa con un aporte mensual fijo.');
+  if(P.length<3) P.push('Definir el presupuesto y conectarlo con la estructura de cuentas.');
+  const html=S.map(s=>`<div class="ai-section"><div class="ai-section-title" style="color:${s.c};border-color:${s.c}33">${s.i} ${s.l}</div>${s.p?`<div>${s.p}</div>`:''}<p>${s.txt}</p>${s.x||''}</div>`).join('');
+  document.getElementById('ai-content').innerHTML=html+`<div class="ai-section"><div class="ai-section-title" style="color:var(--azul)">🚀 Para revisar en la sesión</div><ul class="next-steps">${P.slice(0,4).map((t,i)=>`<li><div class="step-num">${i+1}</div><span>${t}</span></li>`).join('')}</ul></div>`;
 }
 
-// ══════════════════════════════════════════════
-// GUARDAR / CARGAR DIAGNÓSTICO
-// ══════════════════════════════════════════════
-function estadoActual(){
-  flushAll();
-  const secs={};
-  Object.keys(SECS).forEach(s=>{ secs[s]={ids:[...SECS[s].ids],data:JSON.parse(JSON.stringify(SECS[s].data))}; });
-  return {
-    version:2, guardadoEl:new Date().toISOString(),
-    clientName:document.getElementById('client-name').value,
-    reportDate:document.getElementById('report-date').value,
-    tc:document.getElementById('tc').value,
-    feSeparado, feGastosCrc:document.getElementById('fe-gastos-crc').value,
-    feGastosUsd:document.getElementById('fe-gastos-usd').value,
-    secs
-  };
+// ══════════════ DETALLE COMPLETO ══════════════
+const DET_TITULOS={ingresos:'Ingresos',cuentas:'Cuentas bancarias',fondo:'Fondo de emergencias',ahorros:'Ahorros con meta',tarjetas:'Tarjetas de crédito',deudas:'Préstamos y deudas',bienes:'Bienes 100% pagados',pension:'Fondos de pensión',bolsa:'Bolsa',espp:'Acciones de la empresa (ESPP / RSU)',solidarista:'Asociación solidarista',otras:'Otras inversiones',metas:'Metas'};
+function cell(f,d){
+  const v=d[f.f];
+  if(f.t===S){ const o=f.o.find(x=>x[0]===v); return esc(o&&v?o[1]:'—'); }
+  if(f.t===N){ if(v===''||v==null) return '—'; return (f.l.includes('$')?'$':'₡')+n(v).toLocaleString('es-CR'); }
+  if(f.t===P) return v?esc(v)+'%':'—';
+  return esc(v||'—');
 }
+function renderDetalle(){
+  const parts=[];
+  Object.keys(SCHEMA).forEach(sec=>{
+    const sc=SCHEMA[sec], rs=filled(sec); if(!rs.length) return;
+    const tit=sc.tit&&modo==='pareja';
+    const money=sc.f.some(f=>f.f==='crc'||f.f==='usd');
+    let h=`<div class="det-sec"><div class="det-title">${DET_TITULOS[sec]}</div><table class="tbl"><tr>${tit?'<th>Titular</th>':''}${sc.f.map(f=>`<th${f.t===N||f.t===P||f.t===D?' class="r"':''}>${f.l}</th>`).join('')}${money?'<th class="r">Total en '+(currency==='USD'?'$':'₡')+'</th>':''}</tr>`;
+    rs.forEach(d=>{ h+=`<tr>${tit?`<td>${esc(nombreP(d.titular||'p1'))}</td>`:''}${sc.f.map(f=>`<td${f.t===N||f.t===P||f.t===D?' class="r"':''}>${cell(f,d)}</td>`).join('')}${money?`<td class="r">${fmt(rowCRC(d))}</td>`:''}</tr>`; });
+    if(money) h+=`<tr class="tot"><td colspan="${sc.f.length+(tit?1:0)}">Total</td><td class="r">${fmt(rs.reduce((s,d)=>s+rowCRC(d),0))}</td></tr>`;
+    parts.push(h+'</table></div>');
+  });
+  const extra=`<div class="det-sec"><div class="det-title">Otros datos</div><table class="tbl"><tr><th>Dato</th><th>Valor</th></tr><tr><td>Tipo</td><td>${modo==='pareja'?'Pareja':'Individual'}</td></tr><tr><td>Gastos mensuales</td><td>${fmt(gastosMes())}</td></tr><tr><td>¿Fondo separado?</td><td>${{si:'Sí, en cuenta aparte',parcial:'Parcialmente',no:'No, mezclado',sin:'Todavía no tiene'}[feSeparado]||'—'}</td></tr><tr><td>Tipo de cambio usado</td><td>₡${tc()}</td></tr></table></div>`;
+  document.getElementById('detalle').innerHTML=(parts.join('')||'<div class="note-small">Sin datos.</div>')+extra;
+}
+
+// ══════════════ GUARDAR / ABRIR ══════════════
+function estado(){ flushAll(); const secs={}; Object.keys(SECS).forEach(s=>secs[s]={ids:[...SECS[s].ids],data:JSON.parse(JSON.stringify(SECS[s].data))});
+  return {version:3,tipo:'patrimonio',guardadoEl:new Date().toISOString(),modo,clientName:val('client-name'),clientName2:val('client-name-2'),reportDate:val('report-date'),tc:document.getElementById('tc').value,feSeparado,feGastosCrc:document.getElementById('fe-gastos-crc').value,feGastosUsd:document.getElementById('fe-gastos-usd').value,secs}; }
+function slug(){ const s=nombres()||'Cliente'; return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'_'); }
 function guardarDiagnostico(){
-  const est=estadoActual();
-  const cn=(est.clientName||'').trim();
-  const slug=cn?cn.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_'):'Cliente';
-  const fecha=new Date().toISOString().slice(0,10);
-  const blob=new Blob([JSON.stringify(est,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`Diagnostico_GEM_${slug}_${fecha}.json`;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  setStatus('✓ Diagnóstico guardado');
+  const blob=new Blob([JSON.stringify(estado(),null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Situacion_actual_GEM_${slug()}_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); setStatus('✓ Archivo guardado');
 }
-function setStatus(msg){
-  const el=document.getElementById('save-status');
-  el.textContent=msg; el.style.color='var(--positive)';
-  setTimeout(()=>{ el.textContent='Guardá el archivo para retomar el diagnóstico después o comparar avance'; el.style.color=''; },4000);
-}
+function setStatus(m,err){ const e=document.getElementById('save-status'); e.textContent=m; e.style.color=err?'var(--red)':'var(--positive)'; setTimeout(()=>{ e.textContent='Guárdelo para seguir después o para comparar su avance'; e.style.color=''; },4000); }
 function cargarDiagnostico(ev){
   const file=ev.target.files[0]; if(!file) return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const est=JSON.parse(reader.result);
-      if(!est.secs) throw new Error('formato');
-      document.getElementById('client-name').value=est.clientName||'';
-      document.getElementById('report-date').value=est.reportDate||'';
-      if(est.tc) document.getElementById('tc').value=est.tc;
-      document.getElementById('fe-gastos-crc').value=est.feGastosCrc||'';
-      document.getElementById('fe-gastos-usd').value=est.feGastosUsd||'';
-      Object.keys(SECS).forEach(s=>{
-        if(est.secs[s]){ SECS[s].ids=[...est.secs[s].ids]; SECS[s].data=est.secs[s].data; }
-        if(!SECS[s].ids.length){ const id='init-'+s; SECS[s].ids=[id]; SECS[s].data={[id]:{name:'',crc:'',usd:'',cuota:'',aporte:'',pct:'',tasa:'',plazo:'corto',monto:''}}; }
-        render(s);
-      });
-      if(est.feSeparado) setSeparado(est.feSeparado);
-      calcFE(); updateIngresoTotal(); updateMetasCounter();
-      setStatus('✓ Diagnóstico cargado'+(est.guardadoEl?' · guardado el '+new Date(est.guardadoEl).toLocaleDateString('es-CR'):''));
-    }catch(e){
-      const el=document.getElementById('save-status');
-      el.textContent='✕ El archivo no es un diagnóstico válido'; el.style.color='var(--red)';
-    }
-    ev.target.value='';
-  };
-  reader.readAsText(file);
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    const e=JSON.parse(r.result); if(!e.secs) throw 0;
+    document.getElementById('client-name').value=e.clientName||''; document.getElementById('client-name-2').value=e.clientName2||'';
+    document.getElementById('report-date').value=e.reportDate||''; if(e.tc) document.getElementById('tc').value=e.tc;
+    document.getElementById('fe-gastos-crc').value=e.feGastosCrc||''; document.getElementById('fe-gastos-usd').value=e.feGastosUsd||'';
+    Object.keys(SECS).forEach(s=>{ if(e.secs[s]&&e.secs[s].ids.length){ SECS[s].ids=[...e.secs[s].ids]; SECS[s].data=e.secs[s].data; } else { SECS[s].ids=['init-'+s]; SECS[s].data={['init-'+s]:blank()}; } });
+    setModo(e.modo||'individual'); if(e.feSeparado) setSeparado(e.feSeparado);
+    calcFE(); updateIngresoTotal();
+    setStatus('✓ Archivo abierto'+(e.guardadoEl?' · guardado el '+new Date(e.guardadoEl).toLocaleDateString('es-CR'):''));
+  }catch(x){ setStatus('✕ Ese archivo no es un diagnóstico válido',true); } ev.target.value=''; };
+  r.readAsText(file);
 }
 
+// ══════════════ PDF ══════════════
 function exportPDF(){
-  const rd=document.getElementById('report-date').value.trim()||new Date().toLocaleDateString('es-CR',{month:'long',year:'numeric'});
-  const cn=document.getElementById('client-name').value.trim();
-  document.getElementById('rh-date').textContent='Período: '+rd;
-  document.getElementById('rh-name').textContent=cn;
-  document.getElementById('report-header').style.display='block';
-  const el=document.getElementById('panel-resultado');
-  const ab=el.querySelector('.action-bar');
-  if(ab) ab.style.display='none';
-  const cbar=document.getElementById('client-bar');
-  const cbPrev=cbar.style.display; cbar.style.display='none';
-  const slug=(cn?cn.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_')+'_':'');
-  const opt={margin:[12,12,12,12],filename:`Reporte_Patrimonio_GEM_${slug}${rd.replace(/\s/g,'_')}.pdf`,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:'avoid-all'}};
-  html2pdf().set(opt).from(el).save().then(()=>{ document.getElementById('report-header').style.display='none'; if(ab) ab.style.display=''; cbar.style.display=cbPrev; });
+  renderHeader();
+  const hdr=document.getElementById('report-header'), ab=document.getElementById('action-bar');
+  hdr.style.display='block'; ab.style.display='none';
+  const opt={margin:[10,10,12,10],filename:`Situacion_actual_GEM_${slug()}_${fechaRep().replace(/\s+/g,'_')}.pdf`,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.s-card','.ai-section','.det-sec','tr','.breakdown-item','.risk-item']}};
+  html2pdf().set(opt).from(document.getElementById('report')).save().then(()=>{ hdr.style.display='none'; ab.style.display=''; });
 }
 </script>
 </body>

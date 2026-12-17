@@ -66,7 +66,7 @@
   .p2-only{display:none;}
   body.pareja .p2-only{display:block;}
   .p2-inline{display:none;} body.pareja .p2-inline{display:inline;}
-  .sin-only{display:none;} body.sin .sin-only{display:block;}
+  .sin-only{display:none;} body.sin .sin-only{display:block;} body.sin .normal-only{display:none;}
   .seg-btn.active[data-val="sin"]{color:var(--red);}
   .transicion-box{background:var(--red-lt);border-radius:var(--rs);padding:10px 14px;margin-top:10px;font-size:13px;color:var(--pizarra,#2D3D47);}
 
@@ -261,8 +261,8 @@
       <div class="q">
         <div class="q-label">¿Cómo está su ingreso hoy?</div>
         <div class="seg" id="seg-situacion">
-          <button type="button" class="seg-btn active" data-val="normal" onclick="setSituacion('normal')">Con ingreso estable</button>
-          <button type="button" class="seg-btn" data-val="sin" onclick="setSituacion('sin')">Sin ingreso por ahora (despido o transición)</button>
+          <button type="button" class="seg-btn active" data-val="normal" onclick="setSituacion('normal',true)">Con ingreso estable</button>
+          <button type="button" class="seg-btn" data-val="sin" onclick="setSituacion('sin',true)">Sin ingreso por ahora (despido o transición)</button>
         </div>
         <div class="q-hint" id="situacion-hint">Si perdió el trabajo<span class="p2-inline"> (uno de los dos o ambos)</span>, marque la segunda opción: el análisis cambia a cuántos meses le alcanza el dinero.</div>
       </div>
@@ -275,7 +275,9 @@
     <!-- 1B TRANSICIÓN (solo sin ingreso) -->
     <div class="card red sin-only">
       <div class="card-title"><span class="step">1B</span> Liquidación y gasto mínimo</div>
-      <div class="card-sub">Lo que la empresa <b>todavía no le ha depositado</b>: cesantía, preaviso, vacaciones, aguinaldo proporcional. Si ya se lo depositaron, no lo ponga aquí: ya está en sus cuentas (paso 2 o 3).</div>
+      <div class="card-sub">Lo que <b>todavía no le han depositado</b>: cesantía, preaviso, vacaciones, aguinaldo proporcional, la <b>devolución de la asociación solidarista</b> y el <b>retiro del FCL</b>. Al salir de la empresa, la solidarista y el FCL dejan de ser ahorro y se le devuelven en dinero. Si ya se lo depositaron, no lo ponga aquí: ya está en sus cuentas (paso 2 o 3).</div>
+      <div class="q-hint" style="margin:0 0 10px">Si su empresa tiene asociación solidarista, el aporte patronal suele adelantarse a la cesantía. Confirme con la asociación y con Recursos Humanos cuánto le paga cada uno, para no contarlo dos veces.</div>
+      <div id="mov-hint"></div>
       <div class="table-scroll"><div class="rows" id="list-liquidacion"></div></div>
       <button class="btn-add" onclick="addRow('liquidacion')">+ Agregar monto por recibir</button>
       <div class="q" style="margin-top:16px;border-bottom:none;padding-bottom:0;margin-bottom:0">
@@ -369,7 +371,7 @@
       <div class="card-title"><span class="step">8</span> Pensión e inversiones</div>
       <div class="card-sub">Lo que ya tiene invertido. Si no tiene algo, deje la línea vacía.</div>
       <div class="sub-title">Fondos de pensión (ROP, FCL, voluntaria)</div>
-      <div class="q-hint" style="margin:0 0 8px">Indique el tipo: el <b>FCL</b> se puede retirar al terminar la relación laboral; el ROP no.</div>
+      <div class="q-hint" style="margin:0 0 8px">Indique el tipo: el <b>FCL</b> se puede retirar al terminar la relación laboral; el ROP no.<span class="sin-only" style="margin-top:4px">Sin ingreso: el FCL va en el paso <b>1B</b> como "Retiro del FCL". Aquí deje solo el ROP y la pensión voluntaria.</span></div>
       <div class="table-scroll"><div class="rows" id="list-pension"></div></div>
       <button class="btn-add" onclick="addRow('pension')">+ Agregar fondo</button>
       <div class="sub-title">Bolsa (brokers y portafolios)</div>
@@ -378,9 +380,12 @@
       <div class="sub-title">Acciones de la empresa (ESPP / RSU)</div>
       <div class="table-scroll"><div class="rows" id="list-espp"></div></div>
       <button class="btn-add" onclick="addRow('espp')">+ Agregar plan</button>
+      <div class="normal-only">
       <div class="sub-title">Asociación solidarista</div>
       <div class="table-scroll"><div class="rows" id="list-solidarista"></div></div>
       <button class="btn-add" onclick="addRow('solidarista')">+ Agregar solidarista</button>
+      </div>
+      <div class="sin-only"><div class="sub-title">Asociación solidarista</div><div class="q-hint" style="margin:0">Al salir de la empresa, la asociación le devuelve el saldo: anótelo en el paso <b>1B</b> como "Devolución de la solidarista".</div></div>
       <div class="sub-title">Otras (CDP, fondos del banco, cripto)</div>
       <div class="table-scroll"><div class="rows" id="list-otras"></div></div>
       <button class="btn-add" onclick="addRow('otras')">+ Agregar inversión</button>
@@ -478,7 +483,7 @@ const TOTAL_TARJ=[['','Elegir'],['si','Sí, todo'],['no','No, queda saldo']];
 const TIPOS_BIEN=[['casa','Casa / apartamento'],['lote','Lote / terreno'],['vehiculo','Vehículo'],['otro','Otro']];
 const TIPOS_DEUDA=[['personal','Préstamo personal'],['vehiculo','Vehículo'],['hipoteca','Hipoteca / vivienda'],['estudios','Estudios'],['familiar','Familiar / amigo'],['otro','Otro']];
 const TIPOS_PENSION=[['','Elegir'],['rop','ROP (obligatoria)'],['fcl','FCL (laboral)'],['vol','Voluntaria'],['otro','Otro']];
-const CONCEPTOS_LIQ=[['cesantia','Cesantía'],['preaviso','Preaviso'],['vacaciones','Vacaciones'],['aguinaldo','Aguinaldo proporcional'],['salario','Salario pendiente'],['otro','Otro']];
+const CONCEPTOS_LIQ=[['cesantia','Cesantía'],['solidarista','Devolución de la solidarista'],['fcl','Retiro del FCL'],['preaviso','Preaviso'],['vacaciones','Vacaciones'],['aguinaldo','Aguinaldo proporcional'],['salario','Salario pendiente'],['otro','Otro']];
 const PLAZOS=[['corto','Corto plazo'],['mediano','Mediano plazo'],['largo','Largo plazo']];
 const T='text', N='num', D='day', P='pct', S='sel';
 const SCHEMA={
@@ -490,7 +495,7 @@ const SCHEMA={
   deudas:{tit:true,f:[{f:'tipo',t:S,l:'Tipo',o:TIPOS_DEUDA,w:'160px'},{f:'name',t:T,l:'Entidad / detalle',ph:'Ej: BCR préstamo'},{f:'crc',t:N,l:'Saldo ₡'},{f:'usd',t:N,l:'Saldo $'},{f:'cuota',t:N,l:'Cuota/mes ₡'},{f:'tasa',t:P,l:'Tasa % anual'}]},
   bienes:{tit:true,f:[{f:'tipo',t:S,l:'Tipo',o:TIPOS_BIEN,w:'170px'},{f:'name',t:T,l:'Descripción',ph:'Ej: Casa en Heredia, Toyota 2020'},{f:'crc',t:N,l:'Valor hoy ₡'},{f:'usd',t:N,l:'Valor hoy $'}]},
   pension:{tit:true,f:[{f:'tipo',t:S,l:'Tipo',o:TIPOS_PENSION,w:'150px'},{f:'name',t:T,l:'Fondo',ph:'Ej: BN Vital'},{f:'crc',t:N,l:'Saldo ₡'}]},
-  liquidacion:{tit:true,f:[{f:'tipo',t:S,l:'Concepto',o:CONCEPTOS_LIQ,w:'180px'},{f:'name',t:T,l:'Detalle (opcional)',ph:'Ej: Pago esperado en enero'},{f:'crc',t:N,l:'Monto ₡'},{f:'usd',t:N,l:'Monto $'}]},
+  liquidacion:{tit:true,f:[{f:'tipo',t:S,l:'Concepto',o:CONCEPTOS_LIQ,w:'230px'},{f:'name',t:T,l:'Detalle (opcional)',ph:'Ej: Pago esperado en enero'},{f:'crc',t:N,l:'Monto ₡'},{f:'usd',t:N,l:'Monto $'}]},
   bolsa:{tit:true,f:[{f:'name',t:T,l:'Plataforma / portafolio',ph:'Ej: IBKR, Schwab, plan de gestión'},{f:'crc',t:N,l:'Valor ₡'},{f:'usd',t:N,l:'Valor $'},{f:'aporte',t:N,l:'Aporte/mes $'}]},
   espp:{tit:true,f:[{f:'name',t:T,l:'Empresa / plan',ph:'Ej: ESPP, RSU'},{f:'pct',t:P,l:'% del salario'},{f:'usd',t:N,l:'Valor actual $'}]},
   solidarista:{tit:true,f:[{f:'name',t:T,l:'Asociación',ph:'Ej: ASO empresa'},{f:'crc',t:N,l:'Saldo ₡'},{f:'aporte',t:N,l:'Aporte/mes ₡'}]},
@@ -551,8 +556,27 @@ function setModo(m){
   document.querySelectorAll('#seg-modo .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===m));
   renderAll();
 }
-function setSituacion(v){
+function tieneDatos(sec,d){ return SCHEMA[sec].f.some(f=>f.t!==S&&String(d[f.f]??'').trim()!==''); }
+function moverLiquidacion(aSin){
+  flushAll(); const movidos=[];
+  const quitar=(sec,id)=>{ SECS[sec].ids=SECS[sec].ids.filter(i=>i!==id); delete SECS[sec].data[id]; if(!SECS[sec].ids.length){ SECS[sec].ids=['init-'+sec]; SECS[sec].data={['init-'+sec]:blank()}; } };
+  const agregar=(sec,d)=>{ const L=SECS[sec]; L.ids.filter(i=>!tieneDatos(sec,L.data[i])).forEach(i=>{ L.ids=L.ids.filter(x=>x!==i); delete L.data[i]; }); const id='m'+Date.now()+Math.random().toString(36).slice(2,6); L.ids.push(id); L.data[id]=d; };
+  if(aSin){
+    [['solidarista',d=>true,'solidarista','Devolución de la solidarista'],['pension',d=>d.tipo==='fcl','fcl','Retiro del FCL']].forEach(([sec,ok,tipo,lbl])=>{
+      [...SECS[sec].ids].forEach(id=>{ const d=SECS[sec].data[id]; if(!ok(d)||!(rowCRC(d)>0)) return;
+        agregar('liquidacion',{titular:d.titular||'p1',tipo,name:d.name||'',crc:d.crc||'',usd:d.usd||'',_from:sec,_orig:JSON.parse(JSON.stringify(d))});
+        quitar(sec,id); movidos.push(lbl+' ('+fmt(rowCRC(d),'CRC')+')'); });
+    });
+  } else {
+    [...SECS.liquidacion.ids].forEach(id=>{ const d=SECS.liquidacion.data[id]; if(!d._from) return; agregar(d._from,d._orig); quitar('liquidacion',id); movidos.push(d._from==='fcl'||d._from==='pension'?'FCL':'Solidarista'); });
+  }
+  renderAll();
+  document.getElementById('mov-hint').innerHTML=aSin&&movidos.length?`<div class="transicion-box">Pasamos a esta lista: ${movidos.join(', ')}. Al salir de la empresa ese dinero se le devuelve. <b>Si ya se lo depositaron, bórrelo de aquí</b>: ya está en sus cuentas.</div>`:'';
+}
+function setSituacion(v,manual){
+  const antes=situacion;
   situacion=v==='sin'?'sin':'normal';
+  if(manual&&antes!==situacion) moverLiquidacion(situacion==='sin');
   document.body.classList.toggle('sin',situacion==='sin');
   document.querySelectorAll('#seg-situacion .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===situacion));
   calcFE();
@@ -580,8 +604,9 @@ function tc(){ return parseFloat(document.getElementById('tc').value)||510; }
 function n(v){ return parseFloat(v)||0; }
 function fmt(crc,cur){ cur=cur||currency; if(cur==='USD') return '$'+Math.round(crc/tc()).toLocaleString('es-CR'); return '₡'+Math.round(crc).toLocaleString('es-CR'); }
 function rowCRC(d){ return n(d.crc)+n(d.usd)*tc(); }
-function rows(sec,who){ if(sec==='liquidacion'&&!sinIngreso()) return []; return SECS[sec].ids.map(id=>SECS[sec].data[id]).filter(d=>!who||(d.titular||'p1')===who); }
-function filled(sec){ if(sec==='liquidacion'&&!sinIngreso()) return []; return SECS[sec].ids.map(id=>({...SECS[sec].data[id]})).filter(d=>SCHEMA[sec].f.some(f=>f.t!==S&&String(d[f.f]??'').trim()!=='')); }
+function fuera(sec,d){ if(sec==='liquidacion') return !sinIngreso(); if(!sinIngreso()) return false; return sec==='solidarista'||(sec==='pension'&&d.tipo==='fcl'); }
+function rows(sec,who){ return SECS[sec].ids.map(id=>SECS[sec].data[id]).filter(d=>!fuera(sec,d)&&(!who||(d.titular||'p1')===who)); }
+function filled(sec){ return SECS[sec].ids.map(id=>({...SECS[sec].data[id]})).filter(d=>!fuera(sec,d)&&SCHEMA[sec].f.some(f=>f.t!==S&&String(d[f.f]??'').trim()!=='')); }
 function secTotal(sec,who){ return rows(sec,who).reduce((s,d)=>s+rowCRC(d),0); }
 
 function updateIngresoTotal(){ flush('ingresos'); document.getElementById('ingreso-total').textContent=fmt(secTotal('ingresos'),'CRC'); }
@@ -643,12 +668,13 @@ function calcular(){
 function esencialesMes(){ return n(document.getElementById('esenciales-crc').value)+n(document.getElementById('esenciales-usd').value)*tc(); }
 function calcTransicion(d){
   if(!sinIngreso()) return null;
-  const fcl=filled('pension').filter(r=>r.tipo==='fcl').reduce((s,r)=>s+rowCRC(r),0);
-  const ya=d.t.cuentas+d.t.fondo, liq=d.t.liquidacion, libera=d.t.solidarista+fcl, reserva=d.t.ahorros;
-  const base=ya+liq+libera;
+  const L=filled('liquidacion'), suma=f=>L.filter(f).reduce((s,r)=>s+rowCRC(r),0);
+  const fcl=suma(r=>r.tipo==='fcl'), sol=suma(r=>r.tipo==='solidarista'), liqOtros=suma(r=>r.tipo!=='fcl'&&r.tipo!=='solidarista');
+  const ya=d.t.cuentas+d.t.fondo, liq=d.t.liquidacion, libera=sol+fcl, reserva=d.t.ahorros;
+  const base=ya+liq;
   const hueco=Math.max(0,d.gastos-d.ingreso), ess=esencialesMes(), huecoEss=ess>0?Math.max(0,ess-d.ingreso):null;
   const meses=hueco>0?base/hueco:null, mesesEss=huecoEss>0?base/huecoEss:null, mesesConReserva=hueco>0?(base+reserva)/hueco:null;
-  return {fcl,ya,liq,libera,reserva,base,hueco,ess,huecoEss,meses,mesesEss,mesesConReserva,cubre:d.gastos>0&&hueco===0};
+  return {fcl,sol,liqOtros,ya,liq,libera,reserva,base,hueco,ess,huecoEss,meses,mesesEss,mesesConReserva,cubre:d.gastos>0&&hueco===0};
 }
 function mesesTxt(m){ return m>=24?'más de 24 meses':m.toFixed(1)+' meses'; }
 function renderTodo(){ const d=resultData; renderHeader(); renderSummary(d); renderPareja(d); renderMetas(d); renderAnalysis(d); renderDetalle(); }
@@ -672,11 +698,11 @@ function renderSummary(d){
     else { set('s-fe-meses',mesesTxt(tr.meses),tr.meses<6?'neg':'pos'); document.getElementById('s-fe-sub').textContent=tr.mesesEss?'Con gasto mínimo: '+mesesTxt(tr.mesesEss):'Con su gasto actual'; set('s-capacidad','−'+fmt(tr.hueco),'neg'); document.getElementById('s-capacidad-sub').textContent='Sale del dinero disponible cada mes'; }
   }
 
-  const items=[['Cuentas bancarias',d.t.cuentas,1],['Fondo de emergencias',d.t.fondo,1],['Ahorros con meta',d.t.ahorros,1],...(d.t.liquidacion?[['Liquidación por recibir',d.t.liquidacion,1]]:[]),['Bienes 100% pagados',d.t.bienes,1],['Fondos de pensión',d.t.pension,1],['Inversiones',d.totalInv,1],['Tarjetas de crédito',d.t.tarjetas,0],['Préstamos y deudas',d.t.deudas,0]];
+  const items=[['Cuentas bancarias',d.t.cuentas,1],['Fondo de emergencias',d.t.fondo,1],['Ahorros con meta',d.t.ahorros,1],...(d.t.liquidacion?[['Liquidación y devoluciones por recibir',d.t.liquidacion,1]]:[]),['Bienes 100% pagados',d.t.bienes,1],['Fondos de pensión',d.t.pension,1],['Inversiones',d.totalInv,1],['Tarjetas de crédito',d.t.tarjetas,0],['Préstamos y deudas',d.t.deudas,0]];
   document.getElementById('desglose').innerHTML=items.map(([l,v,p])=>`<div class="breakdown-item"><span class="b-name">${l}</span><span class="b-val ${p?'pos':'neg'}">${fmt(v)}</span></div>`).join('')+
     `<div class="divider"></div><div class="breakdown-item"><span class="b-name b-total">Patrimonio neto</span><span class="b-val b-total">${fmt(d.neto)}</span></div>`;
   const tot=d.activos||1;
-  const conc=[['Cuentas',d.t.cuentas,'#35A8E8'],['Fondo de emergencias',d.t.fondo,'#1868B8'],['Ahorros con meta',d.t.ahorros,'#7FC6EE'],['Liquidación por recibir',d.t.liquidacion,'#C0392B'],['Casa, carro y bienes',d.t.bienes,'#C9B37E'],['Pensión',d.t.pension,'#2D3D47'],['Bolsa',d.t.bolsa,'#2A8A5C'],['ESPP / RSU',d.t.espp,'#5B6B75'],['Solidarista',d.t.solidarista,'#8FA3AF'],['Otras inversiones',d.t.otras,'#B87400']].filter(c=>c[1]>0);
+  const conc=[['Cuentas',d.t.cuentas,'#35A8E8'],['Fondo de emergencias',d.t.fondo,'#1868B8'],['Ahorros con meta',d.t.ahorros,'#7FC6EE'],['Por recibir (liquidación)',d.t.liquidacion,'#C0392B'],['Casa, carro y bienes',d.t.bienes,'#C9B37E'],['Pensión',d.t.pension,'#2D3D47'],['Bolsa',d.t.bolsa,'#2A8A5C'],['ESPP / RSU',d.t.espp,'#5B6B75'],['Solidarista',d.t.solidarista,'#8FA3AF'],['Otras inversiones',d.t.otras,'#B87400']].filter(c=>c[1]>0);
   document.getElementById('concentracion').innerHTML=conc.map(([l,v,c])=>{ const p=Math.round(v/tot*100); return `<div class="risk-item"><div class="risk-header"><span class="risk-name">${l}</span><span class="risk-pct">${p}%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:${p}%;background:${c}"></div></div></div>`; }).join('')||'<div class="note-small">Sin activos registrados.</div>';
 }
 
@@ -803,7 +829,7 @@ function renderAnalysis(d){
   if(d.tr){
     P.push(d.tr.ess?'Pasar ya al gasto mínimo y recortar lo que no es esencial.':'Calcular el gasto mínimo mensual y recortar lo que no es esencial.');
     if(hasDebt||d.cuotas>0) P.push('Pagar los mínimos a tiempo. Si una cuota no alcanza, hablar con el banco antes de atrasarse.');
-    if(d.tr.fcl||d.sol.length) P.push((d.tr.fcl?'Solicitar el retiro del FCL':'')+(d.tr.fcl&&d.sol.length?' y ':'')+(d.sol.length?'confirmar con la asociación solidarista cuánto le devuelven y cuándo':'')+'.');
+    if(d.tr.fcl||d.tr.sol) P.push((d.tr.fcl?'Solicitar el retiro del FCL':'')+(d.tr.fcl&&d.tr.sol?' y ':'')+(d.tr.sol?'confirmar con la asociación solidarista cuánto le devuelven y cuándo':'')+'.');
     if(d.espp.length) P.push('Revisar con la empresa qué pasa con sus acciones (ESPP / RSU) y los plazos para venderlas o transferirlas.');
     P.push('Guardar la liquidación en el fondo: no usarla para invertir, adelantar deudas ni compras grandes.');
   }
@@ -833,10 +859,10 @@ function seccionTransicion(d){
     else txt+=' Anote su gasto mínimo en el paso 1B para ver cuánto se alarga.';
     if(tr.reserva&&tr.mesesConReserva) txt+=` Usando también los ahorros con meta, como último recurso: ${mesesTxt(tr.mesesConReserva)}.`;
   }
-  const filas=[['Cuentas y fondo de emergencias','Disponible hoy',tr.ya],['Liquidación por recibir','Cuando la depositen',tr.liq],['Asociación solidarista','Se devuelve al salir (confirmar monto y fecha)',d.t.solidarista],['FCL','Se puede retirar al terminar la relación laboral',tr.fcl],['Ahorros con meta','Último recurso',tr.reserva]].filter(r=>r[2]>0);
+  const filas=[['Cuentas y fondo de emergencias','Disponible hoy',tr.ya],['Liquidación (cesantía, preaviso, vacaciones, aguinaldo)','Cuando la empresa la deposite',tr.liqOtros],['Devolución de la solidarista','Confirmar monto y fecha con la asociación',tr.sol],['Retiro del FCL','Se solicita a la operadora de pensiones',tr.fcl],['Ahorros con meta','Último recurso',tr.reserva]].filter(r=>r[2]>0);
   let x=filas.length?`<table class="tbl"><tr><th>Dinero</th><th>Cuándo está disponible</th><th class="r">Monto</th></tr>${filas.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${fmt(r[2])}</td></tr>`).join('')}</table>`:'';
   const notas=[];
-  if(d.t.pension-tr.fcl>0) notas.push('El ROP y la pensión voluntaria no cuentan aquí: no están disponibles para la transición.');
+  if(d.t.pension>0) notas.push('El ROP y la pensión voluntaria no cuentan aquí: no están disponibles para la transición.');
   if(d.espp.length) notas.push('Acciones de la empresa (ESPP / RSU): al salir, lo que no se ha liberado normalmente se pierde y el descuento por planilla se detiene. Confirme los plazos con la empresa. No se cuentan aquí.');
   if(filled('pension').some(r=>!r.tipo)) notas.push('Hay fondos de pensión sin tipo: si alguno es FCL, márquelo para sumarlo.');
   if(notas.length) x+=`<div class="transicion-box">${notas.join('<br>')}</div>`;
@@ -844,7 +870,7 @@ function seccionTransicion(d){
 }
 
 // ══════════════ DETALLE COMPLETO ══════════════
-const DET_TITULOS={ingresos:'Ingresos',cuentas:'Cuentas bancarias',fondo:'Fondo de emergencias',ahorros:'Ahorros con meta',tarjetas:'Tarjetas de crédito',deudas:'Préstamos y deudas',bienes:'Bienes 100% pagados',liquidacion:'Liquidación por recibir',pension:'Fondos de pensión',bolsa:'Bolsa',espp:'Acciones de la empresa (ESPP / RSU)',solidarista:'Asociación solidarista',otras:'Otras inversiones',metas:'Metas'};
+const DET_TITULOS={ingresos:'Ingresos',cuentas:'Cuentas bancarias',fondo:'Fondo de emergencias',ahorros:'Ahorros con meta',tarjetas:'Tarjetas de crédito',deudas:'Préstamos y deudas',bienes:'Bienes 100% pagados',liquidacion:'Liquidación y devoluciones por recibir',pension:'Fondos de pensión',bolsa:'Bolsa',espp:'Acciones de la empresa (ESPP / RSU)',solidarista:'Asociación solidarista',otras:'Otras inversiones',metas:'Metas'};
 function cell(f,d){
   const v=d[f.f];
   if(f.t===S){ const o=f.o.find(x=>x[0]===v); return esc(o&&v?o[1]:'—'); }

@@ -44,7 +44,7 @@
   .tab{padding:8px 22px;border-radius:999px;border:none;background:transparent;color:var(--muted);font-family:var(--font);font-size:13.5px;font-weight:600;cursor:pointer;}
   .tab.active{background:var(--pizarra);color:#fff;}
   .panel{display:none;}.panel.active{display:block;}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;}
 
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:14px;}
   .card.accent{border-left:4px solid var(--celeste);}
@@ -118,7 +118,7 @@
   .send-box b{color:var(--celeste);}
 
   /* resultado */
-  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+  .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;}
   .s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;}
   .s-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;}
   .s-val{font-size:22px;font-weight:800;letter-spacing:-.02em;}
@@ -128,7 +128,7 @@
   .curr-btn{padding:6px 14px;border-radius:999px;border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;font-family:var(--font);cursor:pointer;}
   .curr-btn.active{background:#fff;color:var(--azul);box-shadow:0 1px 3px rgba(45,61,71,.12);}
   .action-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
-  .breakdown-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .breakdown-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
   .breakdown-item:last-child{border-bottom:none;}
   .b-name{color:var(--muted);}.b-val{font-weight:600;}
   .b-val.pos{color:var(--positive);}.b-val.neg{color:var(--red);}
@@ -168,7 +168,7 @@
   .note-small{font-size:12px;color:var(--muted);margin-top:6px;}
   .note-warn{font-size:12.5px;color:var(--warn);margin-top:8px;}
 
-  .metas-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .metas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
   .meta-col-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid;}
   .meta-item{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;}
   .meta-item:last-child{border-bottom:none;}
@@ -179,6 +179,21 @@
   .rh-flex{display:flex;justify-content:space-between;align-items:flex-end;}
   .rh-title{font-size:24px;font-weight:800;letter-spacing:-.02em;}
   .rh-title .serif{color:var(--azul);}
+
+  /* Exportación a PDF: ancho fijo de página A4 y sin cortes dentro de bloques */
+  body.pdf #report{width:718px;}
+  body.pdf .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px;}
+  body.pdf .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px;}
+  body.pdf .metas-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  body.pdf .s-card{padding:12px 14px;border:none;background:#F5F7F8;}
+  body.pdf .s-val{font-size:18px;}
+  body.pdf .card{padding:18px;border:none;background:#F5F7F8;}
+  body.pdf .s-card,body.pdf .card,body.pdf .ai-section,body.pdf .det-sec,body.pdf .disclosure{break-inside:avoid;page-break-inside:avoid;}
+  body.pdf .ai-panel{margin-top:8px;border:none;border-radius:0;padding:6px 0 0;background:transparent;}
+  body.pdf .ai-title{border-bottom:3px solid var(--celeste);padding-bottom:8px;}
+  body.pdf #detalle-card{break-before:page;page-break-before:always;break-inside:auto;page-break-inside:auto;margin-top:0!important;border:none;padding:0;background:transparent;}
+  body.pdf .det-sec{padding-top:6px;margin-bottom:12px;}
+  body.pdf .tbl{font-size:11.5px;}
 
   @media(max-width:760px){
     .header{padding:18px;} .main{padding:18px 14px 40px;}
@@ -363,7 +378,7 @@
         <div id="ai-content" class="ai-content"></div>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card" id="detalle-card" style="margin-top:14px">
         <div class="card-title">Detalle completo de lo que ingresó</div>
         <div class="card-sub">Cada cuenta e inversión, tal como la registró. Es la base para armar su estructura de inversión en la sesión.</div>
         <div id="detalle"></div>
@@ -558,12 +573,18 @@ function cargarDiagnostico(ev){ const file=ev.target.files[0]; if(!file) return;
     setStatus('✓ Archivo abierto'+(e.guardadoEl?' · guardado el '+new Date(e.guardadoEl).toLocaleDateString('es-CR'):''));
   }catch(x){ setStatus('✕ Ese archivo no es un diagnóstico válido',true); } ev.target.value=''; }; r.readAsText(file); }
 
-function exportPDF(){
-  const hdr=document.getElementById('report-header'), ab=document.getElementById('action-bar');
-  hdr.style.display='block'; ab.style.display='none';
-  const opt={margin:[10,10,12,10],filename:`Inversiones_GEM_${slug()}_${fechaRep().replace(/\s+/g,'_')}.pdf`,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.s-card','.ai-section','.det-sec','tr','.breakdown-item','.risk-item']}};
-  html2pdf().set(opt).from(document.getElementById('report')).save().then(()=>{ hdr.style.display='none'; ab.style.display=''; });
+function pdfInicio(){
+  window.scrollTo(0,0);
+  document.getElementById('report-header').style.display='block'; document.getElementById('action-bar').style.display='none';
+  document.body.classList.add('pdf');
 }
+function pdfFin(){ document.getElementById('report-header').style.display='none'; document.getElementById('action-bar').style.display=''; document.body.classList.remove('pdf'); }
+function pdfWorker(){
+  const opt={margin:[12,10,12,10],filename:`Inversiones_GEM_${slug()}_${fechaRep().replace(/\s+/g,'_')}.pdf`,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy'],avoid:['.s-card','.grid2 > .card','#metas-result','#pareja-card','.ai-section','.det-sec','.det-title','.disclosure','tr']}};
+  return html2pdf().set(opt).from(document.getElementById('report'));
+}
+function exportPDF(){ pdfInicio(); pdfWorker().save().then(pdfFin,pdfFin); }
 </script>
 </body>
 </html>

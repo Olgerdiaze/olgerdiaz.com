@@ -693,7 +693,7 @@ document.getElementById("leadForm").addEventListener("submit", async ev=>{
   if(!document.getElementById("fTrap").value){
     const formspree = fetch(CONFIG.formspree,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
         body:JSON.stringify({
-          _subject:`Test de perfil: ${name} · ${perfilTxt}`,
+          _subject:`Test de perfil: ${name} · ${perfilTxt}`, recurso:"Test de perfil",
           nombre:name, email, whatsapp:d.whatsapp, monto:d.monto,
           perfil:perfilTxt, base:d.base, siente:LV[r.tol], situacion_permite:LV[r.cap],
           estilo:d.estilo, conocimiento:`${r.know} de 4`,

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía gratis: Interactive Brokers con tarjeta de débito desde Costa Rica | Olger Díaz · Método GEM</title>
+<meta name="description" content="Guía gratuita de 10 páginas: cómo mandar plata a Interactive Brokers con tarjeta de débito desde Costa Rica, con cada pantalla en orden. Contenido educativo.">
+<meta property="og:title" content="Guía gratis: Interactive Brokers con tarjeta de débito">
+<meta property="og:description" content="Paso a paso desde Costa Rica, con cada pantalla en orden. 10 páginas. Contenido educativo.">
+<meta property="og:image" content="https://olgerdiaz.com/assets/guia-ibkr-tarjeta-portada.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/rombo.png">
+<link rel="apple-touch-icon" href="assets/rombo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gem:#35A8E8; --ink:#2D3D47; --deep:#1868B8; --sky:#EAF6FD; --cream:#FBF7EE;
+  --yellow:#F5C84B; --mint:#BFE8D6; --muted:#5E6C76; --line:#E3E8EC; --white:#fff; --red:#C2410C;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  --serif:ui-serif,"New York","Instrument Serif",Georgia,serif;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--gem)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--gem);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 24px rgba(45,61,71,.18)}
+.btn-gem{background:var(--gem);color:#fff;box-shadow:0 8px 24px rgba(53,168,232,.3)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-wa{background:#1FAF55;color:#fff}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px}
+.brand img{width:28px;height:28px}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:-2px}
+.nav-in .btn{padding:9px 16px;font-size:14px}
+
+.hero{padding:56px 0 64px;background:radial-gradient(800px 380px at 90% 0%,var(--sky),transparent 70%)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:32px}}
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;margin:14px 0 16px}
+.hero .lead{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:52ch}
+.learn{list-style:none;display:grid;gap:10px;margin:26px 0 0}
+.learn li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+.learn li b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gem);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.cover{position:relative;max-width:250px;margin:0 auto}
+.cover img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.1),0 24px 50px rgba(45,61,71,.28);transform:rotate(-2deg)}
+.cover .tag{position:absolute;z-index:2;top:-12px;right:-10px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;transform:rotate(4deg);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 14px 40px rgba(24,104,184,.1);margin-top:30px}
+.card h2{font-size:22px;margin-bottom:6px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{border-color:var(--gem);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin:16px 0 18px;font-weight:400}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--deep);flex:none}
+.err{color:var(--red);font-size:14px;margin:-6px 0 12px}
+.card .btn{width:100%}
+.trap{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.small{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+.done{text-align:center}
+.done .big{font-size:44px}
+.done h2{margin:8px 0}
+.done p{color:var(--muted)}
+.done .btn{margin-top:18px}
+.steps{list-style:none;display:grid;gap:8px;text-align:left;margin:18px 0 0;background:var(--cream);border-radius:14px;padding:16px 18px;font-size:15px}
+
+section.band{padding:64px 0;background:var(--sky)}
+.band h2{font-size:clamp(28px,4vw,38px);margin:10px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.three div{background:#fff;border-radius:var(--r);padding:24px}
+.three b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--deep)}
+.three p{color:var(--muted);font-size:15.5px;margin-top:6px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+
+.about{padding:56px 0;display:flex;gap:22px;align-items:center}
+.about img{width:64px;height:64px}
+.about p{color:var(--muted);font-size:17px;max-width:70ch}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--muted)}
+footer .disc{margin-top:14px;font-size:12px;line-height:1.6}
+footer a{margin-right:14px}
+.legal-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:22px;font-size:13.5px;color:var(--muted)}.legal-row a{margin-left:0;margin-right:18px;font-weight:600;text-decoration:none;color:var(--muted)}.legal-row a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Método GEM, inicio">
+      <img src="assets/rombo.png" alt="" aria-hidden="true">
+      <span>Método GEM<small>Olger Díaz</small></span>
+    </a>
+    <a class="btn btn-ghost" href="index.html#herramientas">Más recursos gratis</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Guía gratuita</div>
+      <h1>Interactive Brokers <em class="s">con tarjeta de débito</em>, desde Costa Rica</h1>
+      <p class="lead">Ya se puede mandar plata a Interactive Brokers con tarjeta de débito, y casi nadie está hablando de esto. En esta guía le muestro cada pantalla, en orden.</p>
+      <ul class="learn">
+        <li><b class="n">1</b><span>Qué <b>necesita</b> antes de entrar y cuáles tarjetas no sirven.</span></li>
+        <li><b class="n">2</b><span>Los <b>13 pasos</b>, con la pantalla de cada uno.</span></li>
+        <li><b class="n">3</b><span>Qué revisar si le <b>rechazan</b> la tarjeta.</span></li>
+        <li><b class="n">4</b><span><b>Cuánto me costó</b> depositar $100 y cuándo conviene más una transferencia.</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="cover">
+        <span class="tag">Gratis</span>
+        <img src="assets/guia-ibkr-tarjeta-portada.jpg" alt="Portada de la guía de Interactive Brokers con tarjeta de débito" width="1020" height="1320">
+      </div>
+
+      <div class="card" id="formCard">
+        <form id="leadForm" novalidate>
+          <h2>¿A dónde se la envío?</h2>
+          <p class="muted" style="font-size:15px">Le llega a su correo en un minuto.</p>
+          <label for="fName">Nombre</label>
+          <input id="fName" type="text" autocomplete="given-name" placeholder="Su nombre">
+          <label for="fEmail">Correo</label>
+          <input id="fEmail" type="email" autocomplete="email" placeholder="usted@correo.com">
+          <input id="fTrap" class="trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input id="fOk" type="checkbox"><span>Acepto recibir la guía y correos educativos de Olger Díaz · Método GEM. Me puedo dar de baja cuando quiera. <a href="centro-legal.html#privacidad" target="_blank" rel="noopener">Ver política de privacidad</a>.</span></label>
+          <p id="fErr" class="err hidden" role="alert"></p>
+          <button id="fBtn" class="btn btn-gem" type="submit">Enviarme la guía</button>
+          <p class="small">Contenido educativo. No es una recomendación personalizada.</p>
+        </form>
+
+        <div id="doneBox" class="done hidden" aria-live="polite">
+          <div class="big">📩</div>
+          <h2>¡Listo, <span id="dName"></span>! Revise su correo</h2>
+          <p>Le acabo de enviar la guía a <b id="dEmail"></b>.</p>
+          <ul class="steps">
+            <li>1. Abra el correo de <b>Olger Díaz · Método GEM</b>.</li>
+            <li>2. Toque <b>"Descargar la guía"</b> para confirmar su correo.</li>
+            <li>3. ¿No lo ve? Revise <b>Promociones</b> o <b>spam</b>.</li>
+          </ul>
+          <a id="dDirect" class="btn btn-primary hidden" href="assets/guia-ibkr-tarjeta.pdf" target="_blank" rel="noopener">Descargar la guía ahora</a>
+          <a class="btn btn-wa" id="dWa" href="#" target="_blank" rel="noopener">¿Dudas sobre su caso? Escríbame</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">Por qué importa</div>
+    <h2>Empezar con poco <em class="s">también cuenta.</em></h2>
+    <div class="three">
+      <div><b>Desde $1</b><p>Es el mínimo que pide la pantalla. El primer depósito puede ser de hasta $1.000.</p></div>
+      <div><b>$4,48</b><p>Es lo que me costó mandar $100 con mi tarjeta del BAC. A usted le puede salir distinto.</p></div>
+      <div><b>Una computadora</b><p>En la app del celular no se puede. Interactive Brokers todavía no tiene la opción para todos los clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about">
+  <img src="assets/rombo.png" alt="" aria-hidden="true">
+  <p><b style="color:var(--ink)">Hola, soy Olger Díaz.</b> En los últimos 2 años he acompañado a más de 100 profesionales en Costa Rica a ordenar sus finanzas y empezar a invertir en Bolsa con un plan. Hice esta guía con las pantallas de mi propia cuenta, para que usted no tenga que ir adivinando.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--ink)">Olger Díaz</strong> · Método GEM · Costa Rica &nbsp;·&nbsp;
+      <a href="https://www.instagram.com/olger.diaze" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/olger-d%C3%ADaz-espinoza-2ab31b174/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@olgerdiaze" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <div class="disc"><strong>Aviso importante:</strong> Esta guía y este sitio son de naturaleza educativa. No constituyen asesoría de inversión, tributaria ni legal, ni una recomendación personalizada de compra o venta de instrumentos financieros. Invertir implica riesgos, incluida la posible pérdida de capital. Los resultados pasados no garantizan resultados futuros. Olger Díaz y Método GEM no tienen relación comercial con Interactive Brokers ni con ningún banco. Interactive Brokers e IBKR son marcas de sus dueños. Los límites y condiciones los define Interactive Brokers y pueden cambiar; la fuente oficial es interactivebrokers.com.</div>
+    <div class="legal-row"><span>© 2027 Olger Díaz · Método GEM. Todos los derechos reservados.</span><span><a href="centro-legal.html">Centro legal y privacidad</a><a href="centro-legal.html#aviso-regulatorio">Aviso regulatorio</a></span></div>
+  </div>
+</footer>
+
+<script>
+/* ===== Ajustes ===== */
+const CONFIG = {
+  // ID del formulario de Kit "Guía IBKR Tarjeta" (el número del link: app.kit.com/forms/1234567/edit)
+  kitFormId: "10380075",
+  // Copia de respaldo de cada lead (mismo Formspree del test de perfil)
+  formspree: "https://formspree.io/f/xlgpwdde",
+  // true = además del correo, mostrar el botón para descargar de una vez.
+  // Mientras no haya kitFormId, el botón se muestra siempre (si no, la persona no recibiría nada).
+  descargaDirecta: false,
+  whatsapp: "50689797481"
+};
+
+function utm(){
+  const p = new URLSearchParams(location.search);
+  return ["utm_source","utm_medium","utm_campaign","utm_content"].map(k=>p.get(k)).filter(Boolean).join(" / ") || (document.referrer ? "web: "+document.referrer : "directo");
+}
+
+function sendKit(name, email, origen){
+  if(!CONFIG.kitFormId) return Promise.resolve();
+  const f = new FormData();
+  f.append("email_address", email);
+  f.append("first_name", name);
+  f.append("fields[origen]", origen);
+  return fetch(`https://app.kit.com/forms/${CONFIG.kitFormId}/subscriptions`,{method:"POST",body:f,mode:"no-cors"});
+}
+
+document.getElementById("leadForm").addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const name = document.getElementById("fName").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  const err = document.getElementById("fErr");
+  const bad = m=>{err.textContent=m; err.classList.remove("hidden");};
+  if(!name) return bad("Escriba su nombre.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad("Revise su correo, parece que le falta algo.");
+  if(!document.getElementById("fOk").checked) return bad("Para enviarle la guía, marque la casilla de aceptación.");
+  err.classList.add("hidden");
+
+  const btn = document.getElementById("fBtn"); btn.disabled = true; btn.textContent = "Enviando...";
+  const origen = utm();
+  if(!document.getElementById("fTrap").value){
+    const fs = fetch(CONFIG.formspree,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:`Guía IBKR Tarjeta: ${name}`, recurso:"Guía IBKR Tarjeta", nombre:name, email, consentimiento:"Sí", origen})});
+    await Promise.allSettled([fs, sendKit(name, email, origen)]);
+  }
+
+  document.getElementById("dName").textContent = name.split(" ")[0];
+  document.getElementById("dEmail").textContent = email;
+  if(CONFIG.descargaDirecta || !CONFIG.kitFormId) document.getElementById("dDirect").classList.remove("hidden");
+  const msg = encodeURIComponent("Hola Olger, descargué la guía de Interactive Brokers y tengo una duda sobre mi caso.");
+  document.getElementById("dWa").href = `https://wa.me/${CONFIG.whatsapp}?text=${msg}`;
+  document.getElementById("leadForm").classList.add("hidden");
+  document.getElementById("doneBox").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
